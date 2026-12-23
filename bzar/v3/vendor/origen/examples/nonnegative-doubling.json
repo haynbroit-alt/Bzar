@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "claim": "Doubling a non-negative integer does not decrease it",
+  "variables": [
+    {"name": "n", "values": [0, 1, 2, 5, 13]}
+  ],
+  "assertion": {
+    "op": "gte",
+    "args": [
+      {"op": "mul", "args": [{"op": "const", "value": 2}, {"op": "var", "name": "n"}]},
+      {"op": "var", "name": "n"}
+    ]
+  },
+  "budget": 5
+}

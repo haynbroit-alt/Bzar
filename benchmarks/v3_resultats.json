@@ -1,0 +1,280 @@
+{
+ "repetitions": 5,
+ "python": "3.13.5",
+ "machine": "x86_64",
+ "contrats_ast_ms": 0.001,
+ "objet_complet_parallele_ms": {
+  "mediane": 1320.739,
+  "min": 1288.223,
+  "max": 1370.531
+ },
+ "objet_complet_sequentiel_ms": {
+  "mediane": 2177.532,
+  "min": 2053.052,
+  "max": 2286.09
+ },
+ "demarrage_froid_processus_neuf_ms": [
+  {
+   "ms": 9931.622,
+   "ok": 42
+  },
+  {
+   "ms": 10340.012,
+   "ok": 42
+  }
+ ],
+ "par_piece_isolee": {
+  "v3_a": {
+   "mediane_ms": 1032.243,
+   "min_ms": 963.089,
+   "max_ms": 1101.601,
+   "langage": "javascript"
+  },
+  "v3_arg": {
+   "mediane_ms": 200.713,
+   "min_ms": 197.404,
+   "max_ms": 235.335,
+   "langage": "python"
+  },
+  "v3_cantique": {
+   "mediane_ms": 155.852,
+   "min_ms": 153.137,
+   "max_ms": 222.351,
+   "langage": "python"
+  },
+  "v3_aura": {
+   "mediane_ms": 80.483,
+   "min_ms": 72.499,
+   "max_ms": 105.454,
+   "langage": "javascript"
+  },
+  "v3_paie_juste": {
+   "mediane_ms": 65.277,
+   "min_ms": 61.836,
+   "max_ms": 72.475,
+   "langage": "javascript"
+  },
+  "v3_runway": {
+   "mediane_ms": 51.661,
+   "min_ms": 48.527,
+   "max_ms": 64.495,
+   "langage": "javascript"
+  },
+  "v3_prisme": {
+   "mediane_ms": 42.182,
+   "min_ms": 38.953,
+   "max_ms": 50.464,
+   "langage": "javascript"
+  },
+  "v3_paie_v3": {
+   "mediane_ms": 40.373,
+   "min_ms": 39.29,
+   "max_ms": 54.462,
+   "langage": "javascript"
+  },
+  "v3_all": {
+   "mediane_ms": 40.128,
+   "min_ms": 35.185,
+   "max_ms": 43.827,
+   "langage": "javascript"
+  },
+  "v3_jeun": {
+   "mediane_ms": 39.513,
+   "min_ms": 35.962,
+   "max_ms": 42.416,
+   "langage": "javascript"
+  },
+  "v3_trapdoor": {
+   "mediane_ms": 38.141,
+   "min_ms": 34.504,
+   "max_ms": 51.889,
+   "langage": "javascript"
+  },
+  "v3_comptoir": {
+   "mediane_ms": 38.122,
+   "min_ms": 33.869,
+   "max_ms": 39.95,
+   "langage": "html+javascript"
+  },
+  "v3_crawler": {
+   "mediane_ms": 38.039,
+   "min_ms": 35.756,
+   "max_ms": 53.188,
+   "langage": "javascript"
+  },
+  "v3_compta": {
+   "mediane_ms": 37.719,
+   "min_ms": 36.346,
+   "max_ms": 41.137,
+   "langage": "javascript"
+  },
+  "v3_tr": {
+   "mediane_ms": 36.673,
+   "min_ms": 34.985,
+   "max_ms": 42.935,
+   "langage": "javascript"
+  },
+  "v3_logiciel": {
+   "mediane_ms": 36.404,
+   "min_ms": 34.497,
+   "max_ms": 49.046,
+   "langage": "javascript"
+  },
+  "v3_un": {
+   "mediane_ms": 35.602,
+   "min_ms": 34.38,
+   "max_ms": 40.495,
+   "langage": "javascript"
+  },
+  "v3_rare": {
+   "mediane_ms": 20.615,
+   "min_ms": 19.931,
+   "max_ms": 22.337,
+   "langage": "python"
+  },
+  "v3_bot": {
+   "mediane_ms": 11.078,
+   "min_ms": 11.018,
+   "max_ms": 11.163,
+   "langage": "python"
+  },
+  "v3_origen": {
+   "mediane_ms": 6.133,
+   "min_ms": 5.902,
+   "max_ms": 6.496,
+   "langage": "go"
+  },
+  "v3_hive": {
+   "mediane_ms": 3.778,
+   "min_ms": 3.603,
+   "max_ms": 4.992,
+   "langage": "python"
+  },
+  "v3_knolo": {
+   "mediane_ms": 3.767,
+   "min_ms": 3.487,
+   "max_ms": 4.259,
+   "langage": "rust"
+  },
+  "v3_novarys": {
+   "mediane_ms": 3.618,
+   "min_ms": 3.508,
+   "max_ms": 3.839,
+   "langage": "python"
+  },
+  "v3_solana": {
+   "mediane_ms": 1.672,
+   "min_ms": 1.636,
+   "max_ms": 1.738,
+   "langage": "python"
+  },
+  "v3_syntrop": {
+   "mediane_ms": 1.357,
+   "min_ms": 1.277,
+   "max_ms": 1.713,
+   "langage": "python"
+  },
+  "v3_oeil": {
+   "mediane_ms": 1.322,
+   "min_ms": 1.225,
+   "max_ms": 2.029,
+   "langage": "python"
+  },
+  "v3_quitus": {
+   "mediane_ms": 0.928,
+   "min_ms": 0.893,
+   "max_ms": 1.123,
+   "langage": "python"
+  },
+  "v3_fanalqa": {
+   "mediane_ms": 0.86,
+   "min_ms": 0.822,
+   "max_ms": 1.074,
+   "langage": "python"
+  },
+  "v3_counterlight": {
+   "mediane_ms": 0.626,
+   "min_ms": 0.585,
+   "max_ms": 0.804,
+   "langage": "python"
+  },
+  "v3_scellement": {
+   "mediane_ms": 0.598,
+   "min_ms": 0.565,
+   "max_ms": 0.934,
+   "langage": "python"
+  },
+  "v3_toon": {
+   "mediane_ms": 0.283,
+   "min_ms": 0.269,
+   "max_ms": 0.489,
+   "langage": "python"
+  },
+  "v3_animot": {
+   "mediane_ms": 0.089,
+   "min_ms": 0.085,
+   "max_ms": 0.169,
+   "langage": "python"
+  },
+  "v3_alll": {
+   "mediane_ms": 0.082,
+   "min_ms": 0.078,
+   "max_ms": 0.19,
+   "langage": "python"
+  },
+  "v3_clip_preuve": {
+   "mediane_ms": 0.06,
+   "min_ms": 0.055,
+   "max_ms": 0.171,
+   "langage": "python"
+  },
+  "v3_purpuissance": {
+   "mediane_ms": 0.055,
+   "min_ms": 0.049,
+   "max_ms": 0.111,
+   "langage": "python"
+  },
+  "v3_ref": {
+   "mediane_ms": 0.054,
+   "min_ms": 0.046,
+   "max_ms": 0.13,
+   "langage": "python"
+  },
+  "v3_mcp": {
+   "mediane_ms": 0.054,
+   "min_ms": 0.051,
+   "max_ms": 0.089,
+   "langage": "python"
+  },
+  "v3_univers": {
+   "mediane_ms": 0.028,
+   "min_ms": 0.024,
+   "max_ms": 0.092,
+   "langage": "python"
+  },
+  "v3_rail": {
+   "mediane_ms": 0.027,
+   "min_ms": 0.023,
+   "max_ms": 0.078,
+   "langage": "python"
+  },
+  "v3_sovereign": {
+   "mediane_ms": 0.022,
+   "min_ms": 0.019,
+   "max_ms": 0.066,
+   "langage": "python"
+  },
+  "v3_anth": {
+   "mediane_ms": 0.021,
+   "min_ms": 0.018,
+   "max_ms": 0.062,
+   "langage": "python"
+  },
+  "v3_socle": {
+   "mediane_ms": 0.002,
+   "min_ms": 0.002,
+   "max_ms": 0.011,
+   "langage": "python"
+  }
+ }
+}

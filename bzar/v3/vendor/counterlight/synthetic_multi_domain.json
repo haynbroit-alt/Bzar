@@ -1,0 +1,129 @@
+{
+  "run_mode": "synthetic",
+  "run": {
+    "run_id": "synthetic-multidomain-demo-v1",
+    "as_of": "2026-12-13T20:00:00Z",
+    "profile_version": "baseline-0.1"
+  },
+  "brief": "Find useful, evidence-grounded paths without selecting a sector, product, buyer, or platform.",
+  "seeded_domains": [],
+  "seeded_taxonomy": [],
+  "sources": [
+    {
+      "id": "syn-clinic-a",
+      "url": "https://clinic-a.example/notices/1",
+      "title": "Synthetic clinic scheduling note A",
+      "origin_id": "synthetic-clinic-a",
+      "content_hash": "synthetic-hash-a1",
+      "text": "Synthetic scenario: some appointments are missed."
+    },
+    {
+      "id": "syn-clinic-b",
+      "url": "https://clinic-b.example/notices/2",
+      "title": "Synthetic clinic scheduling note B",
+      "origin_id": "synthetic-clinic-b",
+      "content_hash": "synthetic-hash-b1",
+      "text": "Synthetic scenario: a second organization describes scheduling friction."
+    },
+    {
+      "id": "syn-factory-a",
+      "url": "https://factory.example/compliance/3",
+      "title": "Synthetic manufacturing record",
+      "origin_id": "synthetic-factory-a",
+      "content_hash": "synthetic-hash-c1",
+      "text": "Synthetic scenario: maintenance documentation becomes inconsistent."
+    },
+    {
+      "id": "syn-island-a",
+      "url": "https://island.example/maintenance/4",
+      "title": "Synthetic remote maintenance record",
+      "origin_id": "synthetic-island-a",
+      "content_hash": "synthetic-hash-d1",
+      "text": "Synthetic scenario: a remote sensor repair can be delayed."
+    }
+  ],
+  "observations": [
+    {
+      "id": "obs-clinic-a",
+      "axis": "appointment scheduling friction",
+      "source_ids": ["syn-clinic-a"],
+      "polarity": "supports",
+      "text": "Synthetic record mentions missed appointments.",
+      "scope": "one invented note"
+    },
+    {
+      "id": "obs-clinic-b",
+      "axis": "appointment scheduling friction",
+      "source_ids": ["syn-clinic-b"],
+      "polarity": "contradicts",
+      "text": "Synthetic record says a reminder process resolved the described issue.",
+      "scope": "one invented counterexample"
+    },
+    {
+      "id": "obs-factory-a",
+      "axis": "manufacturing documentation drift",
+      "source_ids": ["syn-factory-a"],
+      "polarity": "supports",
+      "text": "Synthetic record mentions inconsistent maintenance documentation.",
+      "scope": "one invented note"
+    },
+    {
+      "id": "obs-island-a",
+      "axis": "remote sensor repair logistics",
+      "source_ids": ["syn-island-a"],
+      "polarity": "supports",
+      "text": "Synthetic record mentions a delayed repair.",
+      "scope": "one invented note"
+    }
+  ],
+  "countersearches": {
+    "appointment scheduling friction": {
+      "status": "completed_with_evidence",
+      "evidence_refs": ["obs-clinic-b"],
+      "change_conditions": ["A current primary source showing the process reliably prevents missed appointments would reduce this hypothesis."]
+    }
+  },
+  "hypotheses": [],
+  "signals": [
+    {
+      "id": "sig-tender",
+      "signal_kind": "tender_open",
+      "source_ref": "https://procurement.example/tender/demo",
+      "source_status": "synthetic_fixture",
+      "deadline": "2026-12-21T10:00:00+01:00"
+    },
+    {
+      "id": "sig-aggregated-job",
+      "signal_kind": "aggregated_job_posting",
+      "aggregator_source_ref": "https://jobs-aggregator.example/post/demo",
+      "original_source_ref": null,
+      "source_lineage_status": "unresolved",
+      "source_status": "synthetic_fixture"
+    },
+    {
+      "id": "sig-conditional-reward",
+      "signal_kind": "conditional_reward_program",
+      "source_ref": "https://security.example/program/demo",
+      "source_status": "synthetic_fixture",
+      "conditions": ["Eligibility and scope would require separate confirmation."]
+    },
+    {
+      "id": "sig-unmapped",
+      "signal_kind": "community-maintenance-bounty",
+      "source_ref": "https://community.example/opportunity/demo",
+      "source_status": "synthetic_fixture"
+    }
+  ],
+  "unknowns": {
+    "buyer_budget": "unknown",
+    "procurement_cycle": "absent",
+    "willingness_to_pay": "unknown",
+    "regulatory_scope": "not_applicable"
+  },
+  "run_profile": {
+    "budget_eur": 0,
+    "external_llm_default": false,
+    "allowed_adapters": ["local_reasoning", "public_read_only"],
+    "write_or_transaction_adapters": ["email_send", "publish", "checkout"]
+  }
+}

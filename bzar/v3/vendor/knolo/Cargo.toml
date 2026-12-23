@@ -1,0 +1,15 @@
+[package]
+name = "bzar-knolo-verify"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+knolo-core-rust = { path = "core-rust" }
+
+[[bin]]
+name = "knolo_verify"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 2

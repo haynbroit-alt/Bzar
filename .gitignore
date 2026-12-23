@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+
+# caches de compilation v3
+bzar/v3/vendor/knolo/target/

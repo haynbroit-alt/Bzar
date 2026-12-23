@@ -1,0 +1,13 @@
+{
+  "objet": "1/1 déclaré, jamais publié",
+  "payload_sha256": "9b2baf7ca75e5c443f104aa4c8d99936248c308e033f3515300e4d59bfa901c9",
+  "nonce": 69218288,
+  "preuve_travail_sha256": "000000053cc5063a1a6b0199c8433617c054e2ddcc6d11f7b7521fe6dfe8e192",
+  "bits_zero": 29,
+  "probabilite_par_essai": "1/536870912",
+  "duree_recherche_secondes": 80.2,
+  "horodatage": "préparé non soumis, date non prouvée",
+  "doi": "préparé non soumis, non actif",
+  "valeur_marchande": "aucune promise, inconnue",
+  "limites": "rareté mondiale, propriété légale, originalité mondiale non prouvées; copie possible"
+}

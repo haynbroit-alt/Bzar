@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comptoir Caisse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+/* Concept : un comptoir de zinc parisien. Une colonne d'appli étroite, une seule couleur vive (vert-de-gris = « payé »),
+   le laiton réservé aux tampons de fidélité. Le zinc sert de fond, la caisse se lit en gros chiffres. */
+:root{
+  --bg:#E4E8EA; --surface:#F5F7F8; --surface-2:#D9DFE2; --ink:#10181D; --ink-2:#4A5961; --line:#C2CBD0;
+  --accent:#0A7C5A; --accent-ink:#FFFFFF; --accent-soft:#CDE8DF;
+  --brass:#8F6612; --brass-soft:#E8D7A9; --warn:#A8481A; --warn-soft:#F1D9C9;
+  --f-display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --f-body:'Instrument Sans','Helvetica Neue',Arial,sans-serif;
+  --f-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0A0F13; --surface:#131A20; --surface-2:#1B242C; --ink:#E8EEF1; --ink-2:#8D9EA8; --line:#25313A;
+  --accent:#4FE0B0; --accent-ink:#05251A; --accent-soft:#0F2D25;
+  --brass:#DDB76E; --brass-soft:#2D2514; --warn:#F0A072; --warn-soft:#331F12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A0F13; --surface:#131A20; --surface-2:#1B242C; --ink:#E8EEF1; --ink-2:#8D9EA8; --line:#25313A;
+  --accent:#4FE0B0; --accent-ink:#05251A; --accent-soft:#0F2D25;
+  --brass:#DDB76E; --brass-soft:#2D2514; --warn:#F0A072; --warn-soft:#331F12; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.45 var(--f-body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 0;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.app{max-width:440px;margin:0 auto;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+.num{font-variant-numeric:tabular-nums}
+
+/* en-tête */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:18px 8px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{flex:none}
+.brand b{font:800 22px/1 var(--f-display);letter-spacing:-.02em}
+.shop{font:500 12px/1.2 var(--f-mono);color:var(--ink-2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demo{flex:none;font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--brass);background:var(--brass-soft);padding:7px 9px;border-radius:99px}
+
+/* écrans */
+.screen{display:flex;flex-direction:column;gap:14px;padding-top:8px}
+.eyebrow{font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+h2{font:700 26px/1.1 var(--f-display);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.lead{color:var(--ink-2);margin:0;max-width:60ch}
+
+/* caisse */
+.amount{padding:20px 4px 6px;display:flex;flex-direction:column;gap:6px}
+.amount output{display:block;font:800 clamp(56px,17vw,76px)/1 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.amount output.zero{color:var(--ink-2);opacity:.55}
+.sub{font:500 13px/1.3 var(--f-mono);color:var(--ink-2);min-height:1.3em}
+.sub b{color:var(--accent);font-weight:500}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);border-radius:14px;padding:4px}
+.seg button{padding:10px 0;border-radius:11px;font:600 14px/1 var(--f-mono);color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.sel{width:100%;appearance:none;-webkit-appearance:none;background:var(--surface-2);color:var(--ink);border:0;border-radius:14px;padding:13px 12px;font:600 13px/1 var(--f-mono);text-overflow:ellipsis}
+.opts .sw{grid-column:1/-1;min-height:46px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface-2);border-radius:14px;padding:4px 12px;font:600 13px/1.1 var(--f-mono);color:var(--ink-2);text-align:left}
+.sw i{flex:none;width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:var(--surface);transition:transform .2s}
+.sw[aria-pressed="true"]{color:var(--ink)}
+.sw[aria-pressed="true"] i{background:var(--accent)}
+.sw[aria-pressed="true"] i::after{transform:translateX(14px)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{height:58px;border-radius:18px;background:var(--surface);box-shadow:0 1px 0 var(--line);font:600 26px/1 var(--f-display);transition:transform .08s}
+.pad button:active{transform:scale(.96);background:var(--surface-2)}
+.pad .fn{font-size:18px;color:var(--ink-2)}
+.go{display:flex;flex-direction:column;align-items:center;gap:4px;height:68px;justify-content:center;border-radius:22px;background:var(--accent);color:var(--accent-ink);font:700 19px/1.1 var(--f-display);letter-spacing:-.01em;transition:transform .08s,opacity .2s}
+.go small{font:500 12px/1 var(--f-mono);opacity:.8}
+.go:active{transform:scale(.985)}
+.go:disabled{opacity:.35;cursor:not-allowed}
+.ghost{height:48px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line);font:600 14px/1 var(--f-body);color:var(--ink)}
+.ghost:disabled{opacity:.35;cursor:not-allowed}
+.ghost:active{background:var(--surface-2)}
+.fine{font:400 12px/1.5 var(--f-mono);color:var(--ink-2);margin:6px 0 0}
+
+/* encaisser */
+.slip{background:var(--surface);border-radius:28px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(0,0,0,.35)}
+.slip-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.slip-head output{font:800 38px/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.slip-head output small{font:500 14px/1 var(--f-mono);letter-spacing:0;color:var(--ink-2);margin-left:4px}
+.qrbox{background:#fff;border-radius:20px;padding:10px;aspect-ratio:1;width:100%;display:grid;place-items:center;position:relative}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrbox{max-width:300px;align-self:center}
+.actions{position:sticky;bottom:0;z-index:6;display:flex;flex-direction:column;gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 78%,transparent)}
+body.focus .tabs{display:none}
+body.focus .app{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.qrbox .scan{position:absolute;left:10px;right:10px;height:2px;background:linear-gradient(90deg,transparent,#0A7C5A,transparent);animation:scan 2.6s ease-in-out infinite;top:12px}
+@keyframes scan{0%,100%{top:12px;opacity:.0}10%{opacity:1}50%{top:calc(100% - 14px);opacity:1}90%{opacity:1}}
+.lines{display:grid;gap:6px;font:400 13px/1.3 var(--f-mono);color:var(--ink-2)}
+.lines div{display:flex;justify-content:space-between;gap:12px}
+.lines b{font-weight:500;color:var(--ink)}
+.status{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--surface-2);font:500 13px/1.2 var(--f-mono)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--brass);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.6);opacity:.5}}
+.status.ok{background:var(--accent-soft);color:var(--accent)}
+.status.ok .dot{background:var(--accent);animation:none}
+.url{display:flex;align-items:center;gap:8px;font:400 11.5px/1.3 var(--f-mono);color:var(--ink-2)}
+.url span{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.url button{flex:none;padding:7px 10px;border-radius:10px;box-shadow:inset 0 0 0 1.5px var(--line);font:500 12px/1 var(--f-mono)}
+.ok-stage{display:flex;flex-direction:column;gap:14px}
+.check{width:84px;height:84px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin:6px auto 0;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.check svg{width:44px;height:44px}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.center{text-align:center}
+
+/* tampons */
+.cards{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--surface);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 0 var(--line)}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card header b{font:500 13px/1 var(--f-mono)}
+.card header span{font:500 12px/1 var(--f-mono);color:var(--ink-2)}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.st{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink-2);font:600 12px/1 var(--f-mono)}
+.st.on{background:var(--brass-soft);box-shadow:inset 0 0 0 2px var(--brass);color:var(--brass)}
+.st.on.new{animation:stamp .6s cubic-bezier(.2,1.5,.4,1)}
+.st.gift{border-style:dashed}
+@keyframes stamp{from{transform:scale(1.9) rotate(-18deg);opacity:0}}
+.st svg{width:56%;height:56%}
+.rules{display:grid;gap:8px;margin:0;padding:0;list-style:none;color:var(--ink-2);font-size:13.5px}
+.rules li{display:grid;grid-template-columns:18px 1fr;gap:8px}
+.rules svg{width:18px;height:18px;margin-top:1px;color:var(--accent)}
+
+/* journal */
+.test{background:var(--surface);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.share{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.share output{font:800 44px/1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.verdict{font:500 12px/1.3 var(--f-mono);padding:7px 10px;border-radius:99px;background:var(--surface-2);text-align:right}
+.verdict.good{background:var(--accent-soft);color:var(--accent)}
+.verdict.bad{background:var(--warn-soft);color:var(--warn)}
+.meter{position:relative;height:12px;border-radius:99px;background:var(--surface-2);margin-bottom:18px}
+.meter .fill{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--accent);transition:width .5s}
+.meter .tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.meter .tick em{white-space:nowrap;position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:500 10.5px/1 var(--f-mono);font-style:normal;color:var(--ink-2)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--surface);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.kpi span{font:500 10.5px/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.kpi b{font:700 19px/1 var(--f-display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.list{display:flex;flex-direction:column;background:var(--surface);border-radius:24px;overflow:hidden}
+.row{display:grid;grid-template-columns:46px 1fr auto;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row time{font:500 12px/1 var(--f-mono);color:var(--ink-2)}
+.row .what{min-width:0}
+.row .what b{display:block;font-weight:600;font-size:14px}
+.row .what small{display:block;font:400 11.5px/1.3 var(--f-mono);color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .amt{font:700 16px/1 var(--f-display);font-variant-numeric:tabular-nums;text-align:right}
+.row .amt small{display:block;margin-top:4px;font:500 11px/1 var(--f-mono);color:var(--accent)}
+.tag{display:inline-block;font:500 10px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--surface-2);color:var(--ink-2);padding:3px 5px;border-radius:5px;margin-left:6px;vertical-align:1px}
+textarea.csv{width:100%;height:120px;font:400 11px/1.4 var(--f-mono);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px}
+
+/* barre d'onglets */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:linear-gradient(to top,var(--bg) 70%,transparent)}
+.tabs nav{max-width:440px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;background:var(--surface);padding:5px;border-radius:22px;box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(0,0,0,.5)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0 8px;border-radius:17px;font:600 10.5px/1 var(--f-mono);color:var(--ink-2)}
+.tabs button svg{width:22px;height:22px}
+.tabs button[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);font:500 13px/1.3 var(--f-mono);padding:11px 16px;border-radius:99px;transition:.25s;z-index:20;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.demo.test{color:var(--warn);background:var(--warn-soft)}
+.notice{display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:var(--accent-soft);color:var(--ink);border-radius:18px;padding:14px 16px;font-size:14px}
+.notice b{font:700 15px/1.2 var(--f-display)}
+.notice.warn{background:var(--warn-soft)}
+.notice .ghost{padding:0 16px;height:40px;background:var(--surface)}
+.form{display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field>span{font:500 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.field input{width:100%;min-width:0;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:13px 12px;font:500 14px/1.2 var(--f-mono)}
+.field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{display:flex;flex-direction:column;gap:6px;padding:22px 18px;background:var(--surface);border-radius:24px;color:var(--ink-2);font-size:14px}
+.empty b{color:var(--ink);font:700 16px/1.2 var(--f-display)}
+.linkbtn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.tag.ok{background:var(--accent-soft);color:var(--accent)}
+.status.bad{background:var(--warn-soft);color:var(--warn)}
+.status.bad .dot{background:var(--warn)}
+
+.hright{display:flex;align-items:center;gap:8px;flex:none}
+.lang{appearance:none;-webkit-appearance:none;background:var(--surface-2);color:var(--ink);border:0;border-radius:99px;padding:7px 10px;font:500 12px/1 var(--f-mono);max-width:104px}
+[dir=rtl] .pad,[dir=rtl] .meter,[dir=rtl] .qrbox,[dir=rtl] .stamps{direction:ltr}
+[dir=rtl] .amount output,[dir=rtl] .slip-head output,[dir=rtl] .share output,[dir=rtl] .url span,[dir=rtl] .field input{direction:ltr;text-align:right}
+[dir=rtl] .meter .fill{inset:0 auto 0 0}
+[dir=rtl] body{font-family:'Instrument Sans','Segoe UI',Tahoma,Arial,sans-serif}
+
+.sub.bad{color:var(--warn)}
+.exp{font:500 12px/1.2 var(--f-mono);color:var(--ink-2)}
+.exp.bad{color:var(--warn);font-weight:600}
+.qrbox.expired svg,.cust-qr.expired svg{opacity:.08}
+.addr{font:500 16px/1.7 var(--f-mono);background:var(--surface);border-radius:16px;padding:12px 14px;overflow-wrap:anywhere;direction:ltr;text-align:left}
+.addr .hl{color:var(--accent);font-weight:600}
+.actions .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions .row2 .ghost{height:auto;min-height:48px;padding:8px 10px;font-size:13px;line-height:1.2}
+.cust{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:auto}
+.cust-top{display:flex;justify-content:space-between;gap:12px;align-items:center;font:600 14px/1.2 var(--f-mono);color:var(--ink-2)}
+.cust-top b{font:800 20px/1 var(--f-display);color:var(--ink);letter-spacing:-.02em}
+.cust-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:0}
+.cust-pay{display:flex;flex-direction:column;gap:2px}
+.cust-pay span{font:500 13px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.cust-pay output{font:800 clamp(56px,19vw,120px)/1 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cust-pay output small{font:600 .3em/1 var(--f-mono);margin-inline-start:.2em;color:var(--ink-2);letter-spacing:0}
+.cust-disc{display:flex;flex-direction:column;gap:2px;background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:10px 22px}
+.cust-disc b{font:800 clamp(20px,6vw,34px)/1.1 var(--f-display)}
+.cust-disc span{font:600 clamp(14px,4vw,20px)/1.2 var(--f-body)}
+.cust-qr{background:#fff;border-radius:24px;padding:12px;width:min(84vw,46vh,520px);aspect-ratio:1}
+.cust-qr svg{width:100%;height:100%;display:block}
+.cust-local{font:500 15px/1.3 var(--f-mono);color:var(--ink-2)}
+.cust-status{font:600 14px/1.2 var(--f-mono);color:var(--ink-2)}
+.cust-status.bad{color:var(--warn)}
+.cust-hint{font:700 clamp(16px,4.6vw,24px)/1.2 var(--f-display)}
+.cust-exit{align-self:center;padding:10px 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);font:500 12px/1 var(--f-mono);color:var(--ink-2);position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.cust-exit::after{content:"";position:absolute;inset:0;background:var(--accent);opacity:.3;transform:scaleX(0);transform-origin:left}
+.cust-exit.hold::after{transform:scaleX(1);transition:transform .7s linear}
+.cust-done{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.cust-done b{font:800 clamp(40px,12vw,80px)/1 var(--f-display)}
+.cust.done .cust-main,.cust.done .cust-top,.cust.done .cust-exit{display:none}
+.cust.done .cust-done{display:flex}
+body.cust-open{overflow:hidden}
+[dir=rtl] .cust-qr{direction:ltr}
+
+.pin{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.pin-box{width:min(360px,100%);background:var(--surface);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.pin-box>b{font:800 22px/1.1 var(--f-display)}
+.pin-sub{color:var(--ink-2);font-size:13px}
+.dots{display:flex;gap:12px;justify-content:center;padding:6px}
+.dots i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}
+.dots i.on{background:var(--accent);box-shadow:none}
+.pin .pad button{height:52px;background:var(--surface-2)}
+.h3{font:700 16px/1.2 var(--f-display);margin:8px 0 0}
+.auditl{display:flex;flex-direction:column;background:var(--surface);border-radius:18px;overflow:hidden}
+.auditl .sub{padding:14px 16px}
+.row2l{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.row2l:last-child{border-bottom:0}
+.row2l time{font:500 11px/1.4 var(--f-mono);color:var(--ink-2)}
+.row2l b{font-weight:600}
+.row2l small{grid-column:1/-1;font:400 11.5px/1.3 var(--f-mono);color:var(--ink-2);overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="var(--accent)"/><path d="M8 13h18M8 17.5h18M8 22h11" stroke="var(--accent-ink)" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <div style="min-width:0"><b>Comptoir</b><div class="shop" id="shopName">Votre boutique</div></div>
+    </div>
+    <div class="hright"><select class="lang" id="lang" aria-label="Language"></select><span class="demo" id="netPill"></span></div>
+  </header>
+
+  <!-- CAISSE -->
+  <section class="screen" id="s-caisse" aria-label="Caisse">
+    <div class="notice" id="setupNote" hidden>
+      <b id="setupT"></b>
+      <span id="setupX"></span>
+      <button class="ghost" id="setupBtn" data-go="reglages"></button>
+    </div>
+    <div class="notice warn" id="tamperNote" hidden><b data-i18n="tamperT"></b><span data-i18n="tamperX"></span><button class="ghost" id="tamperBtn" data-i18n="tamperBtn"></button></div>
+    <div class="amount">
+      <span class="eyebrow" data-i18n="amountLbl"></span>
+      <output id="amt" class="zero">0,00 €</output>
+      <div class="sub" id="amtSub">Tapez le prix, comme sur un terminal.</div>
+    </div>
+    <div class="opts">
+      <select class="sel" id="cur" data-i18n-aria="curAria"></select>
+      <select class="sel" id="tok" data-i18n-aria="tokAria"></select>
+      <button class="sw" id="disc" aria-pressed="true"><span id="discLbl">Remise −5 % si paiement stablecoin</span><i></i></button>
+    </div>
+    <div class="pad" id="pad">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="fn" data-k="c" data-i18n-aria="clearAll">C</button><button data-k="0">0</button><button class="fn" data-k="b" data-i18n-aria="delOne">⌫</button>
+    </div>
+    <button class="go" id="go" disabled><span>Encaisser en EURC</span><small id="goSub">saisissez un montant</small></button>
+    <button class="ghost" id="other" disabled data-i18n="other"></button>
+    <p class="fine" id="ratesInfo"></p>
+  </section>
+
+  <!-- ENCAISSER -->
+  <section class="screen" id="s-encaisser" aria-label="Encaisser" hidden>
+    <div id="qrStage" class="ok-stage">
+      <div class="slip">
+        <div class="slip-head"><span class="eyebrow" data-i18n="scan"></span><output id="qTok"></output></div>
+        <div class="qrbox" id="qrbox"><span class="scan"></span></div>
+        <div class="lines" id="qLines"></div>
+        <div class="status" id="qStatus"><span class="dot"></span><span>…</span></div>
+        <div class="exp" id="qExp"></div><button class="ghost" id="renew" hidden data-i18n="renew"></button>
+        <div class="url"><span id="qUrl"></span><button id="qCopy" data-i18n="copy"></button></div>
+        <a class="ghost linkbtn" id="openw" href="#" data-i18n="payHere"></a>
+      </div>
+      <div class="actions">
+        <button class="go" id="custBtn"><span data-i18n="custBtn"></span><small data-i18n="custBtnSub"></small></button>
+        <div class="row2">
+          <button class="ghost" id="manual" data-i18n="manual"></button>
+          <button class="ghost" id="cancel" data-i18n="cancel"></button>
+        </div>
+      </div>
+    </div>
+    <div id="okStage" class="ok-stage" hidden>
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h2 class="center" id="okTitle"></h2>
+      <p class="lead center" id="okText"></p>
+      <div class="slip"><div class="lines" id="okLines"></div></div>
+      <button class="go" id="again"><span data-i18n="again"></span></button>
+    </div>
+  </section>
+
+  <!-- TAMPONS -->
+  <section class="screen" id="s-tampons" aria-label="Fidélité" hidden>
+    <span class="eyebrow" data-i18n="tampE"></span>
+    <h2 data-i18n="tampH"></h2>
+    <p class="lead" data-i18n="tampL"></p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="screen" id="s-journal" aria-label="Journal" hidden>
+    <span class="eyebrow" data-i18n="jE"></span>
+    <h2 data-i18n="jH"></h2>
+    <div class="test">
+      <div class="share"><output id="shareN">0 %</output><span class="verdict" id="verdict"></span></div>
+      <div class="meter" aria-hidden="true"><div class="fill" id="fill"></div><span class="tick" style="left:10%"><em>10 %</em></span><span class="tick" style="left:30%"><em>30 %</em></span></div>
+      <div class="sub" id="shareSub"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="sub" id="integ"></div>
+    <div class="list" id="list"></div>
+    <button class="ghost" id="csv" data-i18n="csvBtn"></button>
+    <textarea class="csv" id="csvBox" readonly hidden data-i18n-aria="csvAria"></textarea>
+    <p class="fine" data-i18n="jFine"></p>
+  </section>
+
+  <!-- TEST DE L'ADRESSE -->
+  <section class="screen" id="s-test" aria-label="Test" hidden>
+    <span class="eyebrow" data-i18n="tE"></span>
+    <h2 data-i18n="tTitle"></h2>
+    <p class="lead" data-i18n="tLead"></p>
+    <div class="addr" id="tAddr"></div>
+    <label class="field"><span data-i18n="tToken"></span><select class="sel" id="tTok"></select></label>
+    <div class="qrbox" id="tQr"></div>
+    <div class="url"><span id="tUrl"></span><button id="tCopy" data-i18n="copy"></button></div>
+    <p class="lead" data-i18n="tStep1"></p>
+    <div class="status" id="tStatus"><span class="dot"></span><span>…</span></div>
+    <label class="field"><span data-i18n="tStep2"></span><input id="tAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="0.000000"></label>
+    <button class="go" id="tCheck"><span data-i18n="tCheck"></span></button>
+    <div class="sub" id="tMsg" role="status"></div>
+    <button class="ghost" id="tBack" data-i18n="tBack"></button>
+  </section>
+
+  <!-- RÉGLAGES -->
+  <section class="screen" id="s-reglages" aria-label="Réglages" hidden>
+    <span class="eyebrow" data-i18n="sE"></span>
+    <h2 data-i18n="sH"></h2>
+    <p class="lead" data-i18n="sLead"></p>
+    <div class="notice warn"><b data-i18n="warnT"></b><span data-i18n="warnX"></span></div>
+    <div class="form">
+      <label class="field"><span data-i18n="fShop"></span><input id="cfgShop" type="text" maxlength="40" autocomplete="off" placeholder="Café du Passage"></label>
+      <label class="field"><span data-i18n="fAddr"></span><input id="cfgAddr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-ph="fAddrPh"></label>
+      <label class="field"><span data-i18n="fNet"></span><select class="sel" id="cfgNet"><option value="main" data-i18n="netMain"></option><option value="test" data-i18n="netTest"></option></select></label>
+      <label class="field"><span data-i18n="fRpc"></span><input id="cfgRpc" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+      <div class="two">
+        <label class="field"><span data-i18n="fDisc"></span><input id="cfgDisc" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label class="field"><span data-i18n="fTax"></span><input id="cfgTax" type="text" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <button class="go" id="cfgSave"><span data-i18n="save"></span></button>
+      <div class="sub" id="cfgMsg" role="status"></div>
+      <div class="sub" id="testState"></div><button class="ghost" id="cfgTestBtn" hidden data-i18n="tBtn"></button>
+      <div class="sub" id="pinState"></div><button class="ghost" id="pinBtn"></button>
+      <h3 class="h3" data-i18n="auditTitle"></h3><div class="auditl" id="auditList"></div>
+      <p class="fine" data-i18n="secFine"></p>
+    </div>
+    <p class="fine" data-i18n="sFine"></p>
+    <button class="ghost" id="wipe" data-i18n="wipe"></button>
+  </section>
+</div>
+
+<div class="pin" id="pin" role="dialog" aria-modal="true" hidden>
+  <div class="pin-box">
+    <b id="pinT"></b><span class="pin-sub" id="pinS"></span>
+    <div class="dots" id="pinDots" dir="ltr"></div>
+    <div class="sub bad" id="pinMsg" role="alert"></div>
+    <div class="pad" id="pinPad" dir="ltr">
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <span></span><button data-k="0">0</button><button class="fn" data-k="b" aria-label="⌫">⌫</button>
+    </div>
+    <button class="ghost" id="pinCancel" data-i18n="pinCancel"></button>
+  </div>
+</div>
+<div class="cust" id="cust" role="dialog" aria-modal="true" hidden>
+  <div class="cust-top"><b id="cShop"></b><span id="cTimer"></span></div>
+  <div class="cust-main">
+    <div class="cust-pay"><span data-i18n="custPay"></span><output id="cTok"></output></div>
+    <div class="cust-disc" id="cDisc" hidden></div>
+    <div class="cust-qr" id="cQr"></div>
+    <div class="cust-local" id="cLocal"></div>
+    <div class="cust-status" id="cStatus"></div>
+    <div class="cust-hint" data-i18n="custScan"></div>
+  </div>
+  <div class="cust-done"><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><b data-i18n="custOk"></b></div>
+  <button class="cust-exit" id="cExit" data-i18n="custExit"></button>
+</div>
+<div class="tabs"><nav data-i18n-aria="nav">
+  <button data-go="caisse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7.5h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span data-i18n="tabCaisse"></span></button>
+  <button data-go="tampons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="6"/><path d="M8 19h8M12 16v3"/></svg><span data-i18n="tabTampons"></span></button>
+  <button data-go="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg><span data-i18n="tabJournal"></span></button>
+  <button data-go="reglages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span data-i18n="tabReglages"></span></button>
+</nav></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var I={
+fr:{
+shopDef:"Votre boutique",netMainPill:"Réel",netTestPill:"Test",
+setupT:"Une étape avant d'encaisser",setupX:"Ajoutez l'adresse de votre portefeuille Solana. L'argent des clients arrivera directement dessus.",setupBtn:"Ouvrir les réglages",
+amountLbl:"Montant à encaisser",amtHint:"Tapez le prix, comme sur un terminal.",curAria:"Devise du prix",tokAria:"Jeton de paiement",clearAll:"Tout effacer",delOne:"Effacer un chiffre",
+disc:"Remise −{0} % si paiement stablecoin",go:"Encaisser en {0}",goNone:"saisissez un montant",goReady:"≈ {0} {1} · directement dans votre portefeuille",other:"Vente payée autrement (carte, espèces)",
+payerPays:"Le client paie <b>{0}</b> au lieu de {1} (remise {2})",noDisc:"Prix affiché sans remise",noteUSDT:"USDT : non conforme MiCA, à réserver aux pays hors UE.",outEU:"hors UE",
+ratesLive:"Taux de change en direct (BCE, {0}). 1 EURC = 1 €, 1 USDC = 1 $ (hypothèse).",ratesFb:"Taux de change de secours (BCE, 27/11/2026), pas en direct. 1 EURC = 1 €, 1 USDC = 1 $ (hypothèse).",
+toastOther:"Vente notée : {0} (hors QR)",tooSmall:"Montant trop petit",
+tabCaisse:"Caisse",tabTampons:"Tampons",tabJournal:"Journal",tabReglages:"Réglages",nav:"Navigation",
+scan:"Le client scanne",rowPrice:"Prix affiché",rowDisc:"Remise stablecoin",rowPays:"Le client paie",none:"aucune",rowFx:"Change",
+waiting:"En attente du portefeuille du client",seen:"Transaction vue, vérification…",tooLow:"Montant reçu trop faible : {0} {1}",rpcDown:"Lecture automatique indisponible : confirmez à la main en bas",
+copy:"Copier",copied:"Lien Solana Pay copié",payHere:"Payer depuis ce téléphone",manual:"J'ai reçu l'argent : confirmer à la main",cancel:"Annuler la vente",
+received:"Paiement reçu",okTitle:"{0} {1} reçus",stamp8:"Huit tampons : le prochain achat est offert à ce client.",stampN:"Tampon ajouté : {0} sur 8.",vOnly:"Paiement vérifié sur le réseau.",
+handNoStamp:"Confirmé à la main : aucun tampon, le client n'est pas identifié.",rowPriceS:"Prix",rowDiscS:"Remise",rowEur:"Valeur en euros",rowVerif:"Vérification",verNet:"sur le réseau ✓",verHand:"à la main",rowSig:"Signature",again:"Nouvelle vente",qrAria:"QR Solana Pay",
+tampE:"Fidélité",tampH:"Huit paiements, le neuvième est offert",tampL:"Un tampon par paiement vérifié sur le réseau. Le portefeuille du client est lu dans la transaction, il n'y a aucun compte à créer. La récompense est offerte par vous. Il n'y a aucun jeton à acheter ou échanger.",
+wallet:"Portefeuille {0}",freeOne:"{0} offert",freeMany:"{0} offerts",emptyT:"Aucun client identifié pour l'instant",emptyX:"Les tampons apparaissent dès qu'un client paie avec son portefeuille et que le paiement est vérifié sur le réseau.",
+jE:"Journal",jH:"Combien de clients paient par QR ?",vNone:"Pas encore de vente",vLow:"Sous 10 % : abandon",vHigh:"Plus de 30 % : on répète",vMid:"Zone grise : on continue",
+shareSub:"Ventes par QR : {0} sur {1}. Seuils du test : moins de 10 % abandonne l'idée, plus de 30 % la valide.",kQr:"Encaissé QR",kDisc:"Remises payées",kTot:"Total (en €)",
+tagOk:"vérifié",tagHand:"à la main",tagOut:"hors Comptoir",cash:"Carte / espèces",jEmptyT:"Aucune vente pour l'instant",jEmptyX:"Les ventes encaissées apparaîtront ici, avec leur preuve sur le réseau.",
+csvBtn:"Copier l'export comptable (CSV)",csvAria:"Export CSV",jFine:"Les ventes sont gardées sur ce téléphone, dans ce navigateur. Copiez l'export de temps en temps : si vous effacez les données du navigateur, le journal disparaît.",
+csvOk:"Export copié ({0} lignes)",selected:"Sélectionné : copiez-le à la main",noCopy:"Copie impossible ici",
+sE:"Réglages",sH:"Où arrive l'argent",sLead:"Les paiements vont directement de votre client à votre portefeuille. Comptoir ne touche jamais l'argent et ne garde aucune clé.",
+warnT:"Vérifiez l'adresse deux fois.",warnX:"Un paiement envoyé à une mauvaise adresse ne revient pas. Faites d'abord un essai de 0,01 avec un autre portefeuille à vous.",
+fShop:"Nom de la boutique",fAddr:"Adresse de votre portefeuille Solana",fAddrPh:"Collez l'adresse (32 à 44 caractères)",fNet:"Réseau",netMain:"Réseau principal (argent réel)",netTest:"Réseau de test (argent sans valeur)",
+fRpc:"Serveur de lecture (RPC)",fDisc:"Remise stablecoin (%)",fTax:"Taxe incluse (%)",fLang:"Langue",save:"Enregistrer",
+sFine:"La taxe sert seulement à l'export. Réglez-la avec votre comptable. La remise est à votre charge : vous recevez le prix moins la remise.",
+wipe:"Effacer toutes les données de ce téléphone",wipeArm:"Touchez encore pour tout effacer",saved:"Adresse enregistrée : {0}",noAddr:"Aucune adresse enregistrée.",
+badAddr:"Adresse non valide. Une adresse Solana a 32 à 44 caractères, sans espace.",badPct:"La remise et la taxe sont des pourcentages entre 0 et 100.",badRpc:"Le serveur de lecture doit commencer par https://",
+savedMsg:"Enregistré. Adresse : {0} · {1}",savedToast:"Réglages enregistrés",wiped:"Données effacées"
+},
+en:{
+shopDef:"Your shop",netMainPill:"Live",netTestPill:"Test",
+setupT:"One step before taking payments",setupX:"Add your Solana wallet address. Customer payments go straight to it.",setupBtn:"Open settings",
+amountLbl:"Amount to charge",amtHint:"Type the price, like on a card terminal.",curAria:"Price currency",tokAria:"Payment token",clearAll:"Clear all",delOne:"Delete one digit",
+disc:"{0}% off when paying in stablecoin",go:"Charge in {0}",goNone:"enter an amount",goReady:"≈ {0} {1} · straight to your wallet",other:"Sale paid another way (card, cash)",
+payerPays:"Customer pays <b>{0}</b> instead of {1} ({2} off)",noDisc:"Price shown with no discount",noteUSDT:"USDT is not MiCA-compliant: use it outside the EU only.",outEU:"outside EU",
+ratesLive:"Live exchange rates (ECB, {0}). 1 EURC = €1, 1 USDC = $1 (assumption).",ratesFb:"Backup exchange rates (ECB, 27/11/2026), not live. 1 EURC = €1, 1 USDC = $1 (assumption).",
+toastOther:"Sale recorded: {0} (outside QR)",tooSmall:"Amount too small",
+tabCaisse:"Till",tabTampons:"Loyalty",tabJournal:"Log",tabReglages:"Settings",nav:"Navigation",
+scan:"Customer scans",rowPrice:"List price",rowDisc:"Stablecoin discount",rowPays:"Customer pays",none:"none",rowFx:"Exchange",
+waiting:"Waiting for the customer's wallet",seen:"Transaction seen, verifying…",tooLow:"Amount received too low: {0} {1}",rpcDown:"Automatic check unavailable: confirm by hand below",
+copy:"Copy",copied:"Solana Pay link copied",payHere:"Pay from this phone",manual:"I received the money: confirm by hand",cancel:"Cancel sale",
+received:"Payment received",okTitle:"{0} {1} received",stamp8:"Eight stamps: this customer's next purchase is free.",stampN:"Stamp added: {0} of 8.",vOnly:"Payment verified on the network.",
+handNoStamp:"Confirmed by hand: no stamp, the customer is not identified.",rowPriceS:"Price",rowDiscS:"Discount",rowEur:"Value in euros",rowVerif:"Verification",verNet:"on the network ✓",verHand:"by hand",rowSig:"Signature",again:"New sale",qrAria:"Solana Pay QR code",
+tampE:"Loyalty",tampH:"Eight payments, the ninth is free",tampL:"One stamp per payment verified on the network. The customer's wallet is read from the transaction, so there is no account to create. You give the reward. There is no token to buy or trade.",
+wallet:"Wallet {0}",freeOne:"{0} free",freeMany:"{0} free",emptyT:"No identified customer yet",emptyX:"Stamps appear once a customer pays with their wallet and the payment is verified on the network.",
+jE:"Sales log",jH:"How many customers pay by QR?",vNone:"No sales yet",vLow:"Under 10%: stop",vHigh:"Over 30%: repeat",vMid:"Grey zone: keep going",
+shareSub:"QR sales: {0} out of {1}. Test thresholds: under 10% kills the idea, over 30% confirms it.",kQr:"Collected by QR",kDisc:"Discounts paid",kTot:"Total (in €)",
+tagOk:"verified",tagHand:"by hand",tagOut:"outside Comptoir",cash:"Card / cash",jEmptyT:"No sales yet",jEmptyX:"Sales you take will show up here, with their proof on the network.",
+csvBtn:"Copy accounting export (CSV)",csvAria:"CSV export",jFine:"Sales are kept on this phone, in this browser. Copy the export now and then: if you clear the browser data, the log is gone.",
+csvOk:"Export copied ({0} lines)",selected:"Selected: copy it by hand",noCopy:"Cannot copy here",
+sE:"Settings",sH:"Where the money goes",sLead:"Payments go straight from your customer to your wallet. Comptoir never touches the money and holds no key.",
+warnT:"Check the address twice.",warnX:"A payment sent to a wrong address does not come back. Try 0.01 first from another wallet of yours.",
+fShop:"Shop name",fAddr:"Your Solana wallet address",fAddrPh:"Paste the address (32 to 44 characters)",fNet:"Network",netMain:"Main network (real money)",netTest:"Test network (worthless money)",
+fRpc:"Read server (RPC)",fDisc:"Stablecoin discount (%)",fTax:"Tax included (%)",fLang:"Language",save:"Save",
+sFine:"Tax is only used in the export. Settle it with your accountant. The discount is on you: you receive the price minus the discount.",
+wipe:"Erase all data on this phone",wipeArm:"Tap again to erase everything",saved:"Saved address: {0}",noAddr:"No address saved.",
+badAddr:"Invalid address. A Solana address has 32 to 44 characters, no spaces.",badPct:"Discount and tax are percentages between 0 and 100.",badRpc:"The read server must start with https://",
+savedMsg:"Saved. Address: {0} · {1}",savedToast:"Settings saved",wiped:"Data erased"
+},
+es:{
+shopDef:"Tu tienda",netMainPill:"Real",netTestPill:"Prueba",
+setupT:"Un paso antes de cobrar",setupX:"Añade la dirección de tu monedero Solana. Los pagos de los clientes llegarán directamente a él.",setupBtn:"Abrir ajustes",
+amountLbl:"Importe a cobrar",amtHint:"Escribe el precio, como en un datáfono.",curAria:"Moneda del precio",tokAria:"Token de pago",clearAll:"Borrar todo",delOne:"Borrar un dígito",
+disc:"−{0} % si pagas con stablecoin",go:"Cobrar en {0}",goNone:"introduce un importe",goReady:"≈ {0} {1} · directo a tu monedero",other:"Venta pagada de otra forma (tarjeta, efectivo)",
+payerPays:"El cliente paga <b>{0}</b> en vez de {1} (descuento {2})",noDisc:"Precio mostrado sin descuento",noteUSDT:"USDT no cumple MiCA: úsalo solo fuera de la UE.",outEU:"fuera de la UE",
+ratesLive:"Tipos de cambio en directo (BCE, {0}). 1 EURC = 1 €, 1 USDC = 1 $ (hipótesis).",ratesFb:"Tipos de cambio de reserva (BCE, 27/11/2026), no en directo. 1 EURC = 1 €, 1 USDC = 1 $ (hipótesis).",
+toastOther:"Venta anotada: {0} (fuera del QR)",tooSmall:"Importe demasiado pequeño",
+tabCaisse:"Caja",tabTampons:"Sellos",tabJournal:"Diario",tabReglages:"Ajustes",nav:"Navegación",
+scan:"El cliente escanea",rowPrice:"Precio mostrado",rowDisc:"Descuento stablecoin",rowPays:"El cliente paga",none:"ninguno",rowFx:"Cambio",
+waiting:"Esperando el monedero del cliente",seen:"Transacción vista, verificando…",tooLow:"Importe recibido demasiado bajo: {0} {1}",rpcDown:"Lectura automática no disponible: confirma a mano abajo",
+copy:"Copiar",copied:"Enlace Solana Pay copiado",payHere:"Pagar desde este teléfono",manual:"He recibido el dinero: confirmar a mano",cancel:"Cancelar la venta",
+received:"Pago recibido",okTitle:"{0} {1} recibidos",stamp8:"Ocho sellos: la próxima compra de este cliente es gratis.",stampN:"Sello añadido: {0} de 8.",vOnly:"Pago verificado en la red.",
+handNoStamp:"Confirmado a mano: sin sello, el cliente no está identificado.",rowPriceS:"Precio",rowDiscS:"Descuento",rowEur:"Valor en euros",rowVerif:"Verificación",verNet:"en la red ✓",verHand:"a mano",rowSig:"Firma",again:"Nueva venta",qrAria:"Código QR de Solana Pay",
+tampE:"Fidelidad",tampH:"Ocho pagos, el noveno es gratis",tampL:"Un sello por cada pago verificado en la red. El monedero del cliente se lee en la transacción, no hay cuenta que crear. La recompensa la ofreces tú. No hay ningún token que comprar ni cambiar.",
+wallet:"Monedero {0}",freeOne:"{0} gratis",freeMany:"{0} gratis",emptyT:"Aún no hay clientes identificados",emptyX:"Los sellos aparecen cuando un cliente paga con su monedero y el pago se verifica en la red.",
+jE:"Diario",jH:"¿Cuántos clientes pagan por QR?",vNone:"Aún sin ventas",vLow:"Menos del 10 %: abandonar",vHigh:"Más del 30 %: repetir",vMid:"Zona gris: seguir",
+shareSub:"Ventas por QR: {0} de {1}. Umbrales de la prueba: menos del 10 % descarta la idea, más del 30 % la valida.",kQr:"Cobrado por QR",kDisc:"Descuentos pagados",kTot:"Total (en €)",
+tagOk:"verificado",tagHand:"a mano",tagOut:"fuera de Comptoir",cash:"Tarjeta / efectivo",jEmptyT:"Aún no hay ventas",jEmptyX:"Las ventas cobradas aparecerán aquí, con su prueba en la red.",
+csvBtn:"Copiar la exportación contable (CSV)",csvAria:"Exportación CSV",jFine:"Las ventas se guardan en este teléfono, en este navegador. Copia la exportación de vez en cuando: si borras los datos del navegador, el diario desaparece.",
+csvOk:"Exportación copiada ({0} líneas)",selected:"Seleccionado: cópialo a mano",noCopy:"No se puede copiar aquí",
+sE:"Ajustes",sH:"Adónde llega el dinero",sLead:"Los pagos van directamente de tu cliente a tu monedero. Comptoir nunca toca el dinero ni guarda ninguna clave.",
+warnT:"Comprueba la dirección dos veces.",warnX:"Un pago enviado a una dirección equivocada no vuelve. Haz primero una prueba de 0,01 desde otro monedero tuyo.",
+fShop:"Nombre de la tienda",fAddr:"Dirección de tu monedero Solana",fAddrPh:"Pega la dirección (32 a 44 caracteres)",fNet:"Red",netMain:"Red principal (dinero real)",netTest:"Red de prueba (dinero sin valor)",
+fRpc:"Servidor de lectura (RPC)",fDisc:"Descuento stablecoin (%)",fTax:"Impuesto incluido (%)",fLang:"Idioma",save:"Guardar",
+sFine:"El impuesto solo sirve para la exportación. Ajústalo con tu contable. El descuento corre de tu cuenta: recibes el precio menos el descuento.",
+wipe:"Borrar todos los datos de este teléfono",wipeArm:"Toca otra vez para borrar todo",saved:"Dirección guardada: {0}",noAddr:"Ninguna dirección guardada.",
+badAddr:"Dirección no válida. Una dirección Solana tiene de 32 a 44 caracteres, sin espacios.",badPct:"El descuento y el impuesto son porcentajes entre 0 y 100.",badRpc:"El servidor de lectura debe empezar por https://",
+savedMsg:"Guardado. Dirección: {0} · {1}",savedToast:"Ajustes guardados",wiped:"Datos borrados"
+},
+pt:{
+shopDef:"Sua loja",netMainPill:"Real",netTestPill:"Teste",
+setupT:"Um passo antes de cobrar",setupX:"Adicione o endereço da sua carteira Solana. Os pagamentos dos clientes chegam direto nela.",setupBtn:"Abrir configurações",
+amountLbl:"Valor a cobrar",amtHint:"Digite o preço, como numa maquininha.",curAria:"Moeda do preço",tokAria:"Token de pagamento",clearAll:"Limpar tudo",delOne:"Apagar um dígito",
+disc:"−{0} % se pagar em stablecoin",go:"Cobrar em {0}",goNone:"digite um valor",goReady:"≈ {0} {1} · direto na sua carteira",other:"Venda paga de outra forma (cartão, dinheiro)",
+payerPays:"O cliente paga <b>{0}</b> em vez de {1} (desconto {2})",noDisc:"Preço exibido sem desconto",noteUSDT:"USDT não cumpre o MiCA: use apenas fora da UE.",outEU:"fora da UE",
+ratesLive:"Câmbio ao vivo (BCE, {0}). 1 EURC = 1 €, 1 USDC = 1 $ (hipótese).",ratesFb:"Câmbio de reserva (BCE, 27/11/2026), não ao vivo. 1 EURC = 1 €, 1 USDC = 1 $ (hipótese).",
+toastOther:"Venda registrada: {0} (fora do QR)",tooSmall:"Valor muito pequeno",
+tabCaisse:"Caixa",tabTampons:"Selos",tabJournal:"Diário",tabReglages:"Ajustes",nav:"Navegação",
+scan:"O cliente escaneia",rowPrice:"Preço exibido",rowDisc:"Desconto stablecoin",rowPays:"O cliente paga",none:"nenhum",rowFx:"Câmbio",
+waiting:"Aguardando a carteira do cliente",seen:"Transação vista, verificando…",tooLow:"Valor recebido baixo demais: {0} {1}",rpcDown:"Leitura automática indisponível: confirme à mão abaixo",
+copy:"Copiar",copied:"Link Solana Pay copiado",payHere:"Pagar neste celular",manual:"Recebi o dinheiro: confirmar à mão",cancel:"Cancelar a venda",
+received:"Pagamento recebido",okTitle:"{0} {1} recebidos",stamp8:"Oito selos: a próxima compra deste cliente é grátis.",stampN:"Selo adicionado: {0} de 8.",vOnly:"Pagamento verificado na rede.",
+handNoStamp:"Confirmado à mão: sem selo, o cliente não está identificado.",rowPriceS:"Preço",rowDiscS:"Desconto",rowEur:"Valor em euros",rowVerif:"Verificação",verNet:"na rede ✓",verHand:"à mão",rowSig:"Assinatura",again:"Nova venda",qrAria:"QR Code Solana Pay",
+tampE:"Fidelidade",tampH:"Oito pagamentos, o nono é grátis",tampL:"Um selo por pagamento verificado na rede. A carteira do cliente é lida na transação, não há conta a criar. A recompensa é oferecida por você. Não há token para comprar ou trocar.",
+wallet:"Carteira {0}",freeOne:"{0} grátis",freeMany:"{0} grátis",emptyT:"Nenhum cliente identificado ainda",emptyX:"Os selos aparecem quando um cliente paga com a carteira e o pagamento é verificado na rede.",
+jE:"Diário",jH:"Quantos clientes pagam por QR?",vNone:"Ainda sem vendas",vLow:"Abaixo de 10 %: abandonar",vHigh:"Acima de 30 %: repetir",vMid:"Zona cinzenta: continuar",
+shareSub:"Vendas por QR: {0} de {1}. Limites do teste: abaixo de 10 % descarta a ideia, acima de 30 % a valida.",kQr:"Recebido por QR",kDisc:"Descontos pagos",kTot:"Total (em €)",
+tagOk:"verificado",tagHand:"à mão",tagOut:"fora do Comptoir",cash:"Cartão / dinheiro",jEmptyT:"Ainda sem vendas",jEmptyX:"As vendas cobradas aparecerão aqui, com a prova na rede.",
+csvBtn:"Copiar a exportação contábil (CSV)",csvAria:"Exportação CSV",jFine:"As vendas ficam neste celular, neste navegador. Copie a exportação de vez em quando: se apagar os dados do navegador, o diário some.",
+csvOk:"Exportação copiada ({0} linhas)",selected:"Selecionado: copie à mão",noCopy:"Não é possível copiar aqui",
+sE:"Ajustes",sH:"Para onde vai o dinheiro",sLead:"Os pagamentos vão direto do cliente para a sua carteira. O Comptoir nunca toca no dinheiro e não guarda nenhuma chave.",
+warnT:"Confira o endereço duas vezes.",warnX:"Um pagamento enviado a um endereço errado não volta. Faça antes um teste de 0,01 com outra carteira sua.",
+fShop:"Nome da loja",fAddr:"Endereço da sua carteira Solana",fAddrPh:"Cole o endereço (32 a 44 caracteres)",fNet:"Rede",netMain:"Rede principal (dinheiro real)",netTest:"Rede de teste (dinheiro sem valor)",
+fRpc:"Servidor de leitura (RPC)",fDisc:"Desconto stablecoin (%)",fTax:"Imposto incluído (%)",fLang:"Idioma",save:"Salvar",
+sFine:"O imposto serve só para a exportação. Acerte-o com seu contador. O desconto fica por sua conta: você recebe o preço menos o desconto.",
+wipe:"Apagar todos os dados deste celular",wipeArm:"Toque de novo para apagar tudo",saved:"Endereço salvo: {0}",noAddr:"Nenhum endereço salvo.",
+badAddr:"Endereço inválido. Um endereço Solana tem de 32 a 44 caracteres, sem espaços.",badPct:"Desconto e imposto são porcentagens entre 0 e 100.",badRpc:"O servidor de leitura deve começar por https://",
+savedMsg:"Salvo. Endereço: {0} · {1}",savedToast:"Ajustes salvos",wiped:"Dados apagados"
+},
+de:{
+shopDef:"Dein Laden",netMainPill:"Live",netTestPill:"Test",
+setupT:"Ein Schritt vor dem Kassieren",setupX:"Trage die Adresse deiner Solana-Wallet ein. Zahlungen der Kunden kommen direkt dort an.",setupBtn:"Einstellungen öffnen",
+amountLbl:"Zu kassierender Betrag",amtHint:"Preis eintippen, wie am Kartenterminal.",curAria:"Preiswährung",tokAria:"Zahlungs-Token",clearAll:"Alles löschen",delOne:"Eine Ziffer löschen",
+disc:"−{0} % bei Zahlung mit Stablecoin",go:"In {0} kassieren",goNone:"Betrag eingeben",goReady:"≈ {0} {1} · direkt in deine Wallet",other:"Anders bezahlter Verkauf (Karte, Bargeld)",
+payerPays:"Kunde zahlt <b>{0}</b> statt {1} (Rabatt {2})",noDisc:"Preis ohne Rabatt",noteUSDT:"USDT erfüllt MiCA nicht: nur außerhalb der EU verwenden.",outEU:"außerhalb der EU",
+ratesLive:"Live-Wechselkurse (EZB, {0}). 1 EURC = 1 €, 1 USDC = 1 $ (Annahme).",ratesFb:"Ersatz-Wechselkurse (EZB, 27.11.2026), nicht live. 1 EURC = 1 €, 1 USDC = 1 $ (Annahme).",
+toastOther:"Verkauf erfasst: {0} (ohne QR)",tooSmall:"Betrag zu klein",
+tabCaisse:"Kasse",tabTampons:"Stempel",tabJournal:"Journal",tabReglages:"Optionen",nav:"Navigation",
+scan:"Kunde scannt",rowPrice:"Angezeigter Preis",rowDisc:"Stablecoin-Rabatt",rowPays:"Kunde zahlt",none:"keiner",rowFx:"Kurs",
+waiting:"Warte auf die Wallet des Kunden",seen:"Transaktion gesehen, Prüfung läuft…",tooLow:"Empfangener Betrag zu niedrig: {0} {1}",rpcDown:"Automatische Prüfung nicht verfügbar: unten von Hand bestätigen",
+copy:"Kopieren",copied:"Solana-Pay-Link kopiert",payHere:"Mit diesem Telefon bezahlen",manual:"Geld erhalten: von Hand bestätigen",cancel:"Verkauf abbrechen",
+received:"Zahlung erhalten",okTitle:"{0} {1} erhalten",stamp8:"Acht Stempel: der nächste Einkauf dieses Kunden ist gratis.",stampN:"Stempel hinzugefügt: {0} von 8.",vOnly:"Zahlung im Netzwerk geprüft.",
+handNoStamp:"Von Hand bestätigt: kein Stempel, der Kunde ist nicht identifiziert.",rowPriceS:"Preis",rowDiscS:"Rabatt",rowEur:"Wert in Euro",rowVerif:"Prüfung",verNet:"im Netzwerk ✓",verHand:"von Hand",rowSig:"Signatur",again:"Neuer Verkauf",qrAria:"Solana-Pay-QR-Code",
+tampE:"Kundenbindung",tampH:"Acht Zahlungen, die neunte ist gratis",tampL:"Ein Stempel pro im Netzwerk geprüfter Zahlung. Die Wallet des Kunden wird aus der Transaktion gelesen, es ist kein Konto nötig. Die Belohnung zahlst du selbst. Es gibt keinen Token zu kaufen oder zu tauschen.",
+wallet:"Wallet {0}",freeOne:"{0} gratis",freeMany:"{0} gratis",emptyT:"Noch kein Kunde erkannt",emptyX:"Stempel erscheinen, sobald ein Kunde mit seiner Wallet zahlt und die Zahlung im Netzwerk geprüft ist.",
+jE:"Journal",jH:"Wie viele Kunden zahlen per QR?",vNone:"Noch keine Verkäufe",vLow:"Unter 10 %: aufgeben",vHigh:"Über 30 %: wiederholen",vMid:"Grauzone: weitermachen",
+shareSub:"QR-Verkäufe: {0} von {1}. Schwellen des Tests: unter 10 % verwirft die Idee, über 30 % bestätigt sie.",kQr:"Per QR kassiert",kDisc:"Gezahlte Rabatte",kTot:"Gesamt (in €)",
+tagOk:"geprüft",tagHand:"von Hand",tagOut:"außerhalb Comptoir",cash:"Karte / Bargeld",jEmptyT:"Noch keine Verkäufe",jEmptyX:"Kassierte Verkäufe erscheinen hier, mit ihrem Nachweis im Netzwerk.",
+csvBtn:"Buchhaltungsexport kopieren (CSV)",csvAria:"CSV-Export",jFine:"Die Verkäufe bleiben auf diesem Telefon, in diesem Browser. Kopiere den Export ab und zu: Wenn du die Browserdaten löschst, ist das Journal weg.",
+csvOk:"Export kopiert ({0} Zeilen)",selected:"Markiert: von Hand kopieren",noCopy:"Kopieren hier nicht möglich",
+sE:"Optionen",sH:"Wohin das Geld geht",sLead:"Zahlungen gehen direkt vom Kunden in deine Wallet. Comptoir berührt das Geld nie und speichert keinen Schlüssel.",
+warnT:"Prüfe die Adresse zweimal.",warnX:"Eine Zahlung an eine falsche Adresse kommt nicht zurück. Teste zuerst 0,01 mit einer anderen eigenen Wallet.",
+fShop:"Name des Ladens",fAddr:"Adresse deiner Solana-Wallet",fAddrPh:"Adresse einfügen (32 bis 44 Zeichen)",fNet:"Netzwerk",netMain:"Hauptnetz (echtes Geld)",netTest:"Testnetz (wertloses Geld)",
+fRpc:"Lese-Server (RPC)",fDisc:"Stablecoin-Rabatt (%)",fTax:"Enthaltene Steuer (%)",fLang:"Sprache",save:"Speichern",
+sFine:"Die Steuer dient nur dem Export. Kläre sie mit deinem Steuerberater. Den Rabatt trägst du: du erhältst den Preis minus Rabatt.",
+wipe:"Alle Daten auf diesem Telefon löschen",wipeArm:"Nochmal tippen, um alles zu löschen",saved:"Gespeicherte Adresse: {0}",noAddr:"Keine Adresse gespeichert.",
+badAddr:"Ungültige Adresse. Eine Solana-Adresse hat 32 bis 44 Zeichen, ohne Leerzeichen.",badPct:"Rabatt und Steuer sind Prozentwerte zwischen 0 und 100.",badRpc:"Der Lese-Server muss mit https:// beginnen",
+savedMsg:"Gespeichert. Adresse: {0} · {1}",savedToast:"Optionen gespeichert",wiped:"Daten gelöscht"
+},
+ar:{
+shopDef:"متجرك",netMainPill:"حقيقي",netTestPill:"تجريبي",
+setupT:"خطوة واحدة قبل التحصيل",setupX:"أضف عنوان محفظة سولانا الخاصة بك. ستصل مدفوعات العملاء إليها مباشرة.",setupBtn:"فتح الإعدادات",
+amountLbl:"المبلغ المطلوب تحصيله",amtHint:"اكتب السعر كما في جهاز الدفع.",curAria:"عملة السعر",tokAria:"رمز الدفع",clearAll:"مسح الكل",delOne:"حذف رقم",
+disc:"خصم {0}٪ عند الدفع بعملة مستقرة",go:"تحصيل بـ {0}",goNone:"أدخل مبلغًا",goReady:"≈ {0} {1} · مباشرة إلى محفظتك",other:"بيع مدفوع بطريقة أخرى (بطاقة، نقد)",
+payerPays:"يدفع العميل <b>{0}</b> بدل {1} (خصم {2})",noDisc:"السعر المعروض بلا خصم",noteUSDT:"USDT غير متوافق مع MiCA: استخدمه خارج الاتحاد الأوروبي فقط.",outEU:"خارج الاتحاد الأوروبي",
+ratesLive:"أسعار صرف مباشرة (البنك المركزي الأوروبي، {0}). 1 EURC = 1 يورو، 1 USDC = 1 دولار (افتراض).",ratesFb:"أسعار صرف احتياطية (البنك المركزي الأوروبي، 27/11/2026)، غير مباشرة. 1 EURC = 1 يورو، 1 USDC = 1 دولار (افتراض).",
+toastOther:"تم تسجيل البيع: {0} (خارج رمز QR)",tooSmall:"المبلغ صغير جدًا",
+tabCaisse:"الصندوق",tabTampons:"الأختام",tabJournal:"السجل",tabReglages:"الإعدادات",nav:"التنقل",
+scan:"العميل يمسح الرمز",rowPrice:"السعر المعروض",rowDisc:"خصم العملة المستقرة",rowPays:"يدفع العميل",none:"لا يوجد",rowFx:"سعر الصرف",
+waiting:"في انتظار محفظة العميل",seen:"تمت رؤية المعاملة، جارٍ التحقق…",tooLow:"المبلغ المستلم أقل من المطلوب: {0} {1}",rpcDown:"القراءة التلقائية غير متاحة: أكّد يدويًا في الأسفل",
+copy:"نسخ",copied:"تم نسخ رابط Solana Pay",payHere:"الدفع من هذا الهاتف",manual:"استلمت المال: تأكيد يدوي",cancel:"إلغاء البيع",
+received:"تم استلام الدفعة",okTitle:"تم استلام {0} {1}",stamp8:"ثمانية أختام: عملية الشراء القادمة لهذا العميل مجانية.",stampN:"أُضيف ختم: {0} من 8.",vOnly:"تم التحقق من الدفع على الشبكة.",
+handNoStamp:"تأكيد يدوي: بلا ختم، العميل غير معروف.",rowPriceS:"السعر",rowDiscS:"الخصم",rowEur:"القيمة باليورو",rowVerif:"التحقق",verNet:"على الشبكة ✓",verHand:"يدويًا",rowSig:"التوقيع",again:"بيع جديد",qrAria:"رمز QR لـ Solana Pay",
+tampE:"الولاء",tampH:"ثماني دفعات، والتاسعة مجانية",tampL:"ختم واحد لكل دفعة تم التحقق منها على الشبكة. تُقرأ محفظة العميل من المعاملة، فلا حاجة لإنشاء حساب. المكافأة منك. لا يوجد رمز لشرائه أو تبديله.",
+wallet:"المحفظة {0}",freeOne:"{0} مجانية",freeMany:"{0} مجانية",emptyT:"لا يوجد عملاء معروفون بعد",emptyX:"تظهر الأختام عندما يدفع عميل بمحفظته ويتم التحقق من الدفع على الشبكة.",
+jE:"السجل",jH:"كم عميلًا يدفع برمز QR؟",vNone:"لا مبيعات بعد",vLow:"أقل من 10٪: توقف",vHigh:"أكثر من 30٪: كرّر",vMid:"منطقة رمادية: واصل",
+shareSub:"مبيعات QR: {0} من {1}. حدود الاختبار: أقل من 10٪ تُسقط الفكرة، وأكثر من 30٪ تؤكدها.",kQr:"المحصّل عبر QR",kDisc:"الخصومات المدفوعة",kTot:"الإجمالي (باليورو)",
+tagOk:"تم التحقق",tagHand:"يدويًا",tagOut:"خارج Comptoir",cash:"بطاقة / نقد",jEmptyT:"لا مبيعات بعد",jEmptyX:"ستظهر هنا المبيعات المحصّلة مع إثباتها على الشبكة.",
+csvBtn:"نسخ التصدير المحاسبي (CSV)",csvAria:"تصدير CSV",jFine:"تُحفظ المبيعات على هذا الهاتف وفي هذا المتصفح. انسخ التصدير من وقت لآخر: إذا مسحت بيانات المتصفح يختفي السجل.",
+csvOk:"تم نسخ التصدير ({0} سطرًا)",selected:"تم التحديد: انسخه يدويًا",noCopy:"النسخ غير ممكن هنا",
+sE:"الإعدادات",sH:"إلى أين يذهب المال",sLead:"تذهب المدفوعات مباشرة من عميلك إلى محفظتك. لا يلمس Comptoir المال أبدًا ولا يحتفظ بأي مفتاح.",
+warnT:"تحقق من العنوان مرتين.",warnX:"الدفعة المرسلة إلى عنوان خاطئ لا تعود. جرّب أولًا 0.01 من محفظة أخرى تملكها.",
+fShop:"اسم المتجر",fAddr:"عنوان محفظة سولانا الخاصة بك",fAddrPh:"الصق العنوان (من 32 إلى 44 حرفًا)",fNet:"الشبكة",netMain:"الشبكة الرئيسية (مال حقيقي)",netTest:"شبكة الاختبار (مال بلا قيمة)",
+fRpc:"خادم القراءة (RPC)",fDisc:"خصم العملة المستقرة (٪)",fTax:"الضريبة المضمّنة (٪)",fLang:"اللغة",save:"حفظ",
+sFine:"تُستخدم الضريبة في التصدير فقط. حدّدها مع محاسبك. الخصم على حسابك: تستلم السعر ناقص الخصم.",
+wipe:"مسح كل البيانات من هذا الهاتف",wipeArm:"المس مرة أخرى لمسح كل شيء",saved:"العنوان المحفوظ: {0}",noAddr:"لا يوجد عنوان محفوظ.",
+badAddr:"عنوان غير صالح. عنوان سولانا يتكون من 32 إلى 44 حرفًا دون مسافات.",badPct:"الخصم والضريبة نسبتان بين 0 و100.",badRpc:"يجب أن يبدأ خادم القراءة بـ https://",
+savedMsg:"تم الحفظ. العنوان: {0} · {1}",savedToast:"تم حفظ الإعدادات",wiped:"تم مسح البيانات"
+}
+};
+var LANGS={fr:'Français',en:'English',es:'Español',pt:'Português',de:'Deutsch',ar:'العربية'};
+var LOC={fr:'fr-FR',en:'en-GB',es:'es-ES',pt:'pt-BR',de:'de-DE',ar:'ar-u-nu-latn'};
+
+Object.assign(I.fr,{
+custBtn:"Écran client plein écran",custBtnSub:"QR, montant et remise en grand",custPay:"Vous payez",custDisc:"Remise {0} % en {1}",custSave:"Vous économisez {0}",custLocal:"Prix affiché {0} · à payer {1}",custLocal2:"À payer {0}",custScan:"Scannez avec votre portefeuille Solana",custExit:"Maintenir pour quitter",custOk:"Merci !",
+expired:"QR expiré : ne le payez pas",validFor:"Valable encore {0}",renew:"Nouveau QR",
+setupT2:"Testez votre adresse avant d'encaisser",setupX2:"Un micro-paiement prouve que l'argent arrive bien dans votre portefeuille. Il évite une faute de frappe qui enverrait vos ventes à un inconnu.",setupBtn2:"Tester l'adresse",
+tE:"Sécurité",tTitle:"Test de l'adresse",tLead:"Payez un micro-montant (environ 0,01) vers votre adresse depuis un AUTRE portefeuille. Ensuite, tapez le montant exact que vous voyez arriver dans le portefeuille de destination.",
+tToken:"Jeton du test",tStep1:"1. Depuis un autre portefeuille, scannez ce QR et payez.",tStep2:"2. Montant reçu, lu dans votre portefeuille de destination",tCheck:"Valider le test",tBack:"Retour aux réglages",
+tWaiting:"En attente du micro-paiement…",tSeen:"Micro-paiement vu sur le réseau ✓",tNoNet:"Lecture du réseau indisponible : le test sera déclaratif (à la main).",
+tBad:"Montant incorrect. Relisez-le dans le portefeuille de destination.",tNetFail:"Aucun paiement vu sur le réseau pour l'instant. Payez le QR, puis validez.",tOk:"Adresse testée. Vous pouvez encaisser.",
+tStatusNo:"Adresse non testée : encaissement bloqué.",tStatusOk:"Adresse testée le {0} ({1}).",tMNet:"sur le réseau",tMHand:"à la main",tSkip:"Réseau de test : aucun test requis (argent sans valeur).",tBtn:"Tester l'adresse",
+savedUntested:"Enregistré. Adresse non testée : testez-la avant d'encaisser.",tNeedAddr:"Enregistrez d'abord une adresse valide.",tCopied:"Lien du test copié"
+});
+Object.assign(I.en,{
+custBtn:"Full-screen customer display",custBtnSub:"QR, amount and discount in large type",custPay:"You pay",custDisc:"{0}% off in {1}",custSave:"You save {0}",custLocal:"List price {0} · to pay {1}",custLocal2:"To pay {0}",custScan:"Scan with your Solana wallet",custExit:"Hold to exit",custOk:"Thank you!",
+expired:"QR expired: do not pay it",validFor:"Valid for {0} more",renew:"New QR",
+setupT2:"Test your address before taking payments",setupX2:"A micro-payment proves the money really reaches your wallet. It prevents a typo that would send your sales to a stranger.",setupBtn2:"Test the address",
+tE:"Security",tTitle:"Address test",tLead:"Pay a micro-amount (about 0.01) to your address from ANOTHER wallet. Then type the exact amount you see arrive in the destination wallet.",
+tToken:"Test token",tStep1:"1. From another wallet, scan this QR and pay.",tStep2:"2. Amount received, read in your destination wallet",tCheck:"Validate the test",tBack:"Back to settings",
+tWaiting:"Waiting for the micro-payment…",tSeen:"Micro-payment seen on the network ✓",tNoNet:"Network reading unavailable: the test will be by hand only.",
+tBad:"Wrong amount. Read it again in the destination wallet.",tNetFail:"No payment seen on the network yet. Pay the QR, then validate.",tOk:"Address tested. You can take payments.",
+tStatusNo:"Address not tested: payments are blocked.",tStatusOk:"Address tested on {0} ({1}).",tMNet:"on the network",tMHand:"by hand",tSkip:"Test network: no test required (worthless money).",tBtn:"Test the address",
+savedUntested:"Saved. Address not tested: test it before taking payments.",tNeedAddr:"Save a valid address first.",tCopied:"Test link copied"
+});
+Object.assign(I.es,{
+custBtn:"Pantalla del cliente a pantalla completa",custBtnSub:"QR, importe y descuento en grande",custPay:"Pagas",custDisc:"Descuento {0} % en {1}",custSave:"Ahorras {0}",custLocal:"Precio mostrado {0} · a pagar {1}",custLocal2:"A pagar {0}",custScan:"Escanea con tu monedero Solana",custExit:"Mantén pulsado para salir",custOk:"¡Gracias!",
+expired:"QR caducado: no lo pagues",validFor:"Válido {0} más",renew:"Nuevo QR",
+setupT2:"Prueba tu dirección antes de cobrar",setupX2:"Un micropago demuestra que el dinero llega de verdad a tu monedero. Evita una errata que enviaría tus ventas a un desconocido.",setupBtn2:"Probar la dirección",
+tE:"Seguridad",tTitle:"Prueba de la dirección",tLead:"Paga un micropago (unos 0,01) a tu dirección desde OTRO monedero. Después escribe el importe exacto que ves llegar al monedero de destino.",
+tToken:"Token de la prueba",tStep1:"1. Desde otro monedero, escanea este QR y paga.",tStep2:"2. Importe recibido, leído en tu monedero de destino",tCheck:"Validar la prueba",tBack:"Volver a ajustes",
+tWaiting:"Esperando el micropago…",tSeen:"Micropago visto en la red ✓",tNoNet:"Lectura de la red no disponible: la prueba será solo a mano.",
+tBad:"Importe incorrecto. Vuelve a leerlo en el monedero de destino.",tNetFail:"Aún no se ve ningún pago en la red. Paga el QR y valida.",tOk:"Dirección probada. Ya puedes cobrar.",
+tStatusNo:"Dirección sin probar: cobros bloqueados.",tStatusOk:"Dirección probada el {0} ({1}).",tMNet:"en la red",tMHand:"a mano",tSkip:"Red de prueba: no hace falta prueba (dinero sin valor).",tBtn:"Probar la dirección",
+savedUntested:"Guardado. Dirección sin probar: pruébala antes de cobrar.",tNeedAddr:"Guarda primero una dirección válida.",tCopied:"Enlace de la prueba copiado"
+});
+Object.assign(I.pt,{
+custBtn:"Tela do cliente em tela cheia",custBtnSub:"QR, valor e desconto em tamanho grande",custPay:"Você paga",custDisc:"Desconto de {0} % em {1}",custSave:"Você economiza {0}",custLocal:"Preço exibido {0} · a pagar {1}",custLocal2:"A pagar {0}",custScan:"Escaneie com sua carteira Solana",custExit:"Segure para sair",custOk:"Obrigado!",
+expired:"QR expirado: não pague",validFor:"Válido por mais {0}",renew:"Novo QR",
+setupT2:"Teste seu endereço antes de cobrar",setupX2:"Um micropagamento prova que o dinheiro chega mesmo na sua carteira. Evita um erro de digitação que enviaria suas vendas a um desconhecido.",setupBtn2:"Testar o endereço",
+tE:"Segurança",tTitle:"Teste do endereço",tLead:"Pague um micro valor (cerca de 0,01) para o seu endereço a partir de OUTRA carteira. Depois digite o valor exato que você vê chegar na carteira de destino.",
+tToken:"Token do teste",tStep1:"1. Em outra carteira, escaneie este QR e pague.",tStep2:"2. Valor recebido, lido na sua carteira de destino",tCheck:"Validar o teste",tBack:"Voltar aos ajustes",
+tWaiting:"Aguardando o micropagamento…",tSeen:"Micropagamento visto na rede ✓",tNoNet:"Leitura da rede indisponível: o teste será só à mão.",
+tBad:"Valor incorreto. Leia de novo na carteira de destino.",tNetFail:"Nenhum pagamento visto na rede ainda. Pague o QR e valide.",tOk:"Endereço testado. Você pode cobrar.",
+tStatusNo:"Endereço não testado: cobranças bloqueadas.",tStatusOk:"Endereço testado em {0} ({1}).",tMNet:"na rede",tMHand:"à mão",tSkip:"Rede de teste: nenhum teste necessário (dinheiro sem valor).",tBtn:"Testar o endereço",
+savedUntested:"Salvo. Endereço não testado: teste-o antes de cobrar.",tNeedAddr:"Salve primeiro um endereço válido.",tCopied:"Link do teste copiado"
+});
+Object.assign(I.de,{
+custBtn:"Kundendisplay im Vollbild",custBtnSub:"QR, Betrag und Rabatt in großer Schrift",custPay:"Du zahlst",custDisc:"{0} % Rabatt in {1}",custSave:"Du sparst {0}",custLocal:"Angezeigter Preis {0} · zu zahlen {1}",custLocal2:"Zu zahlen {0}",custScan:"Mit deiner Solana-Wallet scannen",custExit:"Zum Beenden gedrückt halten",custOk:"Danke!",
+expired:"QR abgelaufen: nicht bezahlen",validFor:"Noch {0} gültig",renew:"Neuer QR",
+setupT2:"Teste deine Adresse vor dem Kassieren",setupX2:"Eine Mikrozahlung beweist, dass das Geld wirklich in deiner Wallet ankommt. Sie verhindert einen Tippfehler, der deine Umsätze an einen Fremden schicken würde.",setupBtn2:"Adresse testen",
+tE:"Sicherheit",tTitle:"Adresstest",tLead:"Zahle einen Mikrobetrag (etwa 0,01) an deine Adresse, und zwar von einer ANDEREN Wallet. Tippe dann den genauen Betrag ein, den du in der Ziel-Wallet ankommen siehst.",
+tToken:"Test-Token",tStep1:"1. Scanne diesen QR mit einer anderen Wallet und zahle.",tStep2:"2. Erhaltener Betrag, in deiner Ziel-Wallet abgelesen",tCheck:"Test bestätigen",tBack:"Zurück zu den Optionen",
+tWaiting:"Warte auf die Mikrozahlung…",tSeen:"Mikrozahlung im Netzwerk gesehen ✓",tNoNet:"Netzwerkabfrage nicht verfügbar: der Test erfolgt nur von Hand.",
+tBad:"Falscher Betrag. Lies ihn in der Ziel-Wallet noch einmal ab.",tNetFail:"Noch keine Zahlung im Netzwerk gesehen. Bezahle den QR und bestätige dann.",tOk:"Adresse getestet. Du kannst kassieren.",
+tStatusNo:"Adresse nicht getestet: Kassieren gesperrt.",tStatusOk:"Adresse getestet am {0} ({1}).",tMNet:"im Netzwerk",tMHand:"von Hand",tSkip:"Testnetz: kein Test nötig (wertloses Geld).",tBtn:"Adresse testen",
+savedUntested:"Gespeichert. Adresse nicht getestet: teste sie vor dem Kassieren.",tNeedAddr:"Speichere zuerst eine gültige Adresse.",tCopied:"Testlink kopiert"
+});
+Object.assign(I.ar,{
+custBtn:"شاشة العميل بملء الشاشة",custBtnSub:"الرمز والمبلغ والخصم بحجم كبير",custPay:"أنت تدفع",custDisc:"خصم {0}٪ بعملة {1}",custSave:"توفّر {0}",custLocal:"السعر المعروض {0} · المطلوب دفعه {1}",custLocal2:"المطلوب دفعه {0}",custScan:"امسح الرمز بمحفظة سولانا",custExit:"اضغط مطولًا للخروج",custOk:"شكرًا لك!",
+expired:"انتهت صلاحية الرمز: لا تدفع به",validFor:"صالح لمدة {0} أخرى",renew:"رمز جديد",
+setupT2:"اختبر عنوانك قبل التحصيل",setupX2:"تثبت دفعة صغيرة أن المال يصل فعلًا إلى محفظتك. وتمنع خطأ كتابيًا قد يرسل مبيعاتك إلى شخص غريب.",setupBtn2:"اختبار العنوان",
+tE:"الأمان",tTitle:"اختبار العنوان",tLead:"ادفع مبلغًا صغيرًا (نحو 0.01) إلى عنوانك من محفظة أخرى. ثم اكتب المبلغ الدقيق الذي تراه واصلًا في محفظة الوجهة.",
+tToken:"رمز الاختبار",tStep1:"1. من محفظة أخرى، امسح هذا الرمز وادفع.",tStep2:"2. المبلغ المستلم كما يظهر في محفظة الوجهة",tCheck:"تأكيد الاختبار",tBack:"العودة إلى الإعدادات",
+tWaiting:"في انتظار الدفعة الصغيرة…",tSeen:"تمت رؤية الدفعة الصغيرة على الشبكة ✓",tNoNet:"قراءة الشبكة غير متاحة: سيكون الاختبار يدويًا فقط.",
+tBad:"المبلغ غير صحيح. أعد قراءته في محفظة الوجهة.",tNetFail:"لم تُرَ أي دفعة على الشبكة بعد. ادفع الرمز ثم أكّد.",tOk:"تم اختبار العنوان. يمكنك التحصيل.",
+tStatusNo:"العنوان غير مختبر: التحصيل متوقف.",tStatusOk:"تم اختبار العنوان في {0} ({1}).",tMNet:"على الشبكة",tMHand:"يدويًا",tSkip:"شبكة الاختبار: لا اختبار مطلوب (مال بلا قيمة).",tBtn:"اختبار العنوان",
+savedUntested:"تم الحفظ. العنوان غير مختبر: اختبره قبل التحصيل.",tNeedAddr:"احفظ عنوانًا صالحًا أولًا.",tCopied:"تم نسخ رابط الاختبار"
+});
+
+Object.assign(I.fr,{
+pinTitleCreate:"Créez un code PIN",pinTitleConfirm:"Confirmez le code PIN",pinTitleVerify:"Code PIN",pinSub:"6 chiffres. Il protège l'adresse et les réglages.",
+pinWrong:"Code incorrect. Essais avant blocage : {0}.",pinMismatch:"Les deux codes sont différents. Recommencez.",pinLocked:"Trop d'essais. Réessayez dans {0}.",pinCancel:"Annuler",
+pinOn:"Code PIN actif.",pinNone:"Aucun code PIN : les réglages ne sont pas protégés.",pinCreate:"Créer le code PIN",pinChange:"Changer le code PIN",pinOkMsg:"Code PIN enregistré.",
+confirmAddr:"Touchez encore pour confirmer le changement d'adresse",
+setupT3:"Créez un code PIN",setupX3:"Le code protège l'adresse et les réglages contre toute modification. Sans lui, l'encaissement reste bloqué.",setupBtn3:"Créer le code PIN",
+tamperT:"Réglages modifiés hors de l'application",tamperX:"Les réglages ne correspondent plus au dernier enregistrement. Encaissement bloqué par prudence. Si c'est vous, reconnaissez-les avec votre code PIN.",tamperBtn:"Reconnaître les réglages",tamperAck:"Réglages reconnus.",
+auditTitle:"Historique des modifications",auditEmpty:"Aucune modification enregistrée.",aKcfg:"Réglages",aKtest:"Test d'adresse",aKpin:"Code PIN",aKack:"Reconnu",aKwipe:"Effacement",aKmig:"Scellé",
+integOk:"Journal intact : {0} lignes chaînées.",integBad:"Journal modifié hors de l'application, à partir de la ligne du {0}.",
+secFine:"Ces protections détectent les changements faits hors de l'application. Elles n'arrêtent pas une personne qui maîtrise les outils du navigateur : gardez le téléphone verrouillé."
+});
+Object.assign(I.en,{
+pinTitleCreate:"Create a PIN",pinTitleConfirm:"Confirm the PIN",pinTitleVerify:"PIN",pinSub:"6 digits. It protects the address and the settings.",
+pinWrong:"Wrong PIN. Tries before lockout: {0}.",pinMismatch:"The two codes differ. Start again.",pinLocked:"Too many tries. Try again in {0}.",pinCancel:"Cancel",
+pinOn:"PIN active.",pinNone:"No PIN: the settings are not protected.",pinCreate:"Create the PIN",pinChange:"Change the PIN",pinOkMsg:"PIN saved.",
+confirmAddr:"Tap again to confirm the address change",
+setupT3:"Create a PIN",setupX3:"The PIN protects the address and the settings from any change. Without it, payments stay blocked.",setupBtn3:"Create the PIN",
+tamperT:"Settings changed outside the app",tamperX:"The settings no longer match the last saved record. Payments are blocked as a precaution. If it was you, acknowledge them with your PIN.",tamperBtn:"Acknowledge the settings",tamperAck:"Settings acknowledged.",
+auditTitle:"Change history",auditEmpty:"No change recorded.",aKcfg:"Settings",aKtest:"Address test",aKpin:"PIN",aKack:"Acknowledged",aKwipe:"Erased",aKmig:"Sealed",
+integOk:"Log intact: {0} chained lines.",integBad:"Log changed outside the app, starting from the line dated {0}.",
+secFine:"These protections detect changes made outside the app. They do not stop someone who masters the browser tools: keep the phone locked."
+});
+Object.assign(I.es,{
+pinTitleCreate:"Crea un PIN",pinTitleConfirm:"Confirma el PIN",pinTitleVerify:"PIN",pinSub:"6 dígitos. Protege la dirección y los ajustes.",
+pinWrong:"PIN incorrecto. Intentos antes del bloqueo: {0}.",pinMismatch:"Los dos códigos son distintos. Empieza de nuevo.",pinLocked:"Demasiados intentos. Inténtalo de nuevo en {0}.",pinCancel:"Cancelar",
+pinOn:"PIN activo.",pinNone:"Sin PIN: los ajustes no están protegidos.",pinCreate:"Crear el PIN",pinChange:"Cambiar el PIN",pinOkMsg:"PIN guardado.",
+confirmAddr:"Toca otra vez para confirmar el cambio de dirección",
+setupT3:"Crea un PIN",setupX3:"El PIN protege la dirección y los ajustes contra cualquier cambio. Sin él, el cobro sigue bloqueado.",setupBtn3:"Crear el PIN",
+tamperT:"Ajustes modificados fuera de la aplicación",tamperX:"Los ajustes ya no coinciden con el último registro. Cobro bloqueado por precaución. Si fuiste tú, reconócelos con tu PIN.",tamperBtn:"Reconocer los ajustes",tamperAck:"Ajustes reconocidos.",
+auditTitle:"Historial de cambios",auditEmpty:"Ningún cambio registrado.",aKcfg:"Ajustes",aKtest:"Prueba de dirección",aKpin:"PIN",aKack:"Reconocido",aKwipe:"Borrado",aKmig:"Sellado",
+integOk:"Diario intacto: {0} líneas encadenadas.",integBad:"Diario modificado fuera de la aplicación, desde la línea del {0}.",
+secFine:"Estas protecciones detectan cambios hechos fuera de la aplicación. No detienen a quien domina las herramientas del navegador: mantén el teléfono bloqueado."
+});
+Object.assign(I.pt,{
+pinTitleCreate:"Crie um PIN",pinTitleConfirm:"Confirme o PIN",pinTitleVerify:"PIN",pinSub:"6 dígitos. Ele protege o endereço e os ajustes.",
+pinWrong:"PIN incorreto. Tentativas antes do bloqueio: {0}.",pinMismatch:"Os dois códigos são diferentes. Recomece.",pinLocked:"Muitas tentativas. Tente de novo em {0}.",pinCancel:"Cancelar",
+pinOn:"PIN ativo.",pinNone:"Sem PIN: os ajustes não estão protegidos.",pinCreate:"Criar o PIN",pinChange:"Alterar o PIN",pinOkMsg:"PIN salvo.",
+confirmAddr:"Toque de novo para confirmar a troca de endereço",
+setupT3:"Crie um PIN",setupX3:"O PIN protege o endereço e os ajustes contra qualquer alteração. Sem ele, a cobrança fica bloqueada.",setupBtn3:"Criar o PIN",
+tamperT:"Ajustes alterados fora do aplicativo",tamperX:"Os ajustes não correspondem mais ao último registro. Cobrança bloqueada por precaução. Se foi você, reconheça-os com seu PIN.",tamperBtn:"Reconhecer os ajustes",tamperAck:"Ajustes reconhecidos.",
+auditTitle:"Histórico de alterações",auditEmpty:"Nenhuma alteração registrada.",aKcfg:"Ajustes",aKtest:"Teste de endereço",aKpin:"PIN",aKack:"Reconhecido",aKwipe:"Apagado",aKmig:"Selado",
+integOk:"Diário intacto: {0} linhas encadeadas.",integBad:"Diário alterado fora do aplicativo, a partir da linha de {0}.",
+secFine:"Essas proteções detectam alterações feitas fora do aplicativo. Não impedem quem domina as ferramentas do navegador: mantenha o celular bloqueado."
+});
+Object.assign(I.de,{
+pinTitleCreate:"PIN erstellen",pinTitleConfirm:"PIN bestätigen",pinTitleVerify:"PIN",pinSub:"6 Ziffern. Er schützt die Adresse und die Optionen.",
+pinWrong:"Falscher PIN. Versuche bis zur Sperre: {0}.",pinMismatch:"Die beiden Codes sind verschieden. Von vorn beginnen.",pinLocked:"Zu viele Versuche. Versuche es in {0} erneut.",pinCancel:"Abbrechen",
+pinOn:"PIN aktiv.",pinNone:"Kein PIN: die Optionen sind nicht geschützt.",pinCreate:"PIN erstellen",pinChange:"PIN ändern",pinOkMsg:"PIN gespeichert.",
+confirmAddr:"Nochmal tippen, um den Adresswechsel zu bestätigen",
+setupT3:"PIN erstellen",setupX3:"Der PIN schützt Adresse und Optionen vor jeder Änderung. Ohne ihn bleibt das Kassieren gesperrt.",setupBtn3:"PIN erstellen",
+tamperT:"Optionen außerhalb der App geändert",tamperX:"Die Optionen stimmen nicht mehr mit dem letzten Eintrag überein. Kassieren vorsichtshalber gesperrt. Wenn du es warst, bestätige sie mit deinem PIN.",tamperBtn:"Optionen bestätigen",tamperAck:"Optionen bestätigt.",
+auditTitle:"Änderungsverlauf",auditEmpty:"Keine Änderung erfasst.",aKcfg:"Optionen",aKtest:"Adresstest",aKpin:"PIN",aKack:"Bestätigt",aKwipe:"Gelöscht",aKmig:"Versiegelt",
+integOk:"Journal intakt: {0} verkettete Zeilen.",integBad:"Journal außerhalb der App geändert, ab der Zeile vom {0}.",
+secFine:"Diese Schutzmaßnahmen erkennen Änderungen außerhalb der App. Sie halten niemanden auf, der die Browser-Werkzeuge beherrscht: Halte das Telefon gesperrt."
+});
+Object.assign(I.ar,{
+pinTitleCreate:"أنشئ رمز PIN",pinTitleConfirm:"أكّد رمز PIN",pinTitleVerify:"رمز PIN",pinSub:"6 أرقام. يحمي العنوان والإعدادات.",
+pinWrong:"الرمز غير صحيح. المحاولات المتبقية قبل الحظر: {0}.",pinMismatch:"الرمزان مختلفان. ابدأ من جديد.",pinLocked:"محاولات كثيرة. أعد المحاولة بعد {0}.",pinCancel:"إلغاء",
+pinOn:"رمز PIN مفعّل.",pinNone:"لا يوجد رمز PIN: الإعدادات غير محمية.",pinCreate:"إنشاء رمز PIN",pinChange:"تغيير رمز PIN",pinOkMsg:"تم حفظ رمز PIN.",
+confirmAddr:"المس مرة أخرى لتأكيد تغيير العنوان",
+setupT3:"أنشئ رمز PIN",setupX3:"يحمي الرمز العنوان والإعدادات من أي تغيير. بدونه يبقى التحصيل متوقفًا.",setupBtn3:"إنشاء رمز PIN",
+tamperT:"تم تغيير الإعدادات خارج التطبيق",tamperX:"لم تعد الإعدادات تطابق آخر تسجيل. التحصيل متوقف احتياطًا. إذا كنت أنت، فأقرّها برمز PIN.",tamperBtn:"إقرار الإعدادات",tamperAck:"تم إقرار الإعدادات.",
+auditTitle:"سجل التعديلات",auditEmpty:"لا توجد تعديلات مسجلة.",aKcfg:"الإعدادات",aKtest:"اختبار العنوان",aKpin:"PIN",aKack:"تم الإقرار",aKwipe:"مسح",aKmig:"مختوم",
+integOk:"السجل سليم: {0} سطرًا مترابطًا.",integBad:"تم تعديل السجل خارج التطبيق، بدءًا من السطر المؤرخ {0}.",
+secFine:"تكشف هذه الحمايات التغييرات الحاصلة خارج التطبيق. ولا توقف من يتقن أدوات المتصفح: أبقِ الهاتف مقفلًا."
+});
+
+  var KEY='comptoir.reel.v1';
+  // Jetons Solana : adresses vérifiées sur le réseau (6 décimales). Le test utilise l'USDC de devnet.
+  var NET={
+    main:{rpc:'https://solana-rpc.publicnode.com',mints:{
+      EURC:'HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr',
+      USDC:'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
+      USDT:'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB'}},
+    test:{rpc:'https://api.devnet.solana.com',mints:{USDC:'4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU'}}
+  };
+  var PEG={EURC:'EUR',USDC:'USD',USDT:'USD'};
+  var CUR=['EUR','USD','GBP','CHF','JPY','CAD','AUD','BRL','MXN','INR','AED'];
+  var DEC={JPY:0};
+  // Taux de secours (BCE, 27/11/2026) si le taux en direct est indisponible. AED = dollar × 3,6725 (parité officielle).
+  var R={EUR:1,USD:1.0957,GBP:0.83504,CHF:0.9157,JPY:174.81,CAD:1.5608,AUD:1.6431,BRL:6.0246,MXN:21.3794,INR:101.904,AED:1.0957*3.6725};
+  var ratesLive='';
+  var A58='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  var $=function(s){return document.querySelector(s)}, $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+  /* ---------- langue ---------- */
+  var L='fr',loc='fr-FR',dsep=',',fmts={};
+  function t(k){var s=I[L]&&I[L][k];if(s===undefined)s=I.fr[k];if(s===undefined)s=k;for(var i=1;i<arguments.length;i++)s=s.split('{'+(i-1)+'}').join(arguments[i]);return s}
+  function cname(c){try{return new Intl.DisplayNames([loc],{type:'currency'}).of(c)}catch(e){return c}}
+  function tlabel(k){return k+' · '+(k==='USDT'?t('outEU'):cname(PEG[k]))}
+  function fmt(n,c){c=c||'EUR';if(!fmts[c])fmts[c]=new Intl.NumberFormat(loc,{style:'currency',currency:c});return fmts[c].format(n)}
+  var eur=function(n){return fmt(n,'EUR')};
+  var r2=function(n){return Math.round(n*100)/100};
+  var dec=function(c){return DEC[c]===undefined?2:DEC[c]};
+  var rc=function(n,c){var k=Math.pow(10,dec(c));return Math.round(n*k)/k};
+  var num=function(n){return String(n).replace('.',dsep)};
+  var hhmm=function(d){return d.toLocaleString(loc,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};
+  function b58(bytes){var n=0n,i,s='';for(i=0;i<bytes.length;i++)n=n*256n+BigInt(bytes[i]);
+    while(n>0n){s=A58[Number(n%58n)]+s;n/=58n}
+    for(i=0;i<bytes.length&&bytes[i]===0;i++)s='1'+s;return s}
+  function unb58(s){var n=0n,i,out=[];for(i=0;i<s.length;i++){var v=A58.indexOf(s[i]);if(v<0)return null;n=n*58n+BigInt(v)}
+    while(n>0n){out.unshift(Number(n&255n));n>>=8n}for(i=0;i<s.length&&s[i]==='1';i++)out.unshift(0);return out}
+  function validAddr(a){if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a))return false;var b=unb58(a);return !!b&&b.length===32}
+  function rnd(len){var a=new Uint8Array(len);window.crypto.getRandomValues(a);return a}
+  function short(s){return s&&s.length>12?s.slice(0,4)+'…'+s.slice(-4):(s||'')}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function toast(m){var e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(function(){e.classList.remove('on')},2400)}
+
+  /* ---------- données (gardées dans ce navigateur) ---------- */
+  var D={cfg:{shop:'',addr:'',net:'main',rpc:NET.main.rpc,disc:5,tax:0,lang:'',tested:null},entries:[],cust:{},sec:null,audit:[]};
+  try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.cfg){D.cfg=Object.assign(D.cfg,p.cfg);D.entries=p.entries||[];D.cust=p.cust||{};D.sec=p.sec||null;D.audit=p.audit||[]}}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+  var st={unlock:0,tamper:false,cents:0,cur:'EUR',token:'EURC',disc:true,tx:null,timer:null,busy:false,status:null,fresh:''};
+  function mints(){return NET[D.cfg.net].mints}
+  function tokens(){return Object.keys(mints())}
+  function tested(){var x=D.cfg.tested;return D.cfg.net==='test'||(!!x&&x.key===D.cfg.addr+'|'+D.cfg.net)}
+  function ready(){return validAddr(D.cfg.addr)&&tested()&&pinSet()&&!st.tamper}
+
+  function setLang(l){if(!I[l])l='fr';L=l;loc=LOC[l];fmts={};dsep=(1.1).toLocaleString(loc).charAt(1)||',';
+    document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+    $$('[data-i18n]').forEach(function(e){e.textContent=t(e.getAttribute('data-i18n'))});
+    $$('[data-i18n-ph]').forEach(function(e){e.placeholder=t(e.getAttribute('data-i18n-ph'))});
+    $$('[data-i18n-aria]').forEach(function(e){e.setAttribute('aria-label',t(e.getAttribute('data-i18n-aria')))});
+    $('#lang').value=l;
+    $('#cur').innerHTML=CUR.map(function(k){return '<option value="'+k+'">'+k+' · '+esc(cname(k))+'</option>'}).join('');
+    renderHeader();renderCaisse();if(st.tx)renderQR();else if(st.status)applyStatus();if(TS)applyTStatus();
+    var cur=NAMES.filter(function(k){return !$('#s-'+k).hidden})[0];if(cur==='journal')renderJournal();if(cur==='tampons')renderCards();if(cur==='reglages')renderSettings();if(cur==='test'&&TS)applyTStatus()}
+  $('#lang').innerHTML=Object.keys(LANGS).map(function(k){return '<option value="'+k+'">'+LANGS[k]+'</option>'}).join('');
+  $('#lang').onchange=function(){D.cfg.lang=this.value;save();setLang(this.value)};
+
+  /* ---------- taux de change en direct ---------- */
+  function loadRates(){
+    var urls=['https://api.frankfurter.dev/v1/latest?base=EUR&symbols=USD,GBP,CHF,JPY,CAD,AUD,BRL,MXN,INR','https://api.frankfurter.app/latest?from=EUR&to=USD,GBP,CHF,JPY,CAD,AUD,BRL,MXN,INR'];
+    (function next(i){if(i>=urls.length)return;
+      fetch(urls[i]).then(function(r){return r.json()}).then(function(j){
+        if(!j.rates||!j.rates.USD)throw 0;for(var k in j.rates)R[k]=j.rates[k];R.AED=R.USD*3.6725;ratesLive=j.date;renderCaisse()
+      }).catch(function(){next(i+1)})})(0)}
+
+  /* ---------- navigation ---------- */
+  var NAMES=['caisse','encaisser','tampons','journal','reglages','test'];
+  function show(n){if(NAMES.indexOf(n)<0||(n==='encaisser'&&!st.tx))n='caisse';
+    if(n!=='reglages'&&n!=='test')st.unlock=0;
+    if((n==='reglages'||n==='test')&&!unlocked()){pinDialog('verify').then(function(ok){if(ok)show(n);else if(location.hash!=='#caisse')location.hash='caisse';else show('caisse')});return}
+    NAMES.forEach(function(k){$('#s-'+k).hidden=k!==n});
+    $$('.tabs button').forEach(function(b){var on=b.dataset.go===n||(n==='encaisser'&&b.dataset.go==='caisse');if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+    document.body.classList.toggle('focus',n==='encaisser');
+    if(n!=='test')stopTest();if(n==='journal')renderJournal();if(n==='tampons')renderCards();if(n==='reglages')renderSettings();if(n==='test')renderTest();window.scrollTo(0,0)}
+  function go(n){if(location.hash==='#'+n)show(n);else location.hash=n}
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1))});
+  $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+
+  /* ---------- caisse ---------- */
+  function price(){return st.cents/Math.pow(10,dec(st.cur))}
+  function calc(){var p=price(),dp=D.cfg.disc/100,d=st.disc?rc(p*dp,st.cur):0,pay=rc(p-d,st.cur),peg=PEG[st.token],epay=pay/R[st.cur];
+    return {cur:st.cur,price:p,disc:d,pay:pay,eurPay:epay,tok:r2(epay*R[peg])}}
+  function renderHeader(){$('#shopName').textContent=D.cfg.shop||t('shopDef');var pill=$('#netPill');pill.textContent=t(D.cfg.net==='main'?'netMainPill':'netTestPill');pill.classList.toggle('test',D.cfg.net==='test')}
+  function renderCaisse(){var c=calc(),z=st.cents===0;
+    if(tokens().indexOf(st.token)<0)st.token=tokens()[0];
+    $('#tok').innerHTML=tokens().map(function(k){return '<option value="'+k+'">'+esc(tlabel(k))+'</option>'}).join('');
+    var o=$('#amt');o.textContent=fmt(c.price,c.cur);o.classList.toggle('zero',z);
+    $('#cur').value=st.cur;$('#tok').value=st.token;$('#disc').setAttribute('aria-pressed',st.disc);
+    $('#discLbl').textContent=t('disc',num(D.cfg.disc));
+    var note=st.token==='USDT'?t('noteUSDT'):'';
+    $('#amtSub').innerHTML=(z?esc(t('amtHint')):
+      (st.disc&&c.disc?t('payerPays',fmt(c.pay,c.cur),fmt(c.price,c.cur),fmt(c.disc,c.cur)):esc(t('noDisc'))))+(note?'<br>'+esc(note):'');
+    var ok=ready(),need=!validAddr(D.cfg.addr)?1:(!pinSet()?3:(!tested()?2:0));$('#setupNote').hidden=!need||st.tamper;$('#tamperNote').hidden=!st.tamper;
+    if(need){var sfx=need===1?'':String(need);$('#setupT').textContent=t('setupT'+sfx);$('#setupX').textContent=t('setupX'+sfx);var sb=$('#setupBtn');sb.textContent=t('setupBtn'+sfx);sb.dataset.go=need===2?'test':'reglages'}
+    $('#go').disabled=z||!ok;$('#other').disabled=z;
+    $('#go span').textContent=t('go',st.token);
+    $('#goSub').textContent=z?t('goNone'):t('goReady',num(c.tok.toFixed(2)),st.token);
+    $('#ratesInfo').textContent=ratesLive?t('ratesLive',ratesLive):t('ratesFb')}
+  $('#pad').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k;
+    if(k==='c')st.cents=0;else if(k==='b')st.cents=Math.floor(st.cents/10);else{var n=st.cents*10+Number(k);if(n<=99999999)st.cents=n}
+    renderCaisse()});
+  $('#cur').onchange=function(){st.cur=this.value;st.cents=0;renderCaisse()};
+  $('#tok').onchange=function(){st.token=this.value;renderCaisse()};
+  $('#disc').onclick=function(){st.disc=!st.disc;renderCaisse()};
+  function entry(mode,c,extra){var rate=R[c.cur],e={t:new Date().toISOString(),mode:mode,cur:c.cur,loc:c.price,disc:c.disc||0,pay:c.pay,rate:rate,
+      eurPrice:r2(c.price/rate),eurDisc:r2((c.disc||0)/rate),eurPay:r2(c.pay/rate),token:'',tok:0,tx:'',payer:'',verified:false};
+    e.tax=r2(e.eurPay*D.cfg.tax/(100+D.cfg.tax));for(var k in extra)e[k]=extra[k];return e}
+  $('#other').onclick=function(){var c={cur:st.cur,price:price(),disc:0,pay:price()};addEntry(entry('autre',c));st.cents=0;renderCaisse();toast(t('toastOther',fmt(c.pay,c.cur)))};
+
+  /* ---------- QR et paiement ---------- */
+  function drawQR(text){var q=qrcode(0,'M');q.addData(text);q.make();var n=q.getModuleCount(),m=2,r='',x,y;
+    for(y=0;y<n;y++)for(x=0;x<n;x++)if(q.isDark(y,x))r+='<rect x="'+(x+m)+'" y="'+(y+m)+'" width="1" height="1" rx=".24"/>';
+    return '<svg viewBox="0 0 '+(n+2*m)+' '+(n+2*m)+'" fill="#0b1217" shape-rendering="geometricPrecision" role="img" aria-label="'+esc(t('qrAria'))+'">'+r+'</svg>'}
+  function lines(rows){return rows.map(function(r){return '<div><span>'+esc(r[0])+'</span><b>'+esc(r[1])+'</b></div>'}).join('')}
+  function setStatus(cls,key,args,pulse){st.status={cls:cls,key:key,args:args||[],pulse:pulse};applyStatus()}
+  function applyStatus(){var s=st.status,e=$('#qStatus');if(!s)return;e.className='status'+(s.cls?' '+s.cls:'');
+    e.innerHTML='<span class="dot"'+(s.pulse===false?' style="animation:none"':'')+'></span><span>'+esc(t.apply(null,[s.key].concat(s.args)))+'</span>';var cs=$('#cStatus');if(cs){cs.className='cust-status'+(s.cls?' '+s.cls:'');cs.textContent=t.apply(null,[s.key].concat(s.args))}}
+  function renderQR(){var T=st.tx,c=T.c,amount=c.tok.toFixed(2);
+    $('#qTok').innerHTML=esc(num(amount))+'<small>'+esc(T.token)+'</small>';
+    var rows=[[t('rowPrice'),fmt(c.price,c.cur)],[t('rowDisc'),c.disc?'− '+fmt(c.disc,c.cur):t('none')],[t('rowPays'),fmt(c.pay,c.cur)]];
+    if(c.cur!==PEG[T.token])rows.push([t('rowFx'),'1 € = '+num(+R[c.cur].toFixed(4))+' '+c.cur]);
+    $('#qLines').innerHTML=lines(rows);applyStatus();tick();renderCust()}
+  function stopPoll(){if(st.timer){clearInterval(st.timer);st.timer=null}if(st.tk){clearInterval(st.tk);st.tk=null}st.busy=false}
+  function newSale(){if(st.cents===0||!ready())return;var c=calc(),ref=b58(rnd(32)),mint=mints()[st.token],amount=c.tok.toFixed(2);
+    if(Number(amount)<=0){toast(t('tooSmall'));return}
+    var url='solana:'+D.cfg.addr+'?amount='+amount+'&spl-token='+mint+'&reference='+ref+'&label='+encodeURIComponent(D.cfg.shop||'Comptoir')+'&message='+encodeURIComponent('Comptoir');
+    var svg=drawQR(url);st.tx={c:c,token:st.token,url:url,ref:ref,mint:mint,atomic:Math.round(Number(amount)*1e6),exp:Date.now()+VALID,svg:svg};
+    $('#qrbox').innerHTML='<span class="scan"></span>'+svg;$('#qrbox').classList.remove('expired');$('#cQr').classList.remove('expired');
+    $('#qUrl').textContent=url;$('#openw').href=url;
+    setStatus('','waiting');renderQR();
+    $('#qrStage').hidden=false;$('#okStage').hidden=true;go('encaisser');startPoll()}
+  $('#go').onclick=newSale;$('#renew').onclick=newSale;
+  $('#qCopy').onclick=function(){copy(st.tx.url,t('copied'),null)};
+  $('#cancel').onclick=function(){stopPoll();st.tx=null;st.status=null;custClose();go('caisse')};
+  $('#manual').onclick=function(){if(!st.tx)return;finish(st.tx,{sig:'',payer:''})};
+
+  function rpc(method,params){return fetch(D.cfg.rpc,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:method,params:params})})
+    .then(function(r){return r.json()}).then(function(j){if(j.error)throw new Error(j.error.message||'rpc');return j.result})}
+  function balances(list,mint){var m={};(list||[]).forEach(function(b){if(b.mint===mint&&b.owner)m[b.owner]=(m[b.owner]||0n)+BigInt(b.uiTokenAmount.amount)});return m}
+  function verify(tx,T){if(!tx||!tx.meta)return {wait:true};if(tx.meta.err)return {failed:true};
+    var pre=balances(tx.meta.preTokenBalances,T.mint),post=balances(tx.meta.postTokenBalances,T.mint),me=D.cfg.addr;
+    var got=(post[me]||0n)-(pre[me]||0n);if(got<BigInt(T.atomic))return {short:Number(got)/1e6};
+    var payer='';Object.keys(post).forEach(function(o){if(o!==me&&(pre[o]||0n)>post[o])payer=o});return {ok:true,payer:payer}}
+  function poll(){var T=st.tx;if(!T||st.busy)return;st.busy=true;
+    rpc('getSignaturesForAddress',[T.ref,{limit:5,commitment:'confirmed'}]).then(function(sigs){
+      if(st.tx!==T)return;var good=(sigs||[]).filter(function(s){return !s.err});
+      if(!good.length){setStatus('','waiting');return}
+      setStatus('','seen');
+      return rpc('getTransaction',[good[0].signature,{encoding:'jsonParsed',maxSupportedTransactionVersion:0,commitment:'confirmed'}]).then(function(tx){
+        if(st.tx!==T)return;var v=verify(tx,T);
+        if(v.ok){finish(T,{sig:good[0].signature,payer:v.payer})}
+        else if(v.short!==undefined){setStatus('bad','tooLow',[num(v.short.toFixed(2)),T.token],false)}})
+    }).catch(function(){if(st.tx===T)setStatus('bad','rpcDown',[],false)})
+      .then(function(){st.busy=false})}
+  function startPoll(){stopPoll();st.timer=setInterval(poll,3000);st.tk=setInterval(tick,1000);poll()}
+
+  function finish(T,info){stopPoll();var c=T.c,e=entry('qr',c,{token:T.token,tok:c.tok,tx:info.sig,payer:info.payer,verified:!!info.sig});
+    addEntry(e);var n=0;if(info.payer){n=D.cust[info.payer]=(D.cust[info.payer]||0)+1;st.fresh=info.payer}save();
+    $('#okTitle').textContent=t('okTitle',num(c.tok.toFixed(2)),T.token);
+    $('#okText').textContent=info.sig?(n?(n%8===0?t('stamp8'):t('stampN',n%8)):t('vOnly')):t('handNoStamp');
+    $('#okLines').innerHTML=lines([[t('rowPriceS'),fmt(c.price,c.cur)],[t('rowDiscS'),c.disc?'− '+fmt(c.disc,c.cur):t('none')],[t('rowEur'),eur(e.eurPay)],[t('rowVerif'),info.sig?t('verNet'):t('verHand')],[t('rowSig'),info.sig?short(info.sig):t('none')]]);
+    if(!$('#cust').hidden){$('#cust').classList.add('done');setTimeout(custClose,3500)}
+    st.tx=null;st.status=null;$('#qrStage').hidden=true;$('#okStage').hidden=false;renderCaisse()}
+  $('#again').onclick=function(){st.cents=0;renderCaisse();go('caisse')};
+
+  /* ---------- tampons ---------- */
+  var STAMP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var CUP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></svg>';
+  function renderCards(){var ws=Object.keys(D.cust).sort(function(a,b){return D.cust[b]-D.cust[a]}).slice(0,12);
+    if(!ws.length){$('#cards').innerHTML='<div class="empty"><b>'+esc(t('emptyT'))+'</b><span>'+esc(t('emptyX'))+'</span></div>';return}
+    $('#cards').innerHTML=ws.map(function(w){var n=D.cust[w],k=n%8,free=Math.floor(n/8),h='';
+      for(var i=0;i<8;i++){var on=i<k,last=on&&i===k-1&&st.fresh===w;h+='<div class="st'+(on?' on':'')+(last?' new':'')+(i===7?' gift':'')+'">'+(on?STAMP:(i===7?CUP:(i+1)))+'</div>'}
+      return '<div class="card"><header><b>'+esc(t('wallet',short(w)))+'</b><span>'+(free?esc(t(free>1?'freeMany':'freeOne',free))+' · ':'')+k+'/8</span></header><div class="stamps">'+h+'</div></div>'}).join('');st.fresh=''}
+
+  /* ---------- journal ---------- */
+  function renderJournal(){var E=D.entries,n=E.length,q=E.filter(function(e){return e.mode==='qr'}),pc=n?Math.round(q.length/n*100):0;
+    $('#shareN').textContent=pc+' %';$('#fill').style.width=Math.min(pc,100)+'%';
+    var v=$('#verdict');v.className='verdict '+(n&&pc<10?'bad':pc>=30?'good':'');
+    v.textContent=!n?t('vNone'):pc<10?t('vLow'):pc>=30?t('vHigh'):t('vMid');
+    $('#shareSub').textContent=t('shareSub',q.length,n);renderIntegrity();
+    var tot=q.reduce(function(a,e){return a+e.eurPay},0),rem=q.reduce(function(a,e){return a+e.eurDisc},0),all=E.reduce(function(a,e){return a+e.eurPay},0);
+    $('#kpis').innerHTML=[[t('kQr'),eur(tot)],[t('kDisc'),eur(rem)],[t('kTot'),eur(all)]].map(function(k){return '<div class="kpi"><span>'+esc(k[0])+'</span><b>'+esc(k[1])+'</b></div>'}).join('');
+    $('#list').innerHTML=n?E.slice(0,60).map(function(e){var isq=e.mode==='qr';
+      return '<div class="row"><time>'+esc(hhmm(new Date(e.t)))+'</time><div class="what"><b>'+(isq?'QR '+esc(e.token):esc(t('cash')))+'<span class="tag'+(isq&&e.verified?' ok':'')+'">'+esc(isq?(e.verified?t('tagOk'):t('tagHand')):t('tagOut'))+'</span></b><small>'+
+        esc((e.cur!=='EUR'?fmt(e.pay,e.cur)+' · ':'')+(e.tx?short(e.tx):''))+'</small></div><div class="amt">'+esc(eur(e.eurPay))+(isq&&e.eurDisc?'<small>−'+esc(eur(e.eurDisc))+'</small>':'')+'</div></div>'}).join(''):
+      '<div class="empty"><b>'+esc(t('jEmptyT'))+'</b><span>'+esc(t('jEmptyX'))+'</span></div>'}
+  function csv(){var num=function(n){return String(n).replace('.',',')};
+    var h='heure;mode;devise;prix_devise;remise_devise;paye_devise;prix_eur;remise_eur;paye_eur;jeton;montant_jeton;taux_eur_devise;taxe_eur;verifie_reseau;signature;portefeuille_client;hash_precedent;hash';
+    return h+'\n'+D.entries.slice().reverse().map(function(e){return [e.t,e.mode,e.cur,num(e.loc),num(e.disc),num(e.pay),num(e.eurPrice),num(e.eurDisc),num(e.eurPay),e.token,e.tok?num(e.tok):'',num(+e.rate.toFixed(5)),num(e.tax),e.verified?'oui':'non',e.tx,e.payer,e.p||'',e.h||''].join(';')}).join('\n')}
+  $('#csv').onclick=function(){copy(csv(),t('csvOk',D.entries.length),$('#csvBox'))};
+  function copy(text,msg,box){var fb=function(){if(box){box.value=text;box.hidden=false;box.focus();box.select();toast(t('selected'))}else toast(t('noCopy'))};
+    try{navigator.clipboard.writeText(text).then(function(){toast(msg)},fb)}catch(x){fb()}}
+
+  /* ---------- réglages ---------- */
+  function renderSettings(){$('#cfgShop').value=D.cfg.shop;$('#cfgAddr').value=D.cfg.addr;$('#cfgNet').value=D.cfg.net;$('#cfgRpc').value=D.cfg.rpc;$('#cfgDisc').value=num(D.cfg.disc);$('#cfgTax').value=num(D.cfg.tax);
+    $('#cfgMsg').textContent=validAddr(D.cfg.addr)?t('saved',short(D.cfg.addr)):t('noAddr');testState();renderPinState();renderAudit()}
+  $('#cfgNet').onchange=function(){$('#cfgRpc').value=NET[this.value].rpc};
+  function pct(v){var x=parseFloat(String(v).replace(',','.'));return isFinite(x)&&x>=0&&x<=100?x:null}
+  var addrArmed=false;
+  function resetSave(){addrArmed=false;$('#cfgSave span').textContent=t('save')}
+  $('#cfgSave').onclick=function(){var addr=$('#cfgAddr').value.trim(),m=$('#cfgMsg'),d=pct($('#cfgDisc').value),tx=pct($('#cfgTax').value),rpcUrl=$('#cfgRpc').value.trim();
+    if(!validAddr(addr)){m.textContent=t('badAddr');return}
+    if(d===null||tx===null){m.textContent=t('badPct');return}
+    if(!/^https:\/\//.test(rpcUrl)){m.textContent=t('badRpc');return}
+    var old=D.cfg.addr;
+    if(old&&old!==addr&&!addrArmed){addrArmed=true;$('#cfgSave span').textContent=t('confirmAddr');setTimeout(function(){if(addrArmed)resetSave()},6000);return}
+    resetSave();
+    var apply=function(){var nc={shop:$('#cfgShop').value.trim(),addr:addr,net:$('#cfgNet').value,rpc:rpcUrl,disc:d,tax:tx},ch=[],wasT=st.tamper;
+      ['shop','addr','net','rpc','disc','tax'].forEach(function(k){if(String(D.cfg[k])!==String(nc[k]))ch.push(k==='addr'?'addr '+short(old)+' → '+short(addr):k)});
+      D.cfg=Object.assign(D.cfg,nc);if(ch.length)auditAdd('cfg',ch.join(', '));else if(wasT)auditAdd('ack','');else save();
+      st.tamper=false;renderHeader();renderCaisse();renderSettings();
+      m.textContent=tested()?t('savedMsg',short(addr),t(D.cfg.net==='main'?'netMainPill':'netTestPill')):t('savedUntested');toast(t('savedToast'))};
+    if(!pinSet())pinDialog('create').then(function(ok){if(ok)apply()});else needUnlock().then(function(ok){if(ok)apply()})};
+  var wipeArmed=false;
+  $('#wipe').onclick=function(){var b=this;if(!wipeArmed){wipeArmed=true;b.textContent=t('wipeArm');setTimeout(function(){wipeArmed=false;b.textContent=t('wipe')},4000);return}
+    wipeArmed=false;needUnlock().then(function(ok){if(!ok){b.textContent=t('wipe');return}
+      var lg=D.cfg.lang;D.entries=[];D.cust={};D.cfg={shop:'',addr:'',net:'main',rpc:NET.main.rpc,disc:5,tax:0,lang:lg,tested:null};D.audit=[];auditAdd('wipe','');st.tamper=false;
+      b.textContent=t('wipe');renderHeader();renderSettings();renderCaisse();toast(t('wiped'))})};
+
+  /* ---------- écran client plein écran ---------- */
+  var VALID=300000,holdT=null;
+  function mmss(ms){var s=Math.max(0,Math.ceil(ms/1000)),m=Math.floor(s/60);return m+':'+('0'+(s%60)).slice(-2)}
+  function tick(){var T=st.tx;if(!T)return;var left=T.exp-Date.now(),ex=left<=0,txt=ex?t('expired'):t('validFor',mmss(left));
+    $('#qExp').textContent=txt;$('#qExp').classList.toggle('bad',ex);$('#cTimer').textContent=txt;
+    $('#qrbox').classList.toggle('expired',ex);$('#cQr').classList.toggle('expired',ex);$('#renew').hidden=!ex}
+  function renderCust(){var T=st.tx,box=$('#cust');if(!T||box.hidden)return;var c=T.c,d=c.disc>0;
+    $('#cShop').textContent=D.cfg.shop||'Comptoir';
+    $('#cTok').innerHTML=esc(num(c.tok.toFixed(2)))+'<small>'+esc(T.token)+'</small>';
+    var dd=$('#cDisc');dd.hidden=!d;if(d)dd.innerHTML='<b>'+esc(t('custDisc',num(D.cfg.disc),T.token))+'</b><span>'+esc(t('custSave',fmt(c.disc,c.cur)))+'</span>';
+    $('#cLocal').textContent=d?t('custLocal',fmt(c.price,c.cur),fmt(c.pay,c.cur)):t('custLocal2',fmt(c.pay,c.cur));
+    $('#cQr').innerHTML=T.svg;tick()}
+  function custOpen(){if(!st.tx)return;var box=$('#cust');box.hidden=false;box.classList.remove('done');document.body.classList.add('cust-open');renderCust();applyStatus();
+    try{var el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen().catch(function(){})}catch(e){}
+    try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){st.wl=l}).catch(function(){})}catch(e){}}
+  function custClose(){var box=$('#cust');box.hidden=true;box.classList.remove('done');document.body.classList.remove('cust-open');
+    try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}try{if(st.wl){st.wl.release();st.wl=null}}catch(e){}}
+  $('#custBtn').onclick=custOpen;
+  var cx=$('#cExit');cx.addEventListener('pointerdown',function(){cx.classList.add('hold');holdT=setTimeout(custClose,700)});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){cx.addEventListener(ev,function(){cx.classList.remove('hold');clearTimeout(holdT)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#cust').hidden)custClose()});
+
+  /* ---------- test de l'adresse par micro-paiement ---------- */
+  var TS=null,TT=null,tStat=null;
+  function addrHtml(a){var g=a.match(/.{1,4}/g)||[],n=g.length;return g.map(function(x,i){return '<span class="'+(i===0||i===n-1?'hl':'')+'">'+esc(x)+'</span>'}).join(' ')}
+  function setTStatus(cls,key){tStat={cls:cls,key:key};applyTStatus()}
+  function applyTStatus(){var s=tStat,e=$('#tStatus');if(!s)return;e.className='status'+(s.cls?' '+s.cls:'');e.innerHTML='<span class="dot"'+(s.cls?' style="animation:none"':'')+'></span><span>'+esc(t(s.key))+'</span>'}
+  function stopTest(){if(TT){clearInterval(TT);TT=null}if(TS)TS.busy=false}
+  function renderTest(){stopTest();
+    if(!validAddr(D.cfg.addr)){$('#tMsg').textContent=t('tNeedAddr');$('#tAddr').innerHTML='';$('#tQr').innerHTML='';$('#tUrl').textContent='';return}
+    var ks=tokens(),sel=$('#tTok');sel.innerHTML=ks.map(function(k){return '<option value="'+k+'">'+esc(tlabel(k))+'</option>'}).join('');
+    var want=TS&&ks.indexOf(TS.token)>=0?TS.token:(ks.indexOf('USDC')>=0?'USDC':ks[0]);sel.value=want;newTest(want)}
+  function newTest(token){stopTest();var ref=b58(rnd(32)),atomic=10001+Math.floor(Math.random()*998),mint=mints()[token];
+    var url='solana:'+D.cfg.addr+'?amount='+(atomic/1e6).toFixed(6)+'&spl-token='+mint+'&reference='+ref+'&label='+encodeURIComponent('Comptoir test')+'&message='+encodeURIComponent('Comptoir');
+    TS={token:token,mint:mint,ref:ref,atomic:atomic,url:url,seen:false,rpcOK:null,busy:false};
+    $('#tAddr').innerHTML=addrHtml(D.cfg.addr);$('#tQr').innerHTML=drawQR(url);$('#tUrl').textContent=url;$('#tAmt').value='';$('#tMsg').textContent='';
+    setTStatus('','tWaiting');TT=setInterval(pollTest,3000);pollTest()}
+  function pollTest(){var X=TS;if(!X||X.busy||X.seen)return;X.busy=true;
+    rpc('getSignaturesForAddress',[X.ref,{limit:5,commitment:'confirmed'}]).then(function(sigs){
+      if(TS!==X)return;X.rpcOK=true;if(tStat&&tStat.key==='tNoNet')setTStatus('','tWaiting');
+      var good=(sigs||[]).filter(function(s){return !s.err});if(!good.length)return;
+      return rpc('getTransaction',[good[0].signature,{encoding:'jsonParsed',maxSupportedTransactionVersion:0,commitment:'confirmed'}]).then(function(tx){
+        if(TS!==X)return;var v=verify(tx,X);if(v.ok){X.seen=true;setTStatus('ok','tSeen')}})
+    }).catch(function(){if(TS===X){X.rpcOK=false;setTStatus('bad','tNoNet')}}).then(function(){X.busy=false})}
+  $('#tCheck').onclick=function(){var X=TS,m=$('#tMsg');if(!X)return;var v=parseFloat(String($('#tAmt').value).replace(',','.'));
+    if(!isFinite(v)||Math.round(v*1e6)!==X.atomic){m.textContent=t('tBad');return}
+    if(X.rpcOK!==false&&!X.seen){m.textContent=t('tNetFail');return}
+    D.cfg.tested={key:D.cfg.addr+'|'+D.cfg.net,at:new Date().toISOString(),method:X.seen?'net':'hand'};auditAdd('test',X.seen?'net':'hand');stopTest();
+    m.textContent=t('tOk');toast(t('tOk'));renderHeader();renderCaisse();setTimeout(function(){go('caisse')},900)};
+  $('#tTok').onchange=function(){newTest(this.value)};
+  $('#tBack').onclick=function(){go('reglages')};
+  $('#tCopy').onclick=function(){if(TS)copy(TS.url,t('tCopied'),null)};
+  $('#cfgTestBtn').onclick=function(){go('test')};
+  function testState(){var el=$('#testState'),btn=$('#cfgTestBtn');
+    if(!validAddr(D.cfg.addr)){el.textContent='';el.classList.remove('bad');btn.hidden=true;return}
+    if(D.cfg.net==='test'){el.textContent=t('tSkip');el.classList.remove('bad');btn.hidden=true;return}
+    var x=D.cfg.tested,ok=tested();el.textContent=ok?t('tStatusOk',new Date(x.at).toLocaleDateString(loc),t(x.method==='net'?'tMNet':'tMHand')):t('tStatusNo');
+    el.classList.toggle('bad',!ok);btn.hidden=false}
+
+  /* ---------- sécurité : empreintes, code PIN, historique scellé ---------- */
+  var SHA_K=[],SHA_H=[];
+  (function(){var n=2,c=0;while(c<64){var p=true;for(var i=2;i*i<=n;i++)if(n%i===0){p=false;break}
+    if(p){if(c<8)SHA_H[c]=Math.floor((Math.sqrt(n)%1)*4294967296);SHA_K[c]=Math.floor((Math.cbrt(n)%1)*4294967296);c++}n++}})();
+  function sha(str){var m=new TextEncoder().encode(str),l=m.length,nb=((l+9+63)>>6)<<6,b=new Uint8Array(nb);b.set(m);b[l]=128;
+    var dv=new DataView(b.buffer);dv.setUint32(nb-4,(l*8)>>>0);dv.setUint32(nb-8,Math.floor(l*8/4294967296));
+    var h=SHA_H.slice(),w=new Array(64),o,i;
+    for(o=0;o<nb;o+=64){for(i=0;i<16;i++)w[i]=dv.getUint32(o+i*4);
+      for(i=16;i<64;i++){var a=w[i-15],c=w[i-2],s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3),s1=((c>>>17)|(c<<15))^((c>>>19)|(c<<13))^(c>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+      var A=h[0],B=h[1],C=h[2],Dd=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
+      for(i=0;i<64;i++){var S1=((E>>>6)|(E<<26))^((E>>>11)|(E<<21))^((E>>>25)|(E<<7)),ch=(E&F)^(~E&G),t1=(H+S1+ch+SHA_K[i]+w[i])|0,
+        S0=((A>>>2)|(A<<30))^((A>>>13)|(A<<19))^((A>>>22)|(A<<10)),mj=(A&B)^(A&C)^(B&C),t2=(S0+mj)|0;
+        H=G;G=F;F=E;E=(Dd+t1)|0;Dd=C;C=B;B=A;A=(t1+t2)|0}
+      h[0]=(h[0]+A)|0;h[1]=(h[1]+B)|0;h[2]=(h[2]+C)|0;h[3]=(h[3]+Dd)|0;h[4]=(h[4]+E)|0;h[5]=(h[5]+F)|0;h[6]=(h[6]+G)|0;h[7]=(h[7]+H)|0}
+    return h.map(function(x){return ('00000000'+(x>>>0).toString(16)).slice(-8)}).join('')}
+  function hex(u){return Array.prototype.map.call(u,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')}
+  function unhex(s){var o=new Uint8Array(s.length/2);for(var i=0;i<o.length;i++)o[i]=parseInt(s.substr(i*2,2),16);return o}
+
+  // Historique des modifications : chaque ligne scelle l'empreinte des réglages et la ligne précédente.
+  function cfgDigest(){var c=D.cfg;return sha(JSON.stringify([c.shop,c.addr,c.net,c.rpc,c.disc,c.tax,c.tested?c.tested.key:'',c.tested?c.tested.method:'']))}
+  function auditAdd(k,note){var prev=D.audit.length?D.audit[D.audit.length-1].h:'',r={t:new Date().toISOString(),k:k,d:cfgDigest(),n:note||'',p:prev};
+    r.h=sha([r.p,r.t,r.k,r.d,r.n].join('|'));D.audit.push(r);save()}
+  function auditOk(){var prev='';for(var i=0;i<D.audit.length;i++){var r=D.audit[i];if(r.p!==prev||r.h!==sha([r.p,r.t,r.k,r.d,r.n].join('|')))return false;prev=r.h}return true}
+  // Journal des ventes : chaque vente scelle la précédente.
+  function entryHash(e){return sha([e.p||'',e.t,e.mode,e.cur,e.loc,e.disc,e.pay,e.rate,e.eurPrice,e.eurDisc,e.eurPay,e.token,e.tok,e.tx,e.payer,e.verified?1:0,e.tax].join('|'))}
+  function addEntry(e){e.p=D.entries.length?D.entries[0].h:'';e.h=entryHash(e);D.entries.unshift(e);save()}
+  function chainBad(){var prev='';for(var i=D.entries.length-1;i>=0;i--){var e=D.entries[i];if(e.p!==prev||e.h!==entryHash(e))return i;prev=e.h}return -1}
+  function verifyAll(){var mig=false,i,prev='';
+    for(i=D.entries.length-1;i>=0;i--){var e=D.entries[i];if(!e.h){e.p=prev;e.h=entryHash(e);mig=true}prev=e.h}
+    if(!D.audit.length&&(validAddr(D.cfg.addr)||mig)){auditAdd('mig','');mig=false}else if(mig)save();
+    st.tamper=!auditOk()||(D.audit.length>0&&D.audit[D.audit.length-1].d!==cfgDigest())}
+
+  // Code PIN : empreinte PBKDF2 (150 000 tours) + sel, jamais le code lui-même.
+  function pinSet(){return !!(D.sec&&D.sec.hash)}
+  function unlocked(){return !pinSet()||st.unlock>Date.now()}
+  function hashPin(pin,saltHex){var enc=new TextEncoder();
+    return crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']).then(function(k){
+      return crypto.subtle.deriveBits({name:'PBKDF2',salt:unhex(saltHex),iterations:150000,hash:'SHA-256'},k,256)}).then(function(b){return hex(new Uint8Array(b))})}
+  var PINL=6,PC=null;
+  function pinDialog(mode){return new Promise(function(res){PC={mode:mode,buf:'',first:null,res:res,busy:false};$('#pin').hidden=false;$('#pinMsg').textContent='';pinDraw();
+    if(mode==='verify'&&D.sec&&D.sec.lockUntil>Date.now())$('#pinMsg').textContent=t('pinLocked',mmss(D.sec.lockUntil-Date.now()))})}
+  function pinClose(ok){var c=PC;PC=null;$('#pin').hidden=true;if(c)c.res(ok)}
+  function pinDraw(){if(!PC)return;$('#pinT').textContent=t(PC.mode==='create'?(PC.first===null?'pinTitleCreate':'pinTitleConfirm'):'pinTitleVerify');$('#pinS').textContent=t('pinSub');
+    var h='';for(var i=0;i<PINL;i++)h+='<i class="'+(i<PC.buf.length?'on':'')+'"></i>';$('#pinDots').innerHTML=h}
+  function pinSubmit(){var c=PC,pin=c.buf;c.busy=true;
+    if(c.mode==='create'){
+      if(c.first===null){c.first=pin;c.buf='';c.busy=false;$('#pinMsg').textContent='';pinDraw();return}
+      if(pin!==c.first){c.first=null;c.buf='';c.busy=false;$('#pinMsg').textContent=t('pinMismatch');pinDraw();return}
+      var salt=hex(rnd(16));hashPin(pin,salt).then(function(h){var had=pinSet();D.sec={salt:salt,hash:h,fail:0,lockUntil:0};st.unlock=Date.now()+300000;auditAdd('pin',had?'changed':'created');pinClose(true)});return}
+    if(D.sec.lockUntil>Date.now()){c.buf='';c.busy=false;$('#pinMsg').textContent=t('pinLocked',mmss(D.sec.lockUntil-Date.now()));pinDraw();return}
+    hashPin(pin,D.sec.salt).then(function(h){
+      if(h===D.sec.hash){D.sec.fail=0;D.sec.lockUntil=0;save();st.unlock=Date.now()+300000;pinClose(true);return}
+      D.sec.fail++;if(D.sec.fail%5===0)D.sec.lockUntil=Date.now()+300000*(D.sec.fail/5);save();
+      c.buf='';c.busy=false;$('#pinMsg').textContent=D.sec.lockUntil>Date.now()?t('pinLocked',mmss(D.sec.lockUntil-Date.now())):t('pinWrong',5-D.sec.fail%5);pinDraw()})}
+  $('#pinPad').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||!PC||PC.busy)return;var k=b.dataset.k;
+    if(k==='b')PC.buf=PC.buf.slice(0,-1);else if(PC.buf.length<PINL)PC.buf+=k;
+    pinDraw();if(PC.buf.length===PINL)pinSubmit()});
+  $('#pinCancel').onclick=function(){pinClose(false)};
+  function needUnlock(){return unlocked()?Promise.resolve(true):pinDialog('verify')}
+
+  $('#pinBtn').onclick=function(){
+    if(!pinSet()){pinDialog('create').then(function(ok){if(ok){toast(t('pinOkMsg'));renderSettings();renderCaisse()}});return}
+    pinDialog('verify').then(function(ok){if(ok)return pinDialog('create').then(function(ok2){if(ok2){toast(t('pinOkMsg'));renderSettings()}})})};
+  $('#tamperBtn').onclick=function(){needUnlock().then(function(ok){if(!ok)return;auditAdd('ack','');st.tamper=false;toast(t('tamperAck'));renderCaisse();renderSettings()})};
+  function renderAudit(){var A=D.audit.slice(-8).reverse();
+    $('#auditList').innerHTML=A.length?A.map(function(r){return '<div class="row2l"><time>'+esc(new Date(r.t).toLocaleString(loc,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</time><b>'+esc(t('aK'+r.k))+'</b><small>'+esc(r.n)+'</small></div>'}).join(''):'<div class="sub">'+esc(t('auditEmpty'))+'</div>'}
+  function renderPinState(){$('#pinState').textContent=t(pinSet()?'pinOn':'pinNone');$('#pinState').classList.toggle('bad',!pinSet());$('#pinBtn').textContent=t(pinSet()?'pinChange':'pinCreate')}
+  function renderIntegrity(){var el=$('#integ'),n=D.entries.length;if(!n){el.textContent='';el.classList.remove('bad');return}
+    var bad=chainBad();el.classList.toggle('bad',bad>=0);el.textContent=bad<0?t('integOk',n):t('integBad',new Date(D.entries[bad].t).toLocaleDateString(loc))}
+
+  verifyAll();
+  var nl=(navigator.language||'fr').slice(0,2);
+  setLang(D.cfg.lang||(I[nl]?nl:'fr'));loadRates();
+  show(location.hash.slice(1)||(ready()?'caisse':'reglages'));
+})();
+</script>
+</body>
+</html>

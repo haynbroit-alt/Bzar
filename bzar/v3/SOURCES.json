@@ -1,0 +1,1451 @@
+{
+ "version": "3.0.0",
+ "note": "Chaque pièce exécute la technologie copiée depuis le dépôt indiqué. 'identique_origine' compare le SHA-256 du fichier vendored au fichier de la copie d'origine ; les modules non utilisés par la pièce ont été retirés, aucun fichier n'a été modifié sauf mention. Retirés après copie car inutiles à l'exécution : tests Rust de knolo (leurs fixtures externes ne sont pas vendored).",
+ "langages": {
+  "python": 25,
+  "go": 1,
+  "html+javascript": 1,
+  "rust": 1,
+  "javascript": 14
+ },
+ "depots": {
+  "Rare-": {
+   "piece": "v3_rare",
+   "dossier": "bzar/v3/vendor/rare"
+  },
+  "Purpuissance": {
+   "piece": "v3_purpuissance",
+   "dossier": "bzar/v3/vendor/purpuissance"
+  },
+  "origen": {
+   "piece": "v3_origen",
+   "dossier": "bzar/v3/vendor/origen"
+  },
+  "L-univers-inexploitable": {
+   "piece": "v3_univers",
+   "dossier": "bzar/v3/vendor/univers"
+  },
+  "Animot-": {
+   "piece": "v3_animot",
+   "dossier": "bzar/v3/vendor/animot"
+  },
+  "Anth": {
+   "piece": "v3_anth",
+   "dossier": "bzar/v3/vendor/anth"
+  },
+  "Comptoir": {
+   "piece": "v3_comptoir",
+   "dossier": "bzar/v3/vendor/comptoir"
+  },
+  "oeil": {
+   "piece": "v3_oeil",
+   "dossier": "bzar/v3/vendor/oeil"
+  },
+  "SYNTROP": {
+   "piece": "v3_syntrop",
+   "dossier": "bzar/v3/vendor/syntrop"
+  },
+  "NOVARYS": {
+   "piece": "v3_novarys",
+   "dossier": "bzar/v3/vendor/novarys"
+  },
+  "counterlight-core": {
+   "piece": "v3_counterlight",
+   "dossier": "bzar/v3/vendor/counterlight"
+  },
+  "Alll": {
+   "piece": "v3_alll",
+   "dossier": "bzar/v3/vendor/alll"
+  },
+  "RAIL-": {
+   "piece": "v3_rail",
+   "dossier": "bzar/v3/vendor/rail"
+  },
+  "Solana-bot": {
+   "piece": "v3_solana",
+   "dossier": "bzar/v3/vendor/solana_bot"
+  },
+  "Ref": {
+   "piece": "v3_ref",
+   "dossier": "bzar/v3/vendor/ref"
+  },
+  "Cantique": {
+   "piece": "v3_cantique",
+   "dossier": "bzar/v3/vendor/cantique"
+  },
+  "Hive": {
+   "piece": "v3_hive",
+   "dossier": "bzar/v3/vendor/hive"
+  },
+  "Bot": {
+   "piece": "v3_bot",
+   "dossier": "bzar/v3/vendor/bot"
+  },
+  "MCP": {
+   "piece": "v3_mcp",
+   "dossier": "bzar/v3/vendor/mcp"
+  },
+  "SOVEREIGN": {
+   "piece": "v3_sovereign",
+   "dossier": "bzar/v3/vendor/sovereign"
+  },
+  "Toon-o-Matic": {
+   "piece": "v3_toon",
+   "dossier": "bzar/v3/vendor/toon"
+  },
+  "Arg": {
+   "piece": "v3_arg",
+   "dossier": "bzar/v3/vendor/arg"
+  },
+  "knolo-core": {
+   "piece": "v3_knolo",
+   "dossier": "bzar/v3/vendor/knolo"
+  },
+  "Paie-juste": {
+   "piece": "v3_paie_juste",
+   "dossier": "bzar/v3/vendor/paie_juste"
+  },
+  "paie-juste-v3": {
+   "piece": "v3_paie_v3",
+   "dossier": "bzar/v3/vendor/paie_juste_v3"
+  },
+  "usdc-runway": {
+   "piece": "v3_runway",
+   "dossier": "bzar/v3/vendor/usdc_runway"
+  },
+  "All": {
+   "piece": "v3_all",
+   "dossier": "bzar/v3/vendor/all"
+  },
+  "A": {
+   "piece": "v3_a",
+   "dossier": "bzar/v3/vendor/a"
+  },
+  "1": {
+   "piece": "v3_un",
+   "dossier": "bzar/v3/vendor/un"
+  },
+  "Jeun": {
+   "piece": "v3_jeun",
+   "dossier": "bzar/v3/vendor/jeun"
+  },
+  "Tr": {
+   "piece": "v3_tr",
+   "dossier": "bzar/v3/vendor/tr"
+  },
+  "Aura": {
+   "piece": "v3_aura",
+   "dossier": "bzar/v3/vendor/aura"
+  },
+  "trapdoor-check": {
+   "piece": "v3_trapdoor",
+   "dossier": "bzar/v3/vendor/trapdoor_check"
+  },
+  "Logiciel-": {
+   "piece": "v3_logiciel",
+   "dossier": "bzar/v3/vendor/logiciel"
+  },
+  "PRISME": {
+   "piece": "v3_prisme",
+   "dossier": "bzar/v3/vendor/prisme"
+  },
+  "Clip-preuve": {
+   "piece": "v3_clip_preuve",
+   "dossier": "bzar/v3/vendor/clip_preuve"
+  },
+  "compta-juste": {
+   "piece": "v3_compta",
+   "dossier": "bzar/v3/vendor/compta_juste"
+  },
+  "ai-crawler-check": {
+   "piece": "v3_crawler",
+   "dossier": "bzar/v3/vendor/ai_crawler_check"
+  },
+  "quitus": {
+   "piece": "v3_quitus",
+   "dossier": "bzar/v3/vendor/quitus"
+  },
+  "fanalqa": {
+   "piece": "v3_fanalqa",
+   "dossier": "bzar/v3/vendor/fanalqa"
+  }
+ },
+ "pieces": {
+  "v3_socle": {
+   "depot": "Bzar",
+   "langage": "python",
+   "capacite": "empreinte SHA-256 du mot d'entrée, racine commune des graines",
+   "preuve_origine": "suite v2 de Bzar",
+   "licence": "code du propriétaire"
+  },
+  "v3_rare": {
+   "depot": "Rare-",
+   "langage": "python",
+   "capacite": "preuve de travail SHA-256 vérifiée par verifier.py d'origine",
+   "preuve_origine": "verifier.py imprime OK sur payload.bin",
+   "fichiers": [
+    {
+     "fichier": "rare/certificat.json",
+     "sha256": "d8f255d400de754a390b138ec747420649a3d50f9ad90a2f12e32cc61bde3611",
+     "identique_origine": true,
+     "chemin_origine": "certificat.json"
+    },
+    {
+     "fichier": "rare/payload.bin",
+     "sha256": "9b2baf7ca75e5c443f104aa4c8d99936248c308e033f3515300e4d59bfa901c9",
+     "identique_origine": true,
+     "chemin_origine": "payload.bin"
+    },
+    {
+     "fichier": "rare/verifier.py",
+     "sha256": "138a6095afacf2cd9c836b9eb05dc58da04fcbd4bcb0ccde4cd28e87d06e2ed2",
+     "identique_origine": true,
+     "chemin_origine": "verifier.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "b79e0c74b7200210395574e16490053273c4dc65"
+  },
+  "v3_purpuissance": {
+   "depot": "Purpuissance",
+   "langage": "python",
+   "capacite": "solveur SAT CDCL maison : modèle témoin revérifié",
+   "preuve_origine": "88 tests unittest OK",
+   "fichiers": [
+    {
+     "fichier": "purpuissance/pur_puissance/__init__.py",
+     "sha256": "c9e080ff8d26ac3cd6fcccc789bb43629f5dd197c31d4d8a76c691abe97d4109",
+     "identique_origine": true,
+     "chemin_origine": "src/pur_puissance/__init__.py"
+    },
+    {
+     "fichier": "purpuissance/pur_puissance/sat_cdcl.py",
+     "sha256": "3187650ba0901dc9334adddf2371b6f35c3b6f081356289e501c333fbaada22b",
+     "identique_origine": true,
+     "chemin_origine": "src/pur_puissance/sat_cdcl.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "eb5b0853d7cfebe251a90e59e3f0b560d8057f90"
+  },
+  "v3_origen": {
+   "depot": "origen",
+   "langage": "go",
+   "capacite": "recherche exhaustive de contre-exemple fini (Go)",
+   "preuve_origine": "go test ./... OK",
+   "fichiers": [
+    {
+     "fichier": "origen/cmd/origen/main.go",
+     "sha256": "f12fc5510ec7dccbc1cc5db8e5de8bbec00eca8a6b5b04bb376f4345bc226bfc",
+     "identique_origine": true,
+     "chemin_origine": "src/cmd/origen/main.go"
+    },
+    {
+     "fichier": "origen/cmd/origen/main_test.go",
+     "sha256": "352398ddc8ecc36d2ca2325ce67c17094cabc80bbe50c94fd01ee5f35fb3f607",
+     "identique_origine": true,
+     "chemin_origine": "src/cmd/origen/main_test.go"
+    },
+    {
+     "fichier": "origen/examples/decreasing-addition.json",
+     "sha256": "81864c8bb7a189253ace0c5a9ff5cf340f5b7ecf397ad245d7b25e1d5ea74479",
+     "identique_origine": true,
+     "chemin_origine": "src/examples/decreasing-addition.json"
+    },
+    {
+     "fichier": "origen/examples/nonnegative-doubling.json",
+     "sha256": "ffc1f77527860ac2972126fd2de9fbc70ef2ca2bca461e4920553c48bf37cb9d",
+     "identique_origine": true,
+     "chemin_origine": "src/examples/nonnegative-doubling.json"
+    },
+    {
+     "fichier": "origen/go.mod",
+     "sha256": "17acbaaf1c0327d94f462dc8a48b212361517de46732b7e76fe8a00e1932b641",
+     "identique_origine": true,
+     "chemin_origine": "src/go.mod"
+    },
+    {
+     "fichier": "origen/internal/origen/expr.go",
+     "sha256": "4668ef3471e7fa97bb15c9a27c72257c59fcbab159f014484f67c8164bf02710",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/expr.go"
+    },
+    {
+     "fichier": "origen/internal/origen/expr_json.go",
+     "sha256": "d1bbb354c8ec2a2556d181b5e67548d731e59bf124c61db753a6b169a61f8555",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/expr_json.go"
+    },
+    {
+     "fichier": "origen/internal/origen/expr_json_test.go",
+     "sha256": "ef6127e487e18a9802d02967601b92eba4ca80101e15c085fd27ba64b7bc243c",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/expr_json_test.go"
+    },
+    {
+     "fichier": "origen/internal/origen/json_duplicates.go",
+     "sha256": "649e5e37efedd760f0143f0af84ad95903f1335b744897a1b576c0f7ae4c9cb2",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/json_duplicates.go"
+    },
+    {
+     "fichier": "origen/internal/origen/json_duplicates_test.go",
+     "sha256": "84a9455484bda2049f93f2732a00f270f7143b424a6687ae7de5eb7d3f4890f2",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/json_duplicates_test.go"
+    },
+    {
+     "fichier": "origen/internal/origen/manifest.go",
+     "sha256": "e2c2d5b68455ee199a681d9fc1aa220027f8e22c7826a8bc28fb4063546b5af8",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/manifest.go"
+    },
+    {
+     "fichier": "origen/internal/origen/manifest_json.go",
+     "sha256": "9a146d40c653dd936ec3bf578b0e404ea263e3c9b9a2f85623bf23f1aa6c6589",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/manifest_json.go"
+    },
+    {
+     "fichier": "origen/internal/origen/null_values_test.go",
+     "sha256": "cfc2382e37f95bbe8cc6821c4b101626c196738c989ddfc163ec6f02b35c192f",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/null_values_test.go"
+    },
+    {
+     "fichier": "origen/internal/origen/result_json.go",
+     "sha256": "f4bb4081545bce53062e31c08ea11136351aaa0ff5bb370079eec35ecff23025",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/result_json.go"
+    },
+    {
+     "fichier": "origen/internal/origen/search.go",
+     "sha256": "ca2a1c07ad96c1bcfbf8e32eb8605c5a109663f2c978562d3b9ca0f86e15689d",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/search.go"
+    },
+    {
+     "fichier": "origen/internal/origen/search_oracle_test.go",
+     "sha256": "1410dda72a90ee2d7749d90fa81eec732a0cc3e601d0cb4b83a89c5416e105b8",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/search_oracle_test.go"
+    },
+    {
+     "fichier": "origen/internal/origen/search_test.go",
+     "sha256": "0106b075fbb9ea67493ff01e3bfd35df9a4c5324ea85e2532fff05d64e032fad",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/search_test.go"
+    },
+    {
+     "fichier": "origen/internal/origen/strict_fields_test.go",
+     "sha256": "562b6bf8785b37255fb6fe3f562ee9058774bb6052006e46319dbfa3b8fdd2f9",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/strict_fields_test.go"
+    },
+    {
+     "fichier": "origen/internal/origen/strict_json.go",
+     "sha256": "0dee9d232927c84a72e852730a0c425ac46cf6f0937a1b493cffbbc13fe39d2b",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/strict_json.go"
+    },
+    {
+     "fichier": "origen/internal/origen/verify.go",
+     "sha256": "98e7ee441fd1c8026f811707a96b5ed25307558550441de6baceea7269da495b",
+     "identique_origine": true,
+     "chemin_origine": "src/internal/origen/verify.go"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence"
+  },
+  "v3_univers": {
+   "depot": "L-univers-inexploitable",
+   "langage": "python",
+   "capacite": "filtre vie privée : personnes physiques et courriels retirés",
+   "preuve_origine": "131 tests, 2 erreurs dues aux arguments DATA_JSON",
+   "fichiers": [
+    {
+     "fichier": "univers/privacy.py",
+     "sha256": "1fb7da24868c37bb6298c6f3febb8d58a7cfeaeca2c0a47a3eeac8b85ff60b6e",
+     "identique_origine": true,
+     "chemin_origine": "pipeline/privacy.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "fa1d9b8339697f21a3863ed274ef411dd4f74374"
+  },
+  "v3_animot": {
+   "depot": "Animot-",
+   "langage": "python",
+   "capacite": "choix des meilleurs moments de clip selon l'énergie sonore",
+   "preuve_origine": "exécution de fumée du module clips",
+   "fichiers": [
+    {
+     "fichier": "animot/clips.py",
+     "sha256": "571fef643b102cb611ff1266d00c98070af5cc4cdab96e834d1b328583bd9ce2",
+     "identique_origine": true,
+     "chemin_origine": "clips.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "6dbf07f4090f62448e950e67436a4b1b3624ecf5"
+  },
+  "v3_anth": {
+   "depot": "Anth",
+   "langage": "python",
+   "capacite": "lecture de sitemap et classement d'URL du crawler",
+   "preuve_origine": "exécution de fumée de atlas.py",
+   "fichiers": [
+    {
+     "fichier": "anth/atlas.py",
+     "sha256": "73a7c34bb820a1f2f842bfaccb0cbc5c99d59fa7effbdc1aa26253d2cdab1628",
+     "identique_origine": true,
+     "chemin_origine": "crawler/atlas.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "9ec4c7767e02afd9a2ca01f7d492d36573f54b95"
+  },
+  "v3_comptoir": {
+   "depot": "Comptoir",
+   "langage": "html+javascript",
+   "capacite": "validation d'adresse Solana base58 (script de la page HTML)",
+   "preuve_origine": "exécution de fumée des fonctions base58 extraites",
+   "fichiers": [
+    {
+     "fichier": "comptoir/index.html",
+     "sha256": "eaeb35209820f4b22007a0cda879771a6fce28117003454f8210082bd6087146",
+     "identique_origine": true,
+     "chemin_origine": "index.html"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "624cbfb9ac494e2cd85e2a14d955f4c8c509a7bc"
+  },
+  "v3_oeil": {
+   "depot": "oeil",
+   "langage": "python",
+   "capacite": "comparaison référence/inspection : anomalies candidates",
+   "preuve_origine": "test_synthetic 5 OK",
+   "fichiers": [
+    {
+     "fichier": "oeil/oeil_pair_baseline.py",
+     "sha256": "2e2bd1bb5d4aa6530f5057d559bc29eb618650787f42733e075739f136bed7e7",
+     "identique_origine": true,
+     "chemin_origine": "oeil_pair_baseline.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "9c1199c1d9bcf83e135636cbf6cb55783b7a0769"
+  },
+  "v3_syntrop": {
+   "depot": "SYNTROP",
+   "langage": "python",
+   "capacite": "vérification du registre chaîné SHA-256 (ionosphère)",
+   "preuve_origine": "33 tests pytest + 2 node OK",
+   "fichiers": [
+    {
+     "fichier": "syntrop/LICENSE",
+     "sha256": "8db7ee9a2ca171cac4ed66e33237e3dbeef4f1d270d7f19be9dafe5ab1a1df50",
+     "identique_origine": true,
+     "chemin_origine": "LICENSE"
+    },
+    {
+     "fichier": "syntrop/live_ledger.jsonl",
+     "sha256": "c30593f3d867df70c0d6bca453c5407c8182b0b63601f52426f4f7fa4bcc0ee8",
+     "identique_origine": true,
+     "chemin_origine": "data/live_ledger.jsonl"
+    },
+    {
+     "fichier": "syntrop/syntrop/__init__.py",
+     "sha256": "c733880b7903eafec168e99c3957bffd73bd2d140f70bfa7af591accebf36a00",
+     "identique_origine": true,
+     "chemin_origine": "src/syntrop/__init__.py"
+    },
+    {
+     "fichier": "syntrop/syntrop/economics.py",
+     "sha256": "e1a6b2deea0f717337fa9cccc08b31a248bb9271622f186e72cb3e494353b956",
+     "identique_origine": true,
+     "chemin_origine": "src/syntrop/economics.py"
+    },
+    {
+     "fichier": "syntrop/syntrop/glotec.py",
+     "sha256": "5fac389d2cb9d680bd4d68dbdde20c1ae87f722d87994ec7942dc31cdf569c8e",
+     "identique_origine": true,
+     "chemin_origine": "src/syntrop/glotec.py"
+    },
+    {
+     "fichier": "syntrop/syntrop/live.py",
+     "sha256": "afe37e2694577b99517ad3f8ab4f22e6bd7b9ead2e9eb291b6e11f1ee091f431",
+     "identique_origine": true,
+     "chemin_origine": "src/syntrop/live.py"
+    },
+    {
+     "fichier": "syntrop/syntrop/oracle.py",
+     "sha256": "05916b8b13c11e94ef268b06af9a5502c6335fd6406eb694b1738a731070a146",
+     "identique_origine": true,
+     "chemin_origine": "src/syntrop/oracle.py"
+    },
+    {
+     "fichier": "syntrop/syntrop/tsa.py",
+     "sha256": "5e0b64649ea7d351c2bfaf77498ca567740e29bd225a615e15402c8bd82a3704",
+     "identique_origine": true,
+     "chemin_origine": "src/syntrop/tsa.py"
+    }
+   ],
+   "licence": "MIT",
+   "commit": "d0497edccc18e9e3e02a007493ccce95e38d292a"
+  },
+  "v3_novarys": {
+   "depot": "NOVARYS",
+   "langage": "python",
+   "capacite": "registre de preuves chaîné (canonicalisation, sceau)",
+   "preuve_origine": "77 tests OK",
+   "fichiers": [
+    {
+     "fichier": "novarys/novarys_omega/__init__.py",
+     "sha256": "c97f2472a4caf8385474d20c8c0c447b47c9ff0cabe70e5382cb231cfa1d5791",
+     "identique_origine": true,
+     "chemin_origine": "src/novarys_omega/__init__.py"
+    },
+    {
+     "fichier": "novarys/novarys_omega/registry.py",
+     "sha256": "7ddf769a5cfffc24618824aed5a7308e4dfd41f94bdf28fbbb483d46c47c1cd3",
+     "identique_origine": true,
+     "chemin_origine": "src/novarys_omega/registry.py"
+    },
+    {
+     "fichier": "novarys/preuves.jsonl",
+     "sha256": "6cc06abadfbc584b294118903873db390ec9f1f6fe69c619ab07155f29e78293",
+     "identique_origine": true,
+     "chemin_origine": "registre/preuves.jsonl"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "96b27011fd78ad8d357d87cd10f65839f431d1ae"
+  },
+  "v3_counterlight": {
+   "depot": "counterlight-core",
+   "langage": "python",
+   "capacite": "analyse d'hypothèses sur instantané fourni, hors ligne",
+   "preuve_origine": "20 tests OK",
+   "fichiers": [
+    {
+     "fichier": "counterlight/counterlight_core/__init__.py",
+     "sha256": "c43164082360d7ccc2bce93f704b00db6634c31445f294305b83db5be25e9eee",
+     "identique_origine": true,
+     "chemin_origine": "counterlight_core/__init__.py"
+    },
+    {
+     "fichier": "counterlight/counterlight_core/engine.py",
+     "sha256": "86f847a24524f7f18aca48f69de39f5542b55661418034467f5cc50049bdafc9",
+     "identique_origine": true,
+     "chemin_origine": "counterlight_core/engine.py"
+    },
+    {
+     "fichier": "counterlight/counterlight_core/extensions.py",
+     "sha256": "07339c6476fddcdf2d3e64da66d803d67027f409e8ee6bbe61b67f1d5fc5197d",
+     "identique_origine": true,
+     "chemin_origine": "counterlight_core/extensions.py"
+    },
+    {
+     "fichier": "counterlight/synthetic_multi_domain.json",
+     "sha256": "7d0b492b4b127d85f6aeca215fe6d37422e250ea48939271c70dcda903a7a053",
+     "identique_origine": true,
+     "chemin_origine": "examples/synthetic_multi_domain.json"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence"
+  },
+  "v3_alll": {
+   "depot": "Alll",
+   "langage": "python",
+   "capacite": "delta chiffré exact (Decimal) entre deux textes officiels",
+   "preuve_origine": "110 tests lancés, erreurs seulement par PIL/hypothesis absents",
+   "fichiers": [
+    {
+     "fichier": "alll/trait_rouge/__init__.py",
+     "sha256": "3f99315ebd370e2de442979b2df7db616df5df0e60de6762e14fbbf1118816d6",
+     "identique_origine": true,
+     "chemin_origine": "trait_rouge/__init__.py"
+    },
+    {
+     "fichier": "alll/trait_rouge/delta.py",
+     "sha256": "74c90001392215fcb6ec6f3b3bfbd8eed04e50dbe222f32bbde7a529013a12ba",
+     "identique_origine": true,
+     "chemin_origine": "trait_rouge/delta.py"
+    },
+    {
+     "fichier": "alll/trait_rouge/motifs.json",
+     "sha256": "216b3ceb224774041fd9557b7d0114a4f1b9b70d4746893dbc1e50ac330ec250",
+     "identique_origine": true,
+     "chemin_origine": "trait_rouge/motifs.json"
+    },
+    {
+     "fichier": "alll/trait_rouge/motifs.py",
+     "sha256": "a2b57fb678d7ce7366531a4a9b5836ee10235e059fae96eeb4c5dc52f104ac30",
+     "identique_origine": true,
+     "chemin_origine": "trait_rouge/motifs.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "b4daa273ab6d2587c769187fec79869cfa3f9a9b"
+  },
+  "v3_rail": {
+   "depot": "RAIL-",
+   "langage": "python",
+   "capacite": "commission de place de marché exacte (Decimal)",
+   "preuve_origine": "exécution de fumée de rail_bench",
+   "fichiers": [
+    {
+     "fichier": "rail/rail_bench.py",
+     "sha256": "4909b4274b97e5a06c7c331634a09a640ce40de9316ff721669d5e50a1d83baa",
+     "identique_origine": true,
+     "chemin_origine": "research/simulations/economic/rail-bench-final-revision-20261220/rail_bench.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "0c7616e5b875950fabe7018f350f14710feb93f8"
+  },
+  "v3_solana": {
+   "depot": "Solana-bot",
+   "langage": "python",
+   "capacite": "intervalle de confiance bootstrap par grappes, déterministe",
+   "preuve_origine": "test_core + test_temoin 83 OK",
+   "fichiers": [
+    {
+     "fichier": "solana_bot/memebot_core/__init__.py",
+     "sha256": "a29ac9d91ca66fcd6f28afa850a34cdd3ec2186f4432ad13ee844860312530e8",
+     "identique_origine": true,
+     "chemin_origine": "memebot_core/__init__.py"
+    },
+    {
+     "fichier": "solana_bot/memebot_core/expectancy.py",
+     "sha256": "c70e61956f04ccdc30e6155f35dcdf6340e0503d3f1bfba9113137d3815c1f94",
+     "identique_origine": true,
+     "chemin_origine": "memebot_core/expectancy.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "c58c3ce8fb9def50905d460ca51e60066b334219"
+  },
+  "v3_ref": {
+   "depot": "Ref",
+   "langage": "python",
+   "capacite": "compilation d'une politique robots.txt (générateur Ref)",
+   "preuve_origine": "60 tests OK",
+   "fichiers": [
+    {
+     "fichier": "ref/novarys/__init__.py",
+     "sha256": "75b19b34e175a4f4a9a9e2792a3147a50f0001e6f562eac5f47b2b50c35c04e6",
+     "identique_origine": true,
+     "chemin_origine": "novarys/__init__.py"
+    },
+    {
+     "fichier": "ref/novarys/compiler.py",
+     "sha256": "affea69851815aa6b6ffed870d5ad69663675750681c327607fd21fc88fab42a",
+     "identique_origine": true,
+     "chemin_origine": "novarys/compiler.py"
+    },
+    {
+     "fichier": "ref/novarys/data/agents.json",
+     "sha256": "3dad3e9487f34df4f0d0998e6d2e86c7d4b4a60d0106b149c0e211ca352d4fb3",
+     "identique_origine": true,
+     "chemin_origine": "novarys/data/agents.json"
+    },
+    {
+     "fichier": "ref/novarys/data/jurisdictions.json",
+     "sha256": "2e7ef1fa2de625269c00029bea495b9106a9d31a53492717f7d284e7c7eb2aa0",
+     "identique_origine": true,
+     "chemin_origine": "novarys/data/jurisdictions.json"
+    },
+    {
+     "fichier": "ref/novarys/dialects.py",
+     "sha256": "5061f050baaf56ef2dede0b411182663b374e47e76999a8946a16aa3a8f5a6a4",
+     "identique_origine": true,
+     "chemin_origine": "novarys/dialects.py"
+    },
+    {
+     "fichier": "ref/novarys/registry.py",
+     "sha256": "c55af6755256c51761b30cb8a71e600d52aefa33e0f5046bb4aae3a7c2c33fd3",
+     "identique_origine": true,
+     "chemin_origine": "novarys/registry.py"
+    },
+    {
+     "fichier": "ref/novarys/robots.py",
+     "sha256": "f2c34330b16caaca5d8de3b7d719300e3ecbd27701923842118704525ad580dc",
+     "identique_origine": true,
+     "chemin_origine": "novarys/robots.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "7753dd034a4b8c15b96a3727b0b04969917dc4c0"
+  },
+  "v3_cantique": {
+   "depot": "Cantique",
+   "langage": "python",
+   "capacite": "validation du registre d'affirmations contre son schéma",
+   "preuve_origine": "valider.py OK, 158 entrées",
+   "fichiers": [
+    {
+     "fichier": "cantique/registre-quantique/affirmations.jsonl",
+     "sha256": "1240f8221a23f1ef95d5a621a25692abed59b5677920afb545109a4b675fc816",
+     "identique_origine": true,
+     "chemin_origine": "registre-quantique/affirmations.jsonl"
+    },
+    {
+     "fichier": "cantique/registre-quantique/schema.json",
+     "sha256": "713aa6b4af8b7db5b341aa00493a74a767a0a8e4dab6e7f07b184409eaa0e364",
+     "identique_origine": true,
+     "chemin_origine": "registre-quantique/schema.json"
+    },
+    {
+     "fichier": "cantique/registre-quantique/valider.py",
+     "sha256": "bb715d29d29948406620aaaf2f1a0e4b03a1b6b4a93d130648cd1d1b8cb033a8",
+     "identique_origine": true,
+     "chemin_origine": "registre-quantique/valider.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "0c3acca7914f295455f22dbce72264f3854abde4"
+  },
+  "v3_hive": {
+   "depot": "Hive",
+   "langage": "python",
+   "capacite": "registre d'événements SQLite chaîné SHA-256, horloge fixe",
+   "preuve_origine": "44 tests OK (hors test API fastapi)",
+   "fichiers": [
+    {
+     "fichier": "hive/hive/__init__.py",
+     "sha256": "d2a5dd8a0cc85f58f432e2676ff23c3649356f81da7002e35f26c54ab843f876",
+     "identique_origine": true,
+     "chemin_origine": "hive/__init__.py"
+    },
+    {
+     "fichier": "hive/hive/core/__init__.py",
+     "sha256": "a379cd36e8bec10d2006ffc8e771a08bfad116c14a72b3e1705fca49819226ae",
+     "identique_origine": true,
+     "chemin_origine": "hive/core/__init__.py"
+    },
+    {
+     "fichier": "hive/hive/core/ledger.py",
+     "sha256": "0ad594cbec170b03763e909c630b27af6bf8faab0df45a5d95fe69bfdb4dd2b8",
+     "identique_origine": true,
+     "chemin_origine": "hive/core/ledger.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "8b552da54e4a0f98b3695bafc3d845b8cb77d7ac"
+  },
+  "v3_bot": {
+   "depot": "Bot",
+   "langage": "python",
+   "capacite": "tirage vérifiable d'un témoin + juge statistique robot/témoin",
+   "preuve_origine": "23 tests OK, 1 échec hors module témoin",
+   "fichiers": [
+    {
+     "fichier": "bot/temoin/__init__.py",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "identique_origine": true,
+     "chemin_origine": "temoin/__init__.py"
+    },
+    {
+     "fichier": "bot/temoin/core.py",
+     "sha256": "6a90be458123a6fe7c268dee673617e97e0461bb0610903ffccb96c07fd9287c",
+     "identique_origine": true,
+     "chemin_origine": "temoin/core.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "a70cb9d8fd7ea11c7eb9403ccb3746a9fbd9d076"
+  },
+  "v3_mcp": {
+   "depot": "MCP",
+   "langage": "python",
+   "capacite": "journal de transparence : arbre de Merkle RFC 6962, inclusion et cohérence",
+   "preuve_origine": "test_transparence 23 OK",
+   "fichiers": [
+    {
+     "fichier": "mcp/LICENSE",
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+     "identique_origine": true,
+     "chemin_origine": "LICENSE"
+    },
+    {
+     "fichier": "mcp/zyon.py",
+     "sha256": "e5a615e706276bbc375ab7f2357ba88ef20f136cb34bf93a3a3c5f7a1e55637d",
+     "identique_origine": true,
+     "chemin_origine": "zyon.py"
+    },
+    {
+     "fichier": "mcp/zyon_transparence.py",
+     "sha256": "9981f30df50b406ddb5c96e9c4e440d81fcc5a4300b583206e55808de4290512",
+     "identique_origine": true,
+     "chemin_origine": "zyon_transparence.py"
+    }
+   ],
+   "licence": "Apache-2.0",
+   "commit": "2a00ac05fce9b816cd94af6420de84fc09b6db73"
+  },
+  "v3_sovereign": {
+   "depot": "SOVEREIGN",
+   "langage": "python",
+   "capacite": "argent exact en Decimal/centimes, jamais de float",
+   "preuve_origine": "exécution de fumée de core/money",
+   "fichiers": [
+    {
+     "fichier": "sovereign/sovereign/__init__.py",
+     "sha256": "2a5bad3422177bd7c7541069ff69103b953dda89e90e125698b95a4d07463b12",
+     "identique_origine": true,
+     "chemin_origine": "src/sovereign/__init__.py"
+    },
+    {
+     "fichier": "sovereign/sovereign/core/__init__.py",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "identique_origine": true,
+     "chemin_origine": "src/sovereign/core/__init__.py"
+    },
+    {
+     "fichier": "sovereign/sovereign/core/money.py",
+     "sha256": "88f052b0459c10f3f06586427e552d377a4918ff7ddb3aecbeff8ce329535bc0",
+     "identique_origine": true,
+     "chemin_origine": "src/sovereign/core/money.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "7cddfbd53ae69601b47219f51ea9c0e850fee392"
+  },
+  "v3_toon": {
+   "depot": "Toon-o-Matic",
+   "langage": "python",
+   "capacite": "mémoire de continuité de série (faits établis, épisodes diffusés)",
+   "preuve_origine": "exécution de fumée de continuity",
+   "fichiers": [
+    {
+     "fichier": "toon/config/cloud.yaml",
+     "sha256": "5705f4859878e080606cfeccffdca12db3abfaff328374817a5b78bf2ec1bc1c",
+     "identique_origine": true,
+     "chemin_origine": "config/cloud.yaml"
+    },
+    {
+     "fichier": "toon/config/default.yaml",
+     "sha256": "fef42858d5d11189fe95bb8f78fffaabf6cde423efca6a2e0ce86d9b9dd0bfd1",
+     "identique_origine": true,
+     "chemin_origine": "config/default.yaml"
+    },
+    {
+     "fichier": "toon/config/deglingues.yaml",
+     "sha256": "3a77bc978447417dd124f8779ccb8b03bfa78a56fcf92f302af649f42e719c9b",
+     "identique_origine": true,
+     "chemin_origine": "config/deglingues.yaml"
+    },
+    {
+     "fichier": "toon/config/pilot.yaml",
+     "sha256": "487b4a442eb06c9a6030f30de911974e8011b5041a8f79fc7b25f59b69965c24",
+     "identique_origine": true,
+     "chemin_origine": "config/pilot.yaml"
+    },
+    {
+     "fichier": "toon/toonomatic/__init__.py",
+     "sha256": "4f5496f01fdd77a90de4180210a81d899472c8a35c753f0d0b95ac8ad7663be4",
+     "identique_origine": true,
+     "chemin_origine": "toonomatic/__init__.py"
+    },
+    {
+     "fichier": "toon/toonomatic/config.py",
+     "sha256": "0d2f368c29a0728d4a3fbb19ac0e135526f75f008703b448cd9d82563d92fece",
+     "identique_origine": true,
+     "chemin_origine": "toonomatic/config.py"
+    },
+    {
+     "fichier": "toon/toonomatic/continuity.py",
+     "sha256": "639f4fc5ec26d5a28580a064fef5276dcb8cb3f5b00bb2ad0ae605ca3e1f8218",
+     "identique_origine": true,
+     "chemin_origine": "toonomatic/continuity.py"
+    },
+    {
+     "fichier": "toon/toonomatic/models.py",
+     "sha256": "c407fffc92f28b4106cd2a1fa3cf0633011559e5aebc6544a3d86782d4738ceb",
+     "identique_origine": true,
+     "chemin_origine": "toonomatic/models.py"
+    },
+    {
+     "fichier": "toon/toonomatic/writing/__init__.py",
+     "sha256": "c94337b7621cda61bbaaff295eb3b3331be9bdb90d6f6a73d9becb9945b1b975",
+     "identique_origine": true,
+     "chemin_origine": "toonomatic/writing/__init__.py"
+    },
+    {
+     "fichier": "toon/toonomatic/writing/llm.py",
+     "sha256": "1298344239efedaf7caf8d501bbb92815ca46662c6eaaba656bbdaa25963306a",
+     "identique_origine": true,
+     "chemin_origine": "toonomatic/writing/llm.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "7029db6b1d99926c01bd8ffe01bbed6f9e8c5fd9"
+  },
+  "v3_arg": {
+   "depot": "Arg",
+   "langage": "python",
+   "capacite": "génération de planners PDF par code (reportlab, mode invariant)",
+   "preuve_origine": "exécution de fumée de build_planners",
+   "fichiers": [
+    {
+     "fichier": "arg/build_planners.py",
+     "sha256": "6811a5d3f6a337fc328be098799dc3bfeaeda32d5441c85d6c89aa56c1628fbc",
+     "identique_origine": true,
+     "chemin_origine": "planners/build_planners.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "b4d75112d22c27067594c4759497cebc46b77494"
+  },
+  "v3_knolo": {
+   "depot": "knolo-core",
+   "langage": "rust",
+   "capacite": "vérificateur Rust d'image de connaissance (fourche Apache-2.0)",
+   "preuve_origine": "core-rust 13+25+1 tests OK",
+   "fichiers": [
+    {
+     "fichier": "knolo/Cargo.lock",
+     "sha256": "1cccde9bfeb6c9dcc22310b6c264d67236e0d66289ea3bc5d6f0188aff52ee3b",
+     "origine": "ajout Bzar (enveloppe ou fixture de test)"
+    },
+    {
+     "fichier": "knolo/Cargo.toml",
+     "sha256": "bd73829f924490d9da1c92f0cc7bcae85ac463fb4c23e7867d331116dc6d892d",
+     "origine": "ajout Bzar (enveloppe ou fixture de test)"
+    },
+    {
+     "fichier": "knolo/LICENSE",
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+     "identique_origine": true,
+     "chemin_origine": "LICENSE"
+    },
+    {
+     "fichier": "knolo/core-rust/Cargo.lock",
+     "sha256": "d5ca53bc5a85b8406510adaaf4799f3d4b04e5657b859cca48d1ddbb5dcf2574",
+     "identique_origine": true,
+     "chemin_origine": "packages/core-rust/Cargo.lock"
+    },
+    {
+     "fichier": "knolo/core-rust/Cargo.toml",
+     "sha256": "0bfa5d33122b8269a79c423a9b9854e4c2140b6c2aeb55b6c21336aa2d026be7",
+     "identique_origine": true,
+     "chemin_origine": "packages/core-rust/Cargo.toml"
+    },
+    {
+     "fichier": "knolo/core-rust/src/kar/closure.rs",
+     "sha256": "8c6d9904d0e74ceea883f184c4455e900ff492d3e1163b16d466cebd50dab57a",
+     "identique_origine": true,
+     "chemin_origine": "packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/closure.rs"
+    },
+    {
+     "fichier": "knolo/core-rust/src/kar/cover.rs",
+     "sha256": "b3fa0d5d4875613c47bb5a08099c42d5ffb6e733c51df66200d1f347185f39fd",
+     "identique_origine": true,
+     "chemin_origine": "packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/cover.rs"
+    },
+    {
+     "fichier": "knolo/core-rust/src/kar/evaluate.rs",
+     "sha256": "6dbab006724d2a1af10616dacdb9c839a18e48deb4d6d42b6797a2546814375d",
+     "identique_origine": true,
+     "chemin_origine": "packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/evaluate.rs"
+    },
+    {
+     "fichier": "knolo/core-rust/src/kar/json.rs",
+     "sha256": "faece3e952ef237df1d637753f02accabc7258b37bcba45eba4040e2e621a07a",
+     "identique_origine": true,
+     "chemin_origine": "packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/json.rs"
+    },
+    {
+     "fichier": "knolo/core-rust/src/kar/mod.rs",
+     "sha256": "0540528386babd05f6cf5029cb1b074d77a2edab0bb6e79f99217c04411d5fea",
+     "identique_origine": true,
+     "chemin_origine": "packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/mod.rs"
+    },
+    {
+     "fichier": "knolo/core-rust/src/kar/model.rs",
+     "sha256": "3d4484fba747b8c24ae011651497887ad87964298f6fbf3449b9a9059abf44c3",
+     "identique_origine": true,
+     "chemin_origine": "packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/model.rs"
+    },
+    {
+     "fichier": "knolo/core-rust/src/kar/session.rs",
+     "sha256": "1ddada3592db16c4bd0d830351e3ec321659dd98387c9ee8083450c61cdf0ca8",
+     "identique_origine": true,
+     "chemin_origine": "packages/cli/templates/icp-knowledge-canister/canisters/knolo-core-rust/src/kar/session.rs"
+    },
+    {
+     "fichier": "knolo/core-rust/src/kite/mod.rs",
+     "sha256": "be06a349e172411aae1439c3233408f6643bcbb784b2f28ed6b6badf5846d5b1",
+     "identique_origine": true,
+     "chemin_origine": "packages/core-rust/src/kite/mod.rs"
+    },
+    {
+     "fichier": "knolo/core-rust/src/lib.rs",
+     "sha256": "0ddabb0609c496e7ff9a35de3f75ac350f393b008ad71aa36b032d3585e9355a",
+     "identique_origine": true,
+     "chemin_origine": "packages/core-rust/src/lib.rs"
+    },
+    {
+     "fichier": "knolo/demo.v5",
+     "sha256": "69623ebe0cc8b4b8d70467009c5e7ba7bb3251e483c6c062cf5af7f4a752d558",
+     "identique_origine": true,
+     "chemin_origine": "examples/glama/demo.v5"
+    },
+    {
+     "fichier": "knolo/src/main.rs",
+     "sha256": "6de6465951e82ab15d8fd6bedc6953f0640526e8bc1a7f5147b08ecc9bab3992",
+     "origine": "ajout Bzar (enveloppe ou fixture de test)"
+    }
+   ],
+   "licence": "Apache-2.0 (fork de HiveForensics-AI/knolo-core, voir vendor/knolo/LICENSE)",
+   "commit": "cda32d907bec0c2aeff241d3acb77141915fbc38"
+  },
+  "v3_paie_juste": {
+   "depot": "Paie-juste",
+   "langage": "javascript",
+   "capacite": "pointages scellés en chaîne SHA-256 puis calcul de période",
+   "preuve_origine": "419 réussis, 0 échoué",
+   "fichiers": [
+    {
+     "fichier": "paie_juste/LICENSE",
+     "sha256": "cf25d80a66c9b174cf2bffc076b2eb3eb493ad23e67489bcd8aadc6440b25675",
+     "identique_origine": true,
+     "chemin_origine": "LICENSE"
+    },
+    {
+     "fichier": "paie_juste/js/calc.js",
+     "sha256": "51d121a4a9291872f956fa6fd1f68a6603a122073c02a0d3643f6f62549c1c46",
+     "identique_origine": true,
+     "chemin_origine": "js/calc.js"
+    },
+    {
+     "fichier": "paie_juste/js/chain.js",
+     "sha256": "9e0c58070b78c082f0653e55dfcc8145b78d4c96f360092b4ed43b4781694e7d",
+     "identique_origine": true,
+     "chemin_origine": "js/chain.js"
+    },
+    {
+     "fichier": "paie_juste/js/compute.js",
+     "sha256": "08c5aa94e9f3079a219ffd30cc91da1bf4772cdf500437459857a70363df4d94",
+     "identique_origine": true,
+     "chemin_origine": "js/compute.js"
+    }
+   ],
+   "licence": "MIT",
+   "commit": "b5da42a12fe156c66a2329ba2dd918d4510c937d"
+  },
+  "v3_paie_v3": {
+   "depot": "paie-juste-v3",
+   "langage": "javascript",
+   "capacite": "moteur exact du bulletin de paie (centimes)",
+   "preuve_origine": "suite d'origine du dépôt",
+   "fichiers": [
+    {
+     "fichier": "paie_juste_v3/LICENSE",
+     "sha256": "cf25d80a66c9b174cf2bffc076b2eb3eb493ad23e67489bcd8aadc6440b25675",
+     "identique_origine": true,
+     "chemin_origine": "LICENSE"
+    },
+    {
+     "fichier": "paie_juste_v3/js/engine.js",
+     "sha256": "abd88da186dab95c03b6660d92dc3a78d4df4fba6f0256e2c0856c276df8bcc5",
+     "identique_origine": true,
+     "chemin_origine": "public/js/engine.js"
+    }
+   ],
+   "licence": "MIT",
+   "commit": "60f62fd21fa37610fa05f65825bc64214c5e7354"
+  },
+  "v3_runway": {
+   "depot": "usdc-runway",
+   "langage": "javascript",
+   "capacite": "runway en micro-USDC, entiers exacts",
+   "preuve_origine": "81/81",
+   "fichiers": [
+    {
+     "fichier": "usdc_runway/src/money.js",
+     "sha256": "3df10da0adb38686a031191d733ad135dcee39192b45718ad15684b6c8630ccf",
+     "identique_origine": true,
+     "chemin_origine": "src/money.js"
+    },
+    {
+     "fichier": "usdc_runway/src/runway.js",
+     "sha256": "e9961c44f53aa63e9d938596ea340c9fc77fcde82bb2b2abb7f79acce8a5a0b2",
+     "identique_origine": true,
+     "chemin_origine": "src/runway.js"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "287491e6279b37bb6b6146208ac17901878758bf"
+  },
+  "v3_all": {
+   "depot": "All",
+   "langage": "javascript",
+   "capacite": "expressions symboliques : évaluation exacte",
+   "preuve_origine": "29/29",
+   "fichiers": [
+    {
+     "fichier": "all/src/expr.js",
+     "sha256": "4be81a5b7eccfac7957b3fab5cb0765ca70234041fe9dafbdd4767b007eebe20",
+     "identique_origine": true,
+     "chemin_origine": "src/expr.js"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "58e25ca8163a6bd0606fc9cb2e7aa1e9bb88f4ec"
+  },
+  "v3_a": {
+   "depot": "A",
+   "langage": "javascript",
+   "capacite": "bilan de matière sur monde généré, évalué contre la vérité",
+   "preuve_origine": "52/52",
+   "fichiers": [
+    {
+     "fichier": "a/src/bench/archetypes.js",
+     "sha256": "558c817619d3500dbaae05f03611aefec20d6d7ad043dafadf6844d4a3bc98c1",
+     "identique_origine": true,
+     "chemin_origine": "src/bench/archetypes.js"
+    },
+    {
+     "fichier": "a/src/bench/engine.js",
+     "sha256": "ec9525a56f89c6122b502139c25cb09a0087391df5c6ff6295fa95723ab64f92",
+     "identique_origine": true,
+     "chemin_origine": "src/bench/engine.js"
+    },
+    {
+     "fichier": "a/src/bench/evaluate.js",
+     "sha256": "bf1c71fb01bd9bfe93c156d6bd0e728afd84d5b0812aaa78b922509c0e10b84f",
+     "identique_origine": true,
+     "chemin_origine": "src/bench/evaluate.js"
+    },
+    {
+     "fichier": "a/src/bench/generator.js",
+     "sha256": "4b6f6557b8e59d481b286972779ba2f0b3bed40f0fbf2a8a63b16dc9e31a2a71",
+     "identique_origine": true,
+     "chemin_origine": "src/bench/generator.js"
+    },
+    {
+     "fichier": "a/src/bench/rng.js",
+     "sha256": "4ef970434a2e5e484721eda208c62448db2f983b317b1b568861335e3858c14b",
+     "identique_origine": true,
+     "chemin_origine": "src/bench/rng.js"
+    },
+    {
+     "fichier": "a/src/bilan/dates.js",
+     "sha256": "bd995c8c0aab370073dafce749fb54e66745b7f2de689afdd777767947ed35dd",
+     "identique_origine": true,
+     "chemin_origine": "src/bilan/dates.js"
+    },
+    {
+     "fichier": "a/src/bilan/ecarts.js",
+     "sha256": "f2f576c4bcccb8e8133f6e9193bc739a43434fd6bb8c56168d78516a6eb44c8c",
+     "identique_origine": true,
+     "chemin_origine": "src/bilan/ecarts.js"
+    },
+    {
+     "fichier": "a/src/bilan/index.js",
+     "sha256": "5ba5be9c212e37b20b0003772f9c194f70f9fc95fd0ec3d0a96891e1632da1aa",
+     "identique_origine": true,
+     "chemin_origine": "src/bilan/index.js"
+    },
+    {
+     "fichier": "a/src/bilan/links.js",
+     "sha256": "a001aad2f8955adf28c3cb720f82d1c9954c387cced668d9a893f44e1c3745a4",
+     "identique_origine": true,
+     "chemin_origine": "src/bilan/links.js"
+    },
+    {
+     "fichier": "a/src/bilan/stocks.js",
+     "sha256": "26d079b024f69049a90c6528463b20f32241f6ee3cf7212853910ea6fe56ed15",
+     "identique_origine": true,
+     "chemin_origine": "src/bilan/stocks.js"
+    },
+    {
+     "fichier": "a/src/bilan/types.js",
+     "sha256": "712c187abc5b9c32799053d06bfe65985bce2bbba052743c5e37a5a3cc554d8c",
+     "identique_origine": true,
+     "chemin_origine": "src/bilan/types.js"
+    },
+    {
+     "fichier": "a/src/bilan/unites.js",
+     "sha256": "58d399159069d8bd6e65a5a4dd87f3b068b67e83df56108c5af6b44fffbaa65c",
+     "identique_origine": true,
+     "chemin_origine": "src/bilan/unites.js"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "38b957822c7d0ecd0373ee3167b5c7809ef5c3b9"
+  },
+  "v3_un": {
+   "depot": "1",
+   "langage": "javascript",
+   "capacite": "algèbre linéaire : Cholesky et résolution de système",
+   "preuve_origine": "32/32",
+   "fichiers": [
+    {
+     "fichier": "un/src/linalg.js",
+     "sha256": "8a9fbbbb613ce65aba02db7e8700870e9f893a7b4a2e4459e597f7b7f328e440",
+     "identique_origine": true,
+     "chemin_origine": "src/linalg.js"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "8825007b1c0692f94e949262025efc123551bcae"
+  },
+  "v3_jeun": {
+   "depot": "Jeun",
+   "langage": "javascript",
+   "capacite": "logique pure multivers : URL de VOD et horloge commune",
+   "preuve_origine": "7/7",
+   "fichiers": [
+    {
+     "fichier": "jeun/sync.js",
+     "sha256": "89fe863f55436ddfa16293191b56b114fea9ed866c1542f24537ceb2324da97b",
+     "identique_origine": true,
+     "chemin_origine": "multiverse/sync.js"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "e427e93145844896f709c9d8a84b6812e2273428"
+  },
+  "v3_tr": {
+   "depot": "Tr",
+   "langage": "javascript",
+   "capacite": "contrôle qualité d'un journal : copies exactes, montants x10",
+   "preuve_origine": "51/51",
+   "fichiers": [
+    {
+     "fichier": "tr/src/controle-journal.js",
+     "sha256": "5c43e7f5acde8214cc3778da2c7456125cb8dda9541858d086bc3e456275bedb",
+     "identique_origine": true,
+     "chemin_origine": "src/controle-journal.js"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "67a043cfd198fbd22d0dfe629d6905a4a2470924"
+  },
+  "v3_aura": {
+   "depot": "Aura",
+   "langage": "javascript",
+   "capacite": "décision sous incertitude : Monte-Carlo à graine fixe",
+   "preuve_origine": "38/38",
+   "fichiers": [
+    {
+     "fichier": "aura/engine.js",
+     "sha256": "1f7508db9c4dbeafb1428a03c8b4c07d756caca11c25e8ef5d7f0292190abaa0",
+     "identique_origine": true,
+     "chemin_origine": "engine.js"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence"
+  },
+  "v3_trapdoor": {
+   "depot": "trapdoor-check",
+   "langage": "javascript",
+   "capacite": "lecture X.509 : famille de signature et exposition quantique",
+   "preuve_origine": "exécution de fumée du lecteur X.509",
+   "fichiers": [
+    {
+     "fichier": "trapdoor_check/certificat-test-bzar.pem",
+     "sha256": "2387ad122287d418f067335e64549faea1f1d4efcbcf9a56ec062c91318d104d",
+     "origine": "ajout Bzar (enveloppe ou fixture de test)"
+    },
+    {
+     "fichier": "trapdoor_check/src/tls/bytes.js",
+     "sha256": "88b716d686cff69693e813a078feaa624b63db493fc0aab8f573f975f85be898",
+     "identique_origine": true,
+     "chemin_origine": "src/tls/bytes.js"
+    },
+    {
+     "fichier": "trapdoor_check/src/x509.js",
+     "sha256": "06bf1851836b295a66c61bbc3cf0cfbe02e7624c8f81eed5832571bb04e483b6",
+     "identique_origine": true,
+     "chemin_origine": "src/x509.js"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "98f343c63006618f1f994682b13c47a4d0ad2cae"
+  },
+  "v3_logiciel": {
+   "depot": "Logiciel-",
+   "langage": "javascript",
+   "capacite": "lecture d'un relevé CSV (dates, montants, lignes ignorées)",
+   "preuve_origine": "44/44",
+   "fichiers": [
+    {
+     "fichier": "logiciel/src/core/csv.js",
+     "sha256": "aaae9673ab626a054cf0cb6d5bef7b14ad24267f97f52e52a3bfda5ca8e4a6f5",
+     "identique_origine": true,
+     "chemin_origine": "src/core/csv.js"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "3d117ea446256122603a680383e715604ac9f073"
+  },
+  "v3_prisme": {
+   "depot": "PRISME",
+   "langage": "javascript",
+   "capacite": "export glTF binaire de gaussian splatting (KHR_gaussian_splatting) et validation",
+   "preuve_origine": "tests/examen.mjs : 35 vérifications réussies, 0 échec",
+   "fichiers": [
+    {
+     "fichier": "prisme/glbGaussianExporter.js",
+     "sha256": "3ac93dfe4395026cf26e80d2e2ae439858f9c99017c3ff915a348f72c15283f8",
+     "identique_origine": true,
+     "chemin_origine": "src/export/glbGaussianExporter.js"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "193e507d53fdfc5024b51504c0e7c795d9d1e888"
+  },
+  "v3_clip_preuve": {
+   "depot": "Clip-preuve",
+   "langage": "python",
+   "capacite": "export EDL/FCPXML d'une liste de clips",
+   "preuve_origine": "116 tests OK (hors test app pydantic)",
+   "fichiers": [
+    {
+     "fichier": "clip_preuve/LICENSE",
+     "sha256": "8fa10bd8cd45fd56fc6985ffe38517d4e2d4ca17da8412dda0710be863afcc8e",
+     "identique_origine": true,
+     "chemin_origine": "LICENSE"
+    },
+    {
+     "fichier": "clip_preuve/agents/__init__.py",
+     "sha256": "cdd2cfac0d12fba5a14830ec8399a508da80f5e262d78fd17602129ebb27cdac",
+     "identique_origine": true,
+     "chemin_origine": "agents/__init__.py"
+    },
+    {
+     "fichier": "clip_preuve/agents/edl.py",
+     "sha256": "b8c7136da01af0148523594984777173536bde6bbd7bb9927635a4212e13dbad",
+     "identique_origine": true,
+     "chemin_origine": "agents/edl.py"
+    }
+   ],
+   "licence": "MIT",
+   "commit": "541c1dc367a38a1b3c971814a66b6cea4d4dbe23"
+  },
+  "v3_compta": {
+   "depot": "compta-juste",
+   "langage": "javascript",
+   "capacite": "bilan micro-entreprise en centimes",
+   "preuve_origine": "worker 16/16",
+   "fichiers": [
+    {
+     "fichier": "compta_juste/LICENSE",
+     "sha256": "cf25d80a66c9b174cf2bffc076b2eb3eb493ad23e67489bcd8aadc6440b25675",
+     "identique_origine": true,
+     "chemin_origine": "LICENSE"
+    },
+    {
+     "fichier": "compta_juste/js/lecture-texte.js",
+     "sha256": "4e785da4531a1a6739fb33db1bdd9ab201b44e31d2e72a7f93a9747e42bcf6d5",
+     "identique_origine": true,
+     "chemin_origine": "public/js/lecture-texte.js"
+    },
+    {
+     "fichier": "compta_juste/js/moteur.js",
+     "sha256": "0a1a6797c3c3d55b6ad2482703ea37d025b22550b91c85a21de261069e63ce58",
+     "identique_origine": true,
+     "chemin_origine": "public/js/moteur.js"
+    },
+    {
+     "fichier": "compta_juste/js/pays/fr.js",
+     "sha256": "9a5d79b9d11f5513e668338800e9f5cb1543ee63470c5a13e48d5b0c04aabf8f",
+     "identique_origine": true,
+     "chemin_origine": "public/js/pays/fr.js"
+    }
+   ],
+   "licence": "MIT",
+   "commit": "86021f2bb7dcaa42fd1747799eaa9547374438fe"
+  },
+  "v3_crawler": {
+   "depot": "ai-crawler-check",
+   "langage": "javascript",
+   "capacite": "analyse robots.txt et verdict par robot d'IA",
+   "preuve_origine": "54/54",
+   "fichiers": [
+    {
+     "fichier": "ai_crawler_check/LICENSE",
+     "sha256": "98c2b1930288e2ead553645a83fcca76316d5892302d4c08a46b338ec4878683",
+     "identique_origine": true,
+     "chemin_origine": "LICENSE"
+    },
+    {
+     "fichier": "ai_crawler_check/src/robots.js",
+     "sha256": "8624adb6455499fbdee3b0519b85f0acb066a82669d9b5eb4118bca44731fe28",
+     "identique_origine": true,
+     "chemin_origine": "readable-web/src/robots.js"
+    }
+   ],
+   "licence": "MIT",
+   "commit": "e625b7de5e1b1987ea6db99dba53eb5d77f88da9"
+  },
+  "v3_quitus": {
+   "depot": "quitus",
+   "langage": "python",
+   "capacite": "ATTEST v2 : verdicts prouvés (membre / absence) sur les pièces exécutées",
+   "preuve_origine": "attest 28 OK",
+   "fichiers": [
+    {
+     "fichier": "quitus/attest/attest.py",
+     "sha256": "49fa17b79b5478adb35649d9a948e331da613b0ad19518c540e96c717af75613",
+     "identique_origine": true,
+     "chemin_origine": "attest/attest.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence",
+   "commit": "ee324ab28712799f25cabc267e0d5587b80cc406"
+  },
+  "v3_fanalqa": {
+   "depot": "fanalqa",
+   "langage": "python",
+   "capacite": "notation de traces d'agents contre une suite de régression",
+   "preuve_origine": "23 tests OK",
+   "fichiers": [
+    {
+     "fichier": "fanalqa/examples/cases.jsonl",
+     "sha256": "c2372acf171bf08a9c170524274ffe43bd37785f5e72e56fc84fc9ae06674eda",
+     "identique_origine": true,
+     "chemin_origine": "examples/cases.jsonl"
+    },
+    {
+     "fichier": "fanalqa/examples/runs-baseline.jsonl",
+     "sha256": "801090068b27e0713303eb7fe089dda562771a3ce60d823256e5c9b6e6ba328d",
+     "identique_origine": true,
+     "chemin_origine": "examples/runs-baseline.jsonl"
+    },
+    {
+     "fichier": "fanalqa/examples/runs-regressed.jsonl",
+     "sha256": "3ec7ff94cb7ddd059320cefa16352ad2114fea9ce7d3f8ec650de9b44123cc0c",
+     "identique_origine": true,
+     "chemin_origine": "examples/runs-regressed.jsonl"
+    },
+    {
+     "fichier": "fanalqa/fanalqa/__init__.py",
+     "sha256": "9d88842116d8735734a08e6aed4fa1ae375efd5b7916a92515739e981c3a5d76",
+     "identique_origine": true,
+     "chemin_origine": "fanalqa/__init__.py"
+    },
+    {
+     "fichier": "fanalqa/fanalqa/core.py",
+     "sha256": "75a40323978fff585405515ec68963c227d2a7479050e8d4544bdea8701e7a76",
+     "identique_origine": true,
+     "chemin_origine": "fanalqa/core.py"
+    }
+   ],
+   "licence": "code du propriétaire, sans fichier de licence"
+  },
+  "v3_scellement": {
+   "depot": "Bzar",
+   "langage": "python",
+   "capacite": "bilan des sorties produites : clés présentes, empreinte d'assemblage",
+   "preuve_origine": "suite v2 de Bzar",
+   "licence": "code du propriétaire"
+  }
+ }
+}

@@ -136,9 +136,9 @@ def _run_one(spec, snapshot, fail_ids):
     return spec, "ok", detail, delta, deletions
 
 
-def run_dag(entree, piece_ids=None, parallel=True, workers=8, fail_ids=frozenset()) -> dict:
+def run_dag(entree, piece_ids=None, parallel=True, workers=8, fail_ids=frozenset(), specs=None) -> dict:
     started = time.perf_counter()
-    specs = build_specs()
+    specs = build_specs() if specs is None else list(specs)
     selected = _select(specs, piece_ids)
     fail_ids = frozenset(fail_ids or ())
     levels, broken = _levels(selected)
@@ -215,10 +215,10 @@ def run_dag(entree, piece_ids=None, parallel=True, workers=8, fail_ids=frozenset
     }
 
 
-def replay(entree, journal) -> dict:
+def replay(entree, journal, specs=None) -> dict:
     """Ré-exécute les pièces du journal et compare chaînes + fingerprint."""
     piece_ids = [entry["piece"] for entry in journal]
-    result = run_dag(entree, piece_ids=piece_ids)
+    result = run_dag(entree, piece_ids=piece_ids, specs=specs)
     expected = journal[-1]["chain"] if journal else _GENESIS
     chains_match = [e["chain"] for e in journal] == \
         [e["chain"] for e in result["journal"]]
