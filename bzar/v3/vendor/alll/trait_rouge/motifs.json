@@ -1,0 +1,62 @@
+{
+ "version": 3,
+ "note": "Source unique des motifs : lus par motifs.py (Python) et scanner.js (navigateur). Le test d'égalité Python/JS les garde identiques. Pas de \\b autour des lettres accentuées (JS et Python diffèrent).",
+ "familles": [
+  {
+   "id": "prix",
+   "libelle": "Modification des prix",
+   "motifs": [
+    "(modification|révision|évolution|augmentation|variation|actualisation|hausse|indexation)s? (de|du|des|d['’]) ?(l['’]|la |le |les |nos |vos |notre |votre )?(prix|tarifs?|abonnement|redevance|cotisation)",
+    "(prix|tarifs?|abonnement|redevance) (peu(?:ven)?t|pourr(?:a|ont)|sont susceptibles) (être |d['’]être )?(modifié|révisé|augmenté|ajusté|actualisé|changé)"
+   ]
+  },
+  {
+   "id": "frais",
+   "libelle": "Frais",
+   "motifs": [
+    "(?<![A-Za-zÀ-ÿ])frais(?![A-Za-zÀ-ÿ])",
+    "durée de validité|date (d'achat|de chargement)"
+   ]
+  },
+  {
+   "id": "resiliation",
+   "libelle": "Résiliation",
+   "motifs": [
+    "résili|(mettre|mise) (fin|un terme)|rupture (anticipée )?du contrat|se désabonner|désabonnement"
+   ]
+  },
+  {
+   "id": "reconduction",
+   "libelle": "Reconduction",
+   "motifs": [
+    "reconduc|reconduit|tacite|(se renouvelle|renouvelé|renouvellement) (automatiquement|tacitement|par tacite)|renouvellement automatique"
+   ]
+  },
+  {
+   "id": "donnees_ia",
+   "libelle": "Données et IA",
+   "motifs": [
+    "intelligence artificielle|apprentissage automatique|machine learning|(?<![A-Za-zÀ-ÿ])IA(?![A-Za-zÀ-ÿ])|(entra[iî]n[A-Za-zÀ-ÿ]{1,30}|améliorer|développer) (nos |les |des )?(modèles|algorithmes|systèmes)",
+    "(réutilis[A-Za-zÀ-ÿ]{1,30}|exploit[A-Za-zÀ-ÿ]{1,30}|partag[A-Za-zÀ-ÿ]{1,30}|céd[A-Za-zÀ-ÿ]{1,30}|vend[A-Za-zÀ-ÿ]{1,30}|vente de) (vos |les |des )?(données|contenus|informations personnelles)",
+    "partenaires (publicitaires|commerciaux)|(transmi[A-Za-zÀ-ÿ]{1,10}|communiqu[A-Za-zÀ-ÿ]{1,10}) (à|aux) (nos |des |les )?(partenaires|tiers)",
+    "revendiqu[A-Za-zÀ-ÿ]{1,10} (pas )?(la )?propriété|propriété (des|de vos|de ces) contenus|licence (mondiale|gratuite|non exclusive)|recommand[A-Za-zÀ-ÿ]{1,10} (du |des )?contenus?"
+   ]
+  },
+  {
+   "id": "arbitrage",
+   "libelle": "Médiation et tribunaux",
+   "motifs": [
+    "arbitrage (arbitral|international|du litige|des litiges)|tribunal arbitral|clause compromissoire|(?<![A-Za-zÀ-ÿ])médiat(ion|eur|rice)|(tribunal|tribunaux|juridiction)s? (compétent|de |du |des )|compétence (exclusive|territoriale)|(par|en) arbitrage|exclusion des tribunaux"
+   ]
+  },
+  {
+   "id": "modification",
+   "libelle": "Modification des conditions",
+   "motifs": [
+    "(modifier|mettre à jour|changer|réviser|faire évoluer) (à tout moment )?(les |ces |nos |la |le )?(présentes? )?(conditions|cgu|cgv|clauses|dispositions)",
+    "(modification|mise à jour|évolution)s? (des|aux|de nos|de ces|de la|de) (présentes? )?(conditions|cgu|cgv|clauses|dispositions)",
+    "se réserve(nt)? (le droit|la faculté) de (modifier|mettre à jour|changer|faire évoluer)"
+   ]
+  }
+ ]
+}

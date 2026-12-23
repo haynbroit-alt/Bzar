@@ -114,3 +114,47 @@ Zéro dépendance, Python 3 stdlib seulement, zéro dépense.
   le téléphone de Qui.
 - Aucune logique métier, aucune valeur revendiquée : expérience
   technique, les pièces se connectent et l'objet fonctionne.
+
+## BZAR v3 — l'objet puzzle
+
+La v3 garde le moteur v2 intact (DAG déterministe, journal chaîné SHA-256,
+vérificateur indépendant) et ajoute `bzar/v3/` : 42 pièces dont 40 sont la
+technologie réelle et complète copiée depuis 40 dépôts (voir
+`bzar/v3/SOURCES.json`), plus 2 pièces de Bzar (socle, scellement).
+
+Chaque technologie tourne dans son langage d'origine :
+
+| Langage | Exécution | Pièces |
+|---|---|---|
+| Python | import du module vendored | 25 |
+| JavaScript | sous-processus Node (`bridges/js_bridge.mjs`) | 14 |
+| HTML + JavaScript | script extrait de la page, exécuté par Node | 1 |
+| Go | binaire `origen` compilé depuis les sources vendored | 1 |
+| Rust | binaire `knolo_verify` compilé depuis le crate vendored | 1 |
+
+Ordre d'exécution (5 niveaux) : socle → producteurs → consommateurs
+(clip_preuve, compta, crawler) → quitus (ATTEST sur les pièces présentes) →
+scellement. Si un producteur tombe, ses consommateurs sont sautés, jamais
+réussis par défaut ; le journal reste vérifiable.
+
+### Lancer
+
+    pip install -r requirements-v3.txt
+    python -m bzar.v3 run bzar --sortie run.json
+    python -m bzar.v3 verify run.json
+    python -m bzar.v3 replay run.json
+    python -m bzar.v3 manifest
+
+Outils externes : Node, Go, Cargo (compilation hors ligne). Les binaires
+compilés vont dans le dossier temporaire (ou `BZAR_V3_CACHE`), jamais dans le dépôt.
+
+### Tests et mesures
+
+    python -m unittest discover -s tests      # v2 + v3
+    python benchmarks/bench_v3.py             # écrit benchmarks/v3_resultats.json
+
+### Licences
+
+knolo-core est un fork de HiveForensics-AI/knolo-core, sous licence Apache-2.0
+(`bzar/v3/vendor/knolo/LICENSE`). Les autres licences présentes dans les dépôts
+d'origine sont conservées à côté du code copié.

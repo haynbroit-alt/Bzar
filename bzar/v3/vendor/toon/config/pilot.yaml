@@ -1,0 +1,16 @@
+# PILOTE V1 : 1 série, 3 personnages, 1 décor, 2 minutes, FR + EN, aucun GPU payant.
+#   toonomatic -c config/pilot.yaml produce --count 1 --tier draft
+episode:
+  target_minutes: 2
+  min_minutes: 1.6
+  max_minutes: 2.6
+  minutes_per_scene: 0.5      # 4 scènes courtes
+  allowed_sets: [rue]
+cadence: {episodes_per_day: 1}
+studio: {cpu_launcher: inline, gpu_launcher: none}
+plates: {provider: draw}
+tts: {provider: pocket, fallback: piper}   # VoiceStudio (PocketTTS) pour Lina et le tonton, Piper pour Momo
+production:
+  tiers:
+    validation: {gpu: false, overrides: {animation: {renderer: puppet, resolution: [1280, 720]}}}
+    final: {gpu: false, overrides: {animation: {renderer: puppet, resolution: [1920, 1080]}}}
