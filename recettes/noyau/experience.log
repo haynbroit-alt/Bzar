@@ -1,0 +1,52 @@
+meta complet 12 / 33 {'appels_llm': 46, 'tokens': 5040, 'secondes_llm': 499.1}
+meta sans_bibliotheque 21 / 33 {'appels_llm': 41, 'tokens': 3982, 'secondes_llm': 357.0}
+meta sans_reparation 12 / 33 {'appels_llm': 44, 'tokens': 4286, 'secondes_llm': 437.0}
+meta reparation_seule 9 / 33 {'appels_llm': 20, 'tokens': 1396, 'secondes_llm': 118.8}
+meta plus_de_candidats 15 / 33 {'appels_llm': 69, 'tokens': 6067, 'secondes_llm': 498.0}
+dev 21 9 33
+test appel_unique 10 / 24 {'appels_llm': 8, 'tokens': 655, 'secondes_llm': 65.1}
+test recette_fixe 24 / 24
+test noyau 10 / 24 {'appels_llm': 36, 'tokens': 2977, 'secondes_llm': 285.4}
+test noyau_sans_bibliotheque_initiale 10 / 24 {'appels_llm': 36, 'tokens': 2877, 'secondes_llm': 266.9}
+{
+ "appel_unique": {
+  "total_depenses": 0,
+  "mediane": 3,
+  "categories_distinctes": 3,
+  "somme_par_groupe": 2,
+  "doublons_liste": 0,
+  "prediction_droite": 2,
+  "taille_glb": 0,
+  "certificat_jours": 0
+ },
+ "recette_fixe": {
+  "total_depenses": 3,
+  "mediane": 3,
+  "categories_distinctes": 3,
+  "somme_par_groupe": 3,
+  "doublons_liste": 3,
+  "prediction_droite": 3,
+  "taille_glb": 3,
+  "certificat_jours": 3
+ },
+ "noyau": {
+  "total_depenses": 0,
+  "mediane": 3,
+  "categories_distinctes": 3,
+  "somme_par_groupe": 2,
+  "doublons_liste": 0,
+  "prediction_droite": 2,
+  "taille_glb": 0,
+  "certificat_jours": 0
+ },
+ "noyau_sans_bibliotheque_initiale": {
+  "total_depenses": 0,
+  "mediane": 3,
+  "categories_distinctes": 3,
+  "somme_par_groupe": 2,
+  "doublons_liste": 0,
+  "prediction_droite": 2,
+  "taille_glb": 0,
+  "certificat_jours": 0
+ }
+}

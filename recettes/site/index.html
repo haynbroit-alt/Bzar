@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bzar : des ingrédients neutres combinés en recettes utiles, exécutées sur vos propres données, dans votre navigateur.">
+<title>Bzar · recettes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090f'/%3E%3Cpath d='M14 22h14v-8h8v8h14v14h8v8h-8v14H26v-8H14V22z' fill='none' stroke='%23f5d547' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+<header class="barre-haut">
+  <a class="logo" href="#haut"><span class="logo-marque">BZAR</span><span class="logo-v">recettes</span></a>
+  <nav><a href="#recettes">Recettes</a><a href="#ingredients">Ingrédients</a><a href="#noyau">Noyau</a></nav>
+</header>
+<main id="haut">
+  <section class="hero">
+    <p class="sur-titre">Prévisualisation · tout s'exécute dans votre navigateur</p>
+    <h1>Des ingrédients.<br><span>Des recettes.</span><br>Vos données.</h1>
+    <p class="chapo">Bzar réunit des briques techniques neutres : lire un CSV, repérer des anomalies, ajuster une courbe, lire un certificat, sceller un résultat. Chaque recette combine plusieurs briques pour résoudre un problème concret sur les données que vous fournissez. Rien n'est envoyé : le calcul se fait sur votre appareil.</p>
+    <div class="actions"><a class="bouton primaire" href="#recettes">Choisir une recette</a><a class="bouton" href="#noyau">Voir le noyau</a></div>
+    <ul class="stats">
+      <li><b id="s-recettes">9</b><span>recettes</span></li>
+      <li><b id="s-ing">–</b><span>ingrédients</span></li>
+      <li><b>100 %</b><span>dans le navigateur</span></li>
+      <li><b id="s-tests">–</b><span>tests réussis</span></li>
+    </ul>
+  </section>
+
+  <section id="recettes" class="bloc">
+    <p class="sur-titre">Atelier</p>
+    <h2>Choisissez une recette</h2>
+    <div id="cartes" class="cartes" role="list"></div>
+
+    <div id="atelier" class="atelier" hidden>
+      <div class="atelier-tete">
+        <div><p class="sur-titre" id="a-sur"></p><h3 id="a-titre"></h3></div>
+        <button type="button" class="fermer" id="a-fermer" aria-label="Fermer la recette">×</button>
+      </div>
+      <p id="a-desc" class="doux"></p>
+      <div id="a-ingredients" class="puces"></div>
+      <form id="a-form" class="form"></form>
+      <div class="actions">
+        <button type="button" class="bouton primaire" id="a-lancer">Lancer la recette</button>
+        <button type="button" class="bouton" id="a-exemple">Charger un exemple</button>
+      </div>
+      <div id="a-erreur" class="erreur" hidden></div>
+      <div id="a-resultat" class="resultat" hidden></div>
+    </div>
+  </section>
+
+  <section id="ingredients" class="bloc">
+    <p class="sur-titre">Garde-manger</p>
+    <h2>Les ingrédients</h2>
+    <p class="doux">Chaque ingrédient est nommé par ce qu'il fait et s'utilise seul, hors de son contexte d'origine. Les origines et licences sont dans le fichier de crédits.</p>
+    <div id="liste-ingredients" class="grille-ing"></div>
+  </section>
+
+  <section id="noyau" class="bloc">
+    <p class="sur-titre">Noyau</p>
+    <h2>Le noyau compose de nouvelles recettes</h2>
+    <p class="doux">À partir d'une tâche et de données, le noyau propose des recettes faites d'ingrédients, les exécute, lit ses erreurs, répare ou fait muter ses recettes, et range les gagnantes dans une bibliothèque. Une méta-boucle essaie plusieurs façons de travailler et garde celle qui réussit le mieux sur les tâches de développement.</p>
+    <div class="etapes-noyau" aria-hidden="true">
+      <span>Tâche</span><i>→</i><span>Proposer</span><i>→</i><span>Exécuter</span><i>→</i><span>Réparer / muter</span><i>→</i><span>Bibliothèque</span>
+    </div>
+    <p class="etiquette"><b>ENREGISTRÉ</b> Résultats de l'expérience A/B exécutée sur la machine avec un modèle local gratuit. Le noyau ne tourne pas dans votre navigateur.</p>
+    <div id="noyau-resultats"></div>
+  </section>
+
+  <section class="bloc">
+    <p class="sur-titre">Honnêteté</p>
+    <h2>Ce qui est prouvé, ce qui ne l'est pas</h2>
+    <div class="deux">
+      <div class="carte-h ok"><h3>Prouvé par les tests</h3><ul id="prouve"></ul></div>
+      <div class="carte-h ko"><h3>Pas prouvé</h3><ul id="pas-prouve"></ul></div>
+    </div>
+  </section>
+</main>
+<footer>Bzar · prévisualisation · le site principal n'est pas modifié. <a href="./CREDITS.md">Crédits et licences</a></footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

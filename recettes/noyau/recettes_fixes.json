@@ -1,0 +1,207 @@
+{
+ "somme_montants": [
+  {
+   "op": "lire_releve"
+  },
+  {
+   "op": "colonne",
+   "nom": "montant"
+  },
+  {
+   "op": "somme"
+  }
+ ],
+ "nombre_operations": [
+  {
+   "op": "lire_releve"
+  },
+  {
+   "op": "compter"
+  }
+ ],
+ "copies_exactes": [
+  {
+   "op": "lire_releve"
+  },
+  {
+   "op": "copies_exactes_journal"
+  },
+  {
+   "op": "compter_copies"
+  }
+ ],
+ "depenses": [
+  {
+   "op": "lire_releve"
+  },
+  {
+   "op": "colonne",
+   "nom": "montant"
+  },
+  {
+   "op": "compter_negatifs"
+  }
+ ],
+ "total_depenses": [
+  {
+   "op": "lire_releve"
+  },
+  {
+   "op": "colonne",
+   "nom": "montant"
+  },
+  {
+   "op": "somme_negatifs"
+  }
+ ],
+ "moyenne": [
+  {
+   "op": "lire_csv"
+  },
+  {
+   "op": "colonne",
+   "nom": "ventes"
+  },
+  {
+   "op": "moyenne"
+  }
+ ],
+ "mediane": [
+  {
+   "op": "lire_csv"
+  },
+  {
+   "op": "colonne",
+   "nom": "mesure"
+  },
+  {
+   "op": "mediane"
+  }
+ ],
+ "maximum": [
+  {
+   "op": "lire_csv"
+  },
+  {
+   "op": "colonne",
+   "nom": "temperature"
+  },
+  {
+   "op": "maximum"
+  }
+ ],
+ "categories_distinctes": [
+  {
+   "op": "lire_csv"
+  },
+  {
+   "op": "colonne",
+   "nom": "categorie"
+  },
+  {
+   "op": "valeurs_distinctes"
+  }
+ ],
+ "somme_par_groupe": [
+  {
+   "op": "lire_csv"
+  },
+  {
+   "op": "filtrer_egal",
+   "colonne": "rayon",
+   "valeur": "$parametre"
+  },
+  {
+   "op": "colonne",
+   "nom": "quantite"
+  },
+  {
+   "op": "somme"
+  }
+ ],
+ "adresses_invalides": [
+  {
+   "op": "lire_lignes"
+  },
+  {
+   "op": "valider_adresses"
+  },
+  {
+   "op": "compter_faux"
+  }
+ ],
+ "doublons_liste": [
+  {
+   "op": "lire_lignes"
+  },
+  {
+   "op": "compter_doublons_liste"
+  }
+ ],
+ "robot_autorise": [
+  {
+   "op": "robots"
+  },
+  {
+   "op": "robot_autorise",
+   "robot": "$parametre",
+   "chemin": "/"
+  }
+ ],
+ "autonomie": [
+  {
+   "op": "autonomie"
+  }
+ ],
+ "degre_polynome": [
+  {
+   "op": "lire_csv"
+  },
+  {
+   "op": "choisir_degre"
+  }
+ ],
+ "prediction_droite": [
+  {
+   "op": "lire_csv"
+  },
+  {
+   "op": "ajuster_polynome",
+   "degre": 1
+  },
+  {
+   "op": "predire",
+   "x": "$parametre"
+  }
+ ],
+ "taille_glb": [
+  {
+   "op": "lire_csv"
+  },
+  {
+   "op": "nuage_glb"
+  }
+ ],
+ "certificat_algorithme": [
+  {
+   "op": "certificat"
+  },
+  {
+   "op": "champ",
+   "chemin": "publicKey.algorithm"
+  }
+ ],
+ "certificat_jours": [
+  {
+   "op": "certificat"
+  },
+  {
+   "op": "champ",
+   "chemin": "notAfter"
+  },
+  {
+   "op": "jours_avant",
+   "reference": "$parametre"
+  }
+ ]
+}

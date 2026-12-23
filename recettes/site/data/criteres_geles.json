@@ -1,0 +1,14 @@
+{
+ "gelé_le": "2026-12-23 22:35 Europe/Paris",
+ "taches": "8 familles jamais vues pendant la conception du noyau, 6 instances par famille, graine 303 ; instances 1-3 = adaptation (le noyau peut y vérifier ses recettes), instances 4-6 = test final (jamais utilisées pour choisir)",
+ "reussite": "sortie exacte : nombre à ±0,011 (taille de fichier : exacte), booléen identique, texte identique sans tenir compte de la casse",
+ "bras": {
+  "appel_unique": "un seul appel au modèle par famille, température 0,2, sans retour d'exécution",
+  "recette_fixe": "recette écrite à la main pour la famille (référence experte)",
+  "noyau": "candidats multiples + réparation guidée par l'exécution + mutations + bibliothèque de recettes vérifiées ; variante choisie par méta-boucle sur les familles de développement uniquement"
+ },
+ "mesure_principale": "nombre d'instances de test final réussies sur 24",
+ "mesure_secondaire": "nombre d'appels au modèle et temps",
+ "egalite": "un écart inférieur à 3 instances sur 24 n'est pas considéré comme concluant",
+ "modele": "Qwen2.5-Coder-3B-Instruct local, gratuit"
+}

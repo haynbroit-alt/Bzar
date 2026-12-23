@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "claim": "Adding y never reduces x",
+  "variables": [
+    {"name": "x", "values": [0, 1, 2, 3]},
+    {"name": "y", "values": [-2, 0, 2]}
+  ],
+  "assertion": {
+    "op": "gte",
+    "args": [
+      {"op": "add", "args": [{"op": "var", "name": "x"}, {"op": "var", "name": "y"}]},
+      {"op": "var", "name": "x"}
+    ]
+  },
+  "budget": 12
+}

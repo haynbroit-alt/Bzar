@@ -1,0 +1,14 @@
+[package]
+name = "knolo-core-rust"
+version = "5.5.1"
+edition = "2021"
+license = "Apache-2.0"
+description = "Rust runtime support for verifiable V5 Knowledge Images and compatible .knolo packs"
+repository = "https://github.com/HiveForensics-AI/knolo-core"
+readme = "README.md"
+keywords = ["knolo", "knowledge-base", "retrieval", "rag"]
+categories = ["data-structures", "text-processing"]
+
+[lib]
+name = "knolo_core_rust"
+path = "src/lib.rs"
