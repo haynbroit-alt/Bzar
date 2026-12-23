@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090f">
+<meta name="description" content="BZAR v3 : 42 pièces, 40 dépôts, 5 langages, un journal chaîné vérifié.">
+<title>BZAR v3 — l'objet puzzle</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307090f'/%3E%3Cpath d='M14 22h14v-8h8v8h14v14h8v8h-8v14H26v-8H14V22z' fill='none' stroke='%23f5d547' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="fond" aria-hidden="true"></div>
+<header class="barre-haut">
+  <a class="logo" href="#haut"><span class="logo-marque">BZAR</span><span class="logo-v">v3 · puzzle</span></a>
+  <nav aria-label="Sections">
+    <a href="#objet">Objet</a><a href="#direct">Direct</a><a href="#journal">Journal</a><a href="#mesures">Mesures</a>
+  </nav>
+</header>
+
+<main id="haut">
+  <section class="hero">
+    <p class="sur-titre">Prévisualisation · objet assemblé à partir de dépôts réels</p>
+    <h1>42 pièces.<br><span class="accent">40 dépôts.</span><br>Un seul objet qui tourne.</h1>
+    <p class="chapo">Chaque pièce est la technologie réelle d'un dépôt, copiée telle quelle et exécutée dans son langage d'origine : Python, JavaScript, HTML, Go et Rust. Le moteur les ordonne, chaîne chaque résultat dans un journal SHA-256, puis scelle l'assemblage.</p>
+    <div class="hero-actions">
+      <a class="bouton primaire" href="#objet">Lancer l'objet</a>
+      <a class="bouton" href="#direct">Voir le direct navigateur</a>
+    </div>
+    <ul class="hero-stats">
+      <li><b>111/111</b><span>tests réussis</span></li>
+      <li><b>42/42</b><span>pièces ok</span></li>
+      <li><b>41/41</b><span>sorties scellées</span></li>
+      <li><b>5</b><span>niveaux d'exécution</span></li>
+    </ul>
+  </section>
+
+  <section id="objet" class="bloc">
+    <div class="bloc-tete">
+      <p class="sur-titre">Expérience</p>
+      <h2>Lancez l'objet</h2>
+      <p class="note"><span class="pastille-mode">REJEU</span> Le navigateur rejoue le journal réel d'une exécution v3 faite sur la machine (Python, Node, Go, Rust). Il ne recalcule pas les pièces Python, Go et Rust. La vérification du journal, elle, est refaite ici, dans votre navigateur.</p>
+    </div>
+
+    <div class="controles">
+      <div class="groupe" role="group" aria-label="Mot d'entrée">
+        <span class="libelle">Mot</span>
+        <button class="mot actif" data-mot="bzar">bzar</button>
+        <button class="mot" data-mot="novarys">novarys</button>
+        <button class="mot" data-mot="puzzle">puzzle</button>
+      </div>
+      <label class="groupe"><span class="libelle">Panne</span>
+        <select id="panne">
+          <option value="">aucune</option>
+          <option value="v3_animot">Animot- en panne</option>
+          <option value="v3_logiciel">Logiciel- en panne</option>
+          <option value="v3_ref">Ref en panne</option>
+          <option value="v3_knolo">knolo-core en panne</option>
+        </select>
+      </label>
+      <div class="groupe actions">
+        <button id="btn-lancer" class="bouton primaire">Lancer</button>
+        <button id="btn-lecture" class="bouton">▶ Rejouer</button>
+        <button id="btn-pas" class="bouton" aria-label="Pas suivant">Pas ›</button>
+        <label class="vitesse">Vitesse
+          <select id="vitesse"><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        </label>
+      </div>
+    </div>
+    <p id="mode-badge" class="badge">REJEU</p>
+
+    <div class="compteurs">
+      <div><b id="c-ok">0</b><span>ok</span></div>
+      <div><b id="c-err">0</b><span>erreur</span></div>
+      <div><b id="c-skip">0</b><span>sautées</span></div>
+      <div><b id="c-niv">–</b><span>niveau</span></div>
+    </div>
+    <div class="progression"><span id="progression"></span></div>
+
+    <div id="graphe" class="flux" role="group" aria-label="Les 42 pièces rangées sur 5 niveaux d'exécution"></div>
+    <div id="liens-piece" class="liens-piece" hidden></div>
+    <div id="legende" class="legende"></div>
+    <p class="aide">Touchez une pièce pour voir ses liens, son dépôt, sa licence, sa sortie et son maillon.</p>
+
+    <div id="resultat" class="resultat" hidden></div>
+  </section>
+
+  <section id="journal" class="bloc">
+    <div class="bloc-tete">
+      <p class="sur-titre">Preuve</p>
+      <h2>Journal chaîné, vérifié ici</h2>
+      <p class="note">Chaque maillon vaut SHA-256 du précédent, du rang, de la pièce, du statut, du détail et de l'empreinte de la sortie. Le vérificateur du navigateur recalcule les 42 maillons avec WebCrypto.</p>
+    </div>
+    <ol id="liste-journal" class="journal"></ol>
+    <div class="falsif">
+      <button id="btn-falsifier" class="bouton" disabled>Falsifier une entrée</button>
+      <p id="verdict-falsif" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="direct" class="bloc">
+    <div class="bloc-tete">
+      <p class="sur-titre">Exécution réelle</p>
+      <h2>7 pièces tournent dans votre navigateur</h2>
+      <p class="note"><span class="pastille-mode direct">DIRECT</span> Ces modules JavaScript et HTML d'origine sont chargés sans modification et exécutés ici, pour le mot de votre choix. Leur sortie est comparée à celle de l'exécution enregistrée quand ce mot en a une (bzar, novarys, puzzle). Les 35 autres pièces demandent Python, Go ou Rust : elles sont rejouées.</p>
+    </div>
+    <div class="direct-barre">
+      <label>Mot <input id="mot-direct" type="text" value="bzar" maxlength="80" autocomplete="off" spellcheck="false"></label>
+      <button id="btn-direct" class="bouton primaire">Exécuter en direct</button>
+    </div>
+    <p id="direct-bilan" class="bilan-direct" aria-live="polite"></p>
+    <div id="direct-resultats" class="direct-grille"></div>
+  </section>
+
+  <section id="mesures" class="bloc">
+    <div class="bloc-tete">
+      <p class="sur-titre">Mesures</p>
+      <h2>Des chiffres mesurés, rien d'inventé</h2>
+    </div>
+    <div id="grille-mesures" class="mesures"></div>
+    <h3 class="sous">Les 10 pièces les plus lentes <small>(temps médian isolé, échelle racine)</small></h3>
+    <div id="barres" class="barres"></div>
+  </section>
+
+  <section id="pieces" class="bloc">
+    <div class="bloc-tete">
+      <p class="sur-titre">Inventaire</p>
+      <h2>Les 42 pièces</h2>
+    </div>
+    <div id="catalogue" class="catalogue"></div>
+  </section>
+
+  <section class="bloc honnete">
+    <div class="bloc-tete"><p class="sur-titre">Honnêteté</p><h2>Ce qui est prouvé, ce qui ne l'est pas</h2></div>
+    <div class="deux">
+      <div class="carte-h"><h3 class="bon">Prouvé par les tests</h3><ul>
+        <li>42 pièces exécutées, 42 ok, journal validé par le vérificateur indépendant.</li>
+        <li>Même résultat en parallèle et en séquentiel, quelle que soit la graine de hachage Python.</li>
+        <li>Une pièce en panne n'entraîne que ses consommateurs ; le journal reste valide.</li>
+        <li>Un journal modifié, tronqué ou réordonné est rejeté.</li>
+      </ul></div>
+      <div class="carte-h"><h3 class="attention">Pas prouvé</h3><ul>
+        <li>Le vérificateur contrôle la cohérence du journal, pas que chaque pièce a réellement tourné.</li>
+        <li>Mesures faites sur une seule machine Linux.</li>
+        <li>11 dépôts sans technologie exécutable et 5 dépôts introuvables ne sont pas dans l'objet.</li>
+      </ul></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>BZAR v3 · prévisualisation · le site principal n'est pas remplacé.</p>
+  <p>knolo-core : fourche de HiveForensics-AI/knolo-core, licence Apache-2.0.</p>
+</footer>
+
+<dialog id="fiche" aria-labelledby="fiche-contenu">
+  <button id="fiche-fermer" class="fermer" aria-label="Fermer">×</button>
+  <div id="fiche-contenu"></div>
+</dialog>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
