@@ -1,0 +1,1579 @@
+{
+  "version": "2.0.0",
+  "total": 85,
+  "pieces": [
+    {
+      "id": "p01_sovereign_bench",
+      "function": "p01_sovereign_bench",
+      "label": "sovereign-bench/epistemique",
+      "provenance": "sovereign-bench",
+      "capability": "étiquette épistémique",
+      "requires": [],
+      "provides": [
+        "verdict",
+        "epistemique"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "verdict": "string",
+        "epistemique": "object"
+      }
+    },
+    {
+      "id": "p02_paie_juste_v3",
+      "function": "p02_paie_juste_v3",
+      "label": "paie-juste-v3/argent-exact",
+      "provenance": "paie-juste-v3",
+      "capability": "argent exact centimes",
+      "requires": [
+        "pow"
+      ],
+      "provides": [
+        "argent",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "argent": "object"
+      }
+    },
+    {
+      "id": "p03_all",
+      "function": "p03_all",
+      "label": "All/protocole-etapes",
+      "provenance": "All",
+      "capability": "protocoles par étapes: machine à états",
+      "requires": [],
+      "provides": [
+        "protocole"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "protocole": "object"
+      }
+    },
+    {
+      "id": "p04_strategie",
+      "function": "p04_strategie",
+      "label": "Strat-ge-business/preuves",
+      "provenance": "Strat-ge-business",
+      "capability": "preuves de stratégie: ratio preuves/affirmations",
+      "requires": [],
+      "provides": [
+        "strategie"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "strategie": "object"
+      }
+    },
+    {
+      "id": "p05_alll",
+      "function": "p05_alll",
+      "label": "Alll/atlas",
+      "provenance": "Alll",
+      "capability": "atlas: points -> cellules de grille 8x8",
+      "requires": [
+        "pow"
+      ],
+      "provides": [
+        "atlas",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "atlas": "object"
+      }
+    },
+    {
+      "id": "p06_receipts",
+      "function": "p06_receipts",
+      "label": "receipts/recu",
+      "provenance": "receipts",
+      "capability": "reçus: lignes + total + empreinte",
+      "requires": [],
+      "provides": [
+        "recu"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "recu": "object"
+      }
+    },
+    {
+      "id": "p07_animot",
+      "function": "p07_animot",
+      "label": "Animot-/scene",
+      "provenance": "Animot-",
+      "capability": "scène 72 points (force régénération depuis pow si présent)",
+      "requires": [
+        "pow"
+      ],
+      "provides": [
+        "scene_info",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "scene_info": "object"
+      }
+    },
+    {
+      "id": "p08_origen",
+      "function": "p08_origen",
+      "label": "origen/contre-exemple",
+      "provenance": "origen",
+      "capability": "contre-exemple fini",
+      "requires": [
+        "pow"
+      ],
+      "provides": [
+        "contre_exemple",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "contre_exemple": "null"
+      }
+    },
+    {
+      "id": "p09_ult",
+      "function": "p09_ult",
+      "label": "Ult/registre",
+      "provenance": "Ult",
+      "capability": "moteur+registre: insertion puis requête",
+      "requires": [],
+      "provides": [
+        "ult"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "ult": "object"
+      }
+    },
+    {
+      "id": "p10_anth",
+      "function": "p10_anth",
+      "label": "Anth/crawler",
+      "provenance": "Anth",
+      "capability": "crawler: extraction/normalisation de liens",
+      "requires": [],
+      "provides": [
+        "crawler"
+      ],
+      "reads_required": [],
+      "optional_requires": [
+        "html"
+      ],
+      "input_types": {},
+      "output_types": {
+        "crawler": "object"
+      }
+    },
+    {
+      "id": "p11_mo",
+      "function": "p11_mo",
+      "label": "Mo/jeu",
+      "provenance": "Mo",
+      "capability": "jeu: dés déterministes LCG, score",
+      "requires": [],
+      "provides": [
+        "jeu"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "jeu": "object"
+      }
+    },
+    {
+      "id": "p12_cantique",
+      "function": "p12_cantique",
+      "label": "Cantique/registre-quantique",
+      "provenance": "Cantique",
+      "capability": "registre quantique: amplitudes normalisées (simulation dite)",
+      "requires": [],
+      "provides": [
+        "quantique"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "quantique": "object"
+      }
+    },
+    {
+      "id": "p13_hive",
+      "function": "p13_hive",
+      "label": "Hive/ruche",
+      "provenance": "Hive",
+      "capability": "ruche: quorum de votes des pièces déjà passées",
+      "requires": [],
+      "provides": [
+        "hive"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "hive": "object"
+      }
+    },
+    {
+      "id": "p14_ai_crawler",
+      "function": "p14_ai_crawler",
+      "label": "ai-crawler-check/robots",
+      "provenance": "ai-crawler-check",
+      "capability": "robots",
+      "requires": [],
+      "provides": [
+        "robots"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "robots": "object"
+      }
+    },
+    {
+      "id": "p15_usdc_runway",
+      "function": "p15_usdc_runway",
+      "label": "usdc-runway/runway",
+      "provenance": "usdc-runway",
+      "capability": "runway local-first: mois exacts",
+      "requires": [],
+      "provides": [
+        "runway"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "runway": "object"
+      }
+    },
+    {
+      "id": "p16_logiciel",
+      "function": "p16_logiciel",
+      "label": "Logiciel-/seed-exemples",
+      "provenance": "Logiciel-",
+      "capability": "seed + exemples reproductibles",
+      "requires": [],
+      "provides": [
+        "exemples"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "exemples": "array"
+      }
+    },
+    {
+      "id": "p17_novarys",
+      "function": "p17_novarys",
+      "label": "NOVARYS/capacites",
+      "provenance": "NOVARYS",
+      "capability": "registre de capacités: appariement requis/disponible",
+      "requires": [],
+      "provides": [
+        "capacites"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "capacites": "object"
+      }
+    },
+    {
+      "id": "p18_paie_juste",
+      "function": "p18_paie_juste",
+      "label": "Paie-juste/regles-paie",
+      "provenance": "Paie-juste",
+      "capability": "règles de paie: heures sup exactes",
+      "requires": [],
+      "provides": [
+        "paie"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "paie": "object"
+      }
+    },
+    {
+      "id": "p19_compta",
+      "function": "p19_compta",
+      "label": "compta-juste/partie-double",
+      "provenance": "compta-juste",
+      "capability": "comptabilité partie double équilibrée",
+      "requires": [],
+      "provides": [
+        "compta"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "compta": "object"
+      }
+    },
+    {
+      "id": "p20_lh",
+      "function": "p20_lh",
+      "label": "Lh/histoire",
+      "provenance": "Lh",
+      "capability": "histoires: beats depuis les mots de l'entrée",
+      "requires": [],
+      "provides": [
+        "histoire"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "histoire": "object"
+      }
+    },
+    {
+      "id": "p21_ref",
+      "function": "p21_ref",
+      "label": "Ref/reproductible",
+      "provenance": "Ref",
+      "capability": "étude reproductible: double exécution comparée",
+      "requires": [],
+      "provides": [
+        "reproductible"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "reproductible": "object"
+      }
+    },
+    {
+      "id": "p22_mondo",
+      "function": "p22_mondo",
+      "label": "MONDO/documentation",
+      "provenance": "MONDO",
+      "capability": "documentation: plan + comptage",
+      "requires": [],
+      "provides": [
+        "doc"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "doc": "object"
+      }
+    },
+    {
+      "id": "p23_prisme",
+      "function": "p23_prisme",
+      "label": "PRISME/projection-4d",
+      "provenance": "PRISME",
+      "capability": "projection 4D",
+      "requires": [
+        "pow"
+      ],
+      "provides": [
+        "prisme",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "prisme": "array"
+      }
+    },
+    {
+      "id": "p24_counterlight",
+      "function": "p24_counterlight",
+      "label": "counterlight/hypothese",
+      "provenance": "counterlight",
+      "capability": "test d'hypothèse chi2 quadrants",
+      "requires": [
+        "pow"
+      ],
+      "provides": [
+        "hypothese",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "hypothese": "object"
+      }
+    },
+    {
+      "id": "p25_velyx",
+      "function": "p25_velyx",
+      "label": "velyx-site/statut",
+      "provenance": "velyx-site",
+      "capability": "statut depuis registre fourni",
+      "requires": [],
+      "provides": [
+        "velyx"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "velyx": "object"
+      }
+    },
+    {
+      "id": "p26_trapdoor",
+      "function": "p26_trapdoor",
+      "label": "trapdoor-check/trappe",
+      "provenance": "trapdoor-check",
+      "capability": "détection de trappe: motifs suspects",
+      "requires": [],
+      "provides": [
+        "trappe"
+      ],
+      "reads_required": [],
+      "optional_requires": [
+        "code_a_verifier"
+      ],
+      "input_types": {},
+      "output_types": {
+        "trappe": "object"
+      }
+    },
+    {
+      "id": "p27_answerrank",
+      "function": "p27_answerrank",
+      "label": "answerrank/classement",
+      "provenance": "answerrank",
+      "capability": "classement de réponses par score explicite",
+      "requires": [],
+      "provides": [
+        "classement"
+      ],
+      "reads_required": [],
+      "optional_requires": [
+        "reponses"
+      ],
+      "input_types": {},
+      "output_types": {
+        "classement": "object"
+      }
+    },
+    {
+      "id": "p28_quitus_sauvegardes",
+      "function": "p28_quitus_sauvegardes",
+      "label": "quitus-sauvegardes/sauvegarde",
+      "provenance": "quitus-sauvegardes",
+      "capability": "sauvegarde: instantané chaîné",
+      "requires": [],
+      "provides": [
+        "sauvegarde1"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "sauvegarde1": "object"
+      }
+    },
+    {
+      "id": "p29_univers",
+      "function": "p29_univers",
+      "label": "L-univers-inexploitable/pipeline",
+      "provenance": "L-univers-inexploitable",
+      "capability": "pipeline: densité de mots-clés (aucun conseil santé)",
+      "requires": [],
+      "provides": [
+        "pipeline"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "pipeline": "object"
+      }
+    },
+    {
+      "id": "p30_comptoir",
+      "function": "p30_comptoir",
+      "label": "Comptoir/ticket",
+      "provenance": "Comptoir",
+      "capability": "interface comptoir: ticket texte largeur fixe",
+      "requires": [
+        "verdict"
+      ],
+      "provides": [
+        "ticket"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "verdict": "string"
+      },
+      "output_types": {
+        "ticket": "array"
+      }
+    },
+    {
+      "id": "p31_rail",
+      "function": "p31_rail",
+      "label": "RAIL-/dijkstra",
+      "provenance": "RAIL-",
+      "capability": "recherche rails: Dijkstra petit graphe",
+      "requires": [],
+      "provides": [
+        "rail"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "rail": "object"
+      }
+    },
+    {
+      "id": "p32_purpuissance",
+      "function": "p32_purpuissance",
+      "label": "Purpuissance/SAT-DPLL",
+      "provenance": "Purpuissance",
+      "capability": "SAT DPLL exact",
+      "requires": [
+        "anomalies",
+        "contre_exemple"
+      ],
+      "provides": [
+        "sat"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "anomalies": "array",
+        "contre_exemple": "null"
+      },
+      "output_types": {
+        "sat": "object"
+      }
+    },
+    {
+      "id": "p33_un",
+      "function": "p33_un",
+      "label": "1/pre-enregistrement",
+      "provenance": "1",
+      "capability": "pré-enregistrement d'expérience avant résultat",
+      "requires": [],
+      "provides": [
+        "pre_enregistrement"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "pre_enregistrement": "object"
+      }
+    },
+    {
+      "id": "p34_syntrop",
+      "function": "p34_syntrop",
+      "label": "SYNTROP/prediction",
+      "provenance": "SYNTROP",
+      "capability": "prédiction + MAE honnête",
+      "requires": [
+        "prisme"
+      ],
+      "provides": [
+        "prediction"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "prisme": "array"
+      },
+      "output_types": {
+        "prediction": "object"
+      }
+    },
+    {
+      "id": "p35_sovereign",
+      "function": "p35_sovereign",
+      "label": "SOVEREIGN/noyau",
+      "provenance": "SOVEREIGN",
+      "capability": "noyau souverain: invariants + verdict final",
+      "requires": [
+        "sat",
+        "prediction"
+      ],
+      "provides": [
+        "verdict",
+        "noyau"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "sat": "object",
+        "prediction": "object"
+      },
+      "output_types": {
+        "verdict": "string",
+        "noyau": "object"
+      }
+    },
+    {
+      "id": "p36_jeun",
+      "function": "p36_jeun",
+      "label": "Jeun/multivers",
+      "provenance": "Jeun",
+      "capability": "multivers d'opportunités: espérances de branches",
+      "requires": [],
+      "provides": [
+        "multivers"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "multivers": "object"
+      }
+    },
+    {
+      "id": "p37_artiste",
+      "function": "p37_artiste",
+      "label": "Artiste-/palette",
+      "provenance": "Artiste-",
+      "capability": "registre d'artiste: palette depuis empreinte",
+      "requires": [],
+      "provides": [
+        "palette"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "palette": "array"
+      }
+    },
+    {
+      "id": "p38_bot",
+      "function": "p38_bot",
+      "label": "Bot/temoin",
+      "provenance": "Bot",
+      "capability": "témoin d'agent",
+      "requires": [],
+      "provides": [
+        "temoin"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "temoin": "object"
+      }
+    },
+    {
+      "id": "p39_a",
+      "function": "p39_a",
+      "label": "A/mesure",
+      "provenance": "A",
+      "capability": "protocoles de mesure: moyenne/variance",
+      "requires": [
+        "prisme"
+      ],
+      "provides": [
+        "mesure"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "prisme": "array"
+      },
+      "output_types": {
+        "mesure": "object"
+      }
+    },
+    {
+      "id": "p40_fanalqa",
+      "function": "p40_fanalqa",
+      "label": "fanalqa/QA",
+      "provenance": "fanalqa",
+      "capability": "contrôles QA",
+      "requires": [
+        "verdict",
+        "prediction",
+        "pow"
+      ],
+      "provides": [
+        "qa",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "verdict": "string",
+        "prediction": "object",
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "qa": "object"
+      }
+    },
+    {
+      "id": "p41_arg",
+      "function": "p41_arg",
+      "label": "Arg/planificateur",
+      "provenance": "Arg",
+      "capability": "planificateur: tri topologique",
+      "requires": [],
+      "provides": [
+        "plan"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "plan": "array"
+      }
+    },
+    {
+      "id": "p42_tr",
+      "function": "p42_tr",
+      "label": "Tr/gardien",
+      "provenance": "Tr",
+      "capability": "gardien: porte selon invariants",
+      "requires": [
+        "robots",
+        "trappe"
+      ],
+      "provides": [
+        "gardien"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "robots": "object",
+        "trappe": "object"
+      },
+      "output_types": {
+        "gardien": "object"
+      }
+    },
+    {
+      "id": "p43_aura",
+      "function": "p43_aura",
+      "label": "Aura/manifest-PWA",
+      "provenance": "Aura",
+      "capability": "moteur PWA: manifest + liste cache hachée",
+      "requires": [],
+      "provides": [
+        "aura"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "aura": "object"
+      }
+    },
+    {
+      "id": "p44_quitus",
+      "function": "p44_quitus",
+      "label": "quitus/attestation",
+      "provenance": "quitus",
+      "capability": "attestation chaînée",
+      "requires": [],
+      "provides": [
+        "attestation"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "attestation": "object"
+      }
+    },
+    {
+      "id": "p45_oeil",
+      "function": "p45_oeil",
+      "label": "oeil/anomalie",
+      "provenance": "oeil",
+      "capability": "anomalies médiane/MAD",
+      "requires": [
+        "prisme",
+        "pow"
+      ],
+      "provides": [
+        "anomalies",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "prisme": "array",
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "anomalies": "array"
+      }
+    },
+    {
+      "id": "p46_bzar",
+      "function": "p46_bzar",
+      "label": "Bzar/puzzle",
+      "provenance": "Bzar",
+      "capability": "le puzzle lui-même: compte des pièces connectées",
+      "requires": [],
+      "provides": [
+        "puzzle"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "puzzle": "object"
+      }
+    },
+    {
+      "id": "p47_agent",
+      "function": "p47_agent",
+      "label": "Agent-/storyboard",
+      "provenance": "Agent-",
+      "capability": "vidéos d'agent: storyboard horodaté",
+      "requires": [
+        "pow"
+      ],
+      "provides": [
+        "storyboard",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "storyboard": "array"
+      }
+    },
+    {
+      "id": "p48_toon",
+      "function": "p48_toon",
+      "label": "Toon-o-Matic/animation",
+      "provenance": "Toon-o-Matic",
+      "capability": "séries animées: interpolation entre images clés",
+      "requires": [
+        "pow"
+      ],
+      "provides": [
+        "animation",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "animation": "array"
+      }
+    },
+    {
+      "id": "p49_clip_preuve",
+      "function": "p49_clip_preuve",
+      "label": "Clip-preuve/merkle",
+      "provenance": "Clip-preuve",
+      "capability": "preuve de clip: racine Merkle des images",
+      "requires": [
+        "animation",
+        "pow"
+      ],
+      "provides": [
+        "clip",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "animation": "array",
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "clip": "object"
+      }
+    },
+    {
+      "id": "p50_solana_bot",
+      "function": "p50_solana_bot",
+      "label": "Solana-bot/calcul-local",
+      "provenance": "Solana-bot",
+      "capability": "bot chaîne: calcul local dit, aucun réseau",
+      "requires": [],
+      "provides": [
+        "solana"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "solana": "object"
+      }
+    },
+    {
+      "id": "p51_mcp",
+      "function": "p51_mcp",
+      "label": "MCP/routeur",
+      "provenance": "MCP",
+      "capability": "routeur MCP: outils exposés du bus",
+      "requires": [],
+      "provides": [
+        "mcp"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "mcp": "object"
+      }
+    },
+    {
+      "id": "p52_point1",
+      "function": "p52_point1",
+      "label": ".1/entropie",
+      "provenance": ".1",
+      "capability": "compartiment inconnu: entropie de l'entrée, dit honnêtement",
+      "requires": [],
+      "provides": [
+        "inconnu_1"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "inconnu_1": "object"
+      }
+    },
+    {
+      "id": "p53_cha",
+      "function": "p53_cha",
+      "label": "Cha/bigrammes",
+      "provenance": "Cha",
+      "capability": "compartiment inconnu: bigrammes",
+      "requires": [],
+      "provides": [
+        "cha"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "cha": "object"
+      }
+    },
+    {
+      "id": "p54_rare",
+      "function": "p54_rare",
+      "label": "Rare-/preuve-travail",
+      "provenance": "Rare-",
+      "capability": "preuve de travail SHA-256",
+      "requires": [],
+      "provides": [
+        "pow"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "pow": "object"
+      }
+    },
+    {
+      "id": "p55_velyx_sauvegardes",
+      "function": "p55_velyx_sauvegardes",
+      "label": "velyx-sauvegardes/manifeste",
+      "provenance": "velyx-sauvegardes",
+      "capability": "sauvegarde finale: manifeste de l'objet",
+      "requires": [],
+      "provides": [
+        "sauvegarde_finale"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "sauvegarde_finale": "object"
+      }
+    },
+    {
+      "id": "l01_bascule",
+      "function": "l01_bascule",
+      "label": "local:bascule-test-30j/conversion",
+      "provenance": "local:bascule-test-30j",
+      "capability": "conversion CSV -> JSON typé",
+      "requires": [],
+      "provides": [
+        "bascule"
+      ],
+      "reads_required": [],
+      "optional_requires": [
+        "csv"
+      ],
+      "input_types": {},
+      "output_types": {
+        "bascule": "array"
+      }
+    },
+    {
+      "id": "l02_carte_verdict",
+      "function": "l02_carte_verdict",
+      "label": "local:carte-verdict/statuts",
+      "provenance": "local:carte-verdict",
+      "capability": "carte verdict: statuts comptés",
+      "requires": [],
+      "provides": [
+        "carte_verdict"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "carte_verdict": "object"
+      }
+    },
+    {
+      "id": "l03_clipclair",
+      "function": "l03_clipclair",
+      "label": "local:clipclair/segment",
+      "provenance": "local:clipclair",
+      "capability": "découpage clip: segments début/fin",
+      "requires": [],
+      "provides": [
+        "clipclair"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "clipclair": "object"
+      }
+    },
+    {
+      "id": "l04_courtage",
+      "function": "l04_courtage",
+      "label": "local:courtage-b2b/commission",
+      "provenance": "local:courtage-b2b",
+      "capability": "commission 7% sur encaissé, exacte",
+      "requires": [],
+      "provides": [
+        "courtage"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "courtage": "object"
+      }
+    },
+    {
+      "id": "l05_noeme",
+      "function": "l05_noeme",
+      "label": "local:noeme/gestes",
+      "provenance": "local:noeme",
+      "capability": "galet: séquence de gestes -> état",
+      "requires": [],
+      "provides": [
+        "noeme"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "noeme": "object"
+      }
+    },
+    {
+      "id": "l06_sios",
+      "function": "l06_sios",
+      "label": "local:sios/deduplication",
+      "provenance": "local:sios",
+      "capability": "jeu de données: déduplication + stats",
+      "requires": [],
+      "provides": [
+        "sios"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "sios": "object"
+      }
+    },
+    {
+      "id": "l07_superteam",
+      "function": "l07_superteam",
+      "label": "local:superteam-transit/checklist",
+      "provenance": "local:superteam-transit",
+      "capability": "soumission: checklist pondérée",
+      "requires": [],
+      "provides": [
+        "superteam"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "superteam": "object"
+      }
+    },
+    {
+      "id": "l08_trace4d",
+      "function": "l08_trace4d",
+      "label": "local:trace4d/boite",
+      "provenance": "local:trace4d",
+      "capability": "nuage de points: boîte englobante + tranche temps",
+      "requires": [
+        "prisme",
+        "pow"
+      ],
+      "provides": [
+        "trace4d",
+        "scene"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {
+        "prisme": "array",
+        "pow": "object"
+      },
+      "output_types": {
+        "scene": "array",
+        "trace4d": "object"
+      }
+    },
+    {
+      "id": "l09_velyx1000",
+      "function": "l09_velyx1000",
+      "label": "local:velyx-1000-clients/lots",
+      "provenance": "local:velyx-1000-clients",
+      "capability": "file 1000: lots plafonnés 3/jour",
+      "requires": [],
+      "provides": [
+        "file1000"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "file1000": "object"
+      }
+    },
+    {
+      "id": "l10_cifer",
+      "function": "l10_cifer",
+      "label": "local:cifer-video/parrainage",
+      "provenance": "local:cifer-video",
+      "capability": "parrainage: commission 30% exacte (conditions dites)",
+      "requires": [],
+      "provides": [
+        "cifer"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "cifer": "object"
+      }
+    },
+    {
+      "id": "l11_ensemble",
+      "function": "l11_ensemble",
+      "label": "local:test-ensemble/consensus",
+      "provenance": "local:test-ensemble",
+      "capability": "coopération: décisif seulement si concordance sans discordance",
+      "requires": [],
+      "provides": [
+        "ensemble"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "ensemble": "object"
+      }
+    },
+    {
+      "id": "l12_money_engine",
+      "function": "l12_money_engine",
+      "label": "local:money-engine-omega/encaisse",
+      "provenance": "local:money-engine-omega",
+      "capability": "argent: déclaré différent d'encaissé",
+      "requires": [],
+      "provides": [
+        "money"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "money": "object"
+      }
+    },
+    {
+      "id": "l13_exploration",
+      "function": "l13_exploration",
+      "label": "local:exploration-absolue/payeur-declencheur",
+      "provenance": "local:exploration-absolue",
+      "capability": "payeur après déclencheur: score",
+      "requires": [],
+      "provides": [
+        "exploration"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "exploration": "object"
+      }
+    },
+    {
+      "id": "l14_prospection",
+      "function": "l14_prospection",
+      "label": "local:outil-prospection-conforme/plafonds",
+      "provenance": "local:outil-prospection-conforme",
+      "capability": "conformité: plafonds + stop définitif",
+      "requires": [],
+      "provides": [
+        "conformite"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "conformite": "object"
+      }
+    },
+    {
+      "id": "l15_adresses",
+      "function": "l15_adresses",
+      "label": "local:systeme-adresses/normalisation",
+      "provenance": "local:systeme-adresses",
+      "capability": "normalisation d'adresse fictive",
+      "requires": [],
+      "provides": [
+        "adresse_norm"
+      ],
+      "reads_required": [],
+      "optional_requires": [
+        "adresse"
+      ],
+      "input_types": {},
+      "output_types": {
+        "adresse_norm": "string"
+      }
+    },
+    {
+      "id": "l16_verite",
+      "function": "l16_verite",
+      "label": "local:verite-vivante/fraicheur",
+      "provenance": "local:verite-vivante",
+      "capability": "fraîcheur de preuve: décroissance",
+      "requires": [],
+      "provides": [
+        "fraicheur"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "fraicheur": "object"
+      }
+    },
+    {
+      "id": "l17_videos",
+      "function": "l17_videos",
+      "label": "local:videos-ia-buzz/accroche",
+      "provenance": "local:videos-ia-buzz",
+      "capability": "accroche vidéo: mots lisibles en 1 seconde",
+      "requires": [],
+      "provides": [
+        "accroche"
+      ],
+      "reads_required": [],
+      "optional_requires": [
+        "titre_video"
+      ],
+      "input_types": {},
+      "output_types": {
+        "accroche": "object"
+      }
+    },
+    {
+      "id": "l18_aides",
+      "function": "l18_aides",
+      "label": "local:aides-argent/echeances",
+      "provenance": "local:aides-argent",
+      "capability": "échéances: jours restants depuis dates fixes du contexte",
+      "requires": [],
+      "provides": [
+        "echeances"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "echeances": "object"
+      }
+    },
+    {
+      "id": "l19_c2p",
+      "function": "l19_c2p",
+      "label": "local:c2p-lhassan/facteurs",
+      "provenance": "local:c2p-lhassan",
+      "capability": "exposition: facteurs additionnés (générique, pas un avis)",
+      "requires": [],
+      "provides": [
+        "c2p"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "c2p": "object"
+      }
+    },
+    {
+      "id": "l20_droits",
+      "function": "l20_droits",
+      "label": "local:droits-lhassan/delai",
+      "provenance": "local:droits-lhassan",
+      "capability": "droits: compte à rebours délai",
+      "requires": [],
+      "provides": [
+        "droits"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "droits": "object"
+      }
+    },
+    {
+      "id": "l21_decouverte",
+      "function": "l21_decouverte",
+      "label": "local:decouverte-aveugle/score",
+      "provenance": "local:decouverte-aveugle",
+      "capability": "découverte aveugle: score sans identité",
+      "requires": [],
+      "provides": [
+        "aveugle"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "aveugle": "object"
+      }
+    },
+    {
+      "id": "l22_meilleur_agent",
+      "function": "l22_meilleur_agent",
+      "label": "local:meilleur-agent/routage",
+      "provenance": "local:meilleur-agent",
+      "capability": "routage agent par capacité",
+      "requires": [],
+      "provides": [
+        "routage"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "routage": "object"
+      }
+    },
+    {
+      "id": "l23_objet100",
+      "function": "l23_objet100",
+      "label": "local:objet-100-milliards/echelle",
+      "provenance": "local:objet-100-milliards",
+      "capability": "échelle: log10 de l'ambition vs prouvé",
+      "requires": [],
+      "provides": [
+        "echelle"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "echelle": "object"
+      }
+    },
+    {
+      "id": "l24_apprentissage",
+      "function": "l24_apprentissage",
+      "label": "local:quitus-apprentissage/ablation",
+      "provenance": "local:quitus-apprentissage",
+      "capability": "apprentissage: avant/après/ablation",
+      "requires": [],
+      "provides": [
+        "apprentissage"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "apprentissage": "object"
+      }
+    },
+    {
+      "id": "l25_contradicteur",
+      "function": "l25_contradicteur",
+      "label": "local:la-pur-puissance-contradicteur/mutation",
+      "provenance": "local:la-pur-puissance-contradicteur",
+      "capability": "mutation adversariale: entrée mutée change la chaîne",
+      "requires": [],
+      "provides": [
+        "mutation"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "mutation": "object"
+      }
+    },
+    {
+      "id": "l26_depots_extreme",
+      "function": "l26_depots_extreme",
+      "label": "local:depots-extreme/audit",
+      "provenance": "local:depots-extreme",
+      "capability": "audit: score avant/après",
+      "requires": [],
+      "provides": [
+        "audit_depots"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "audit_depots": "object"
+      }
+    },
+    {
+      "id": "l27_always_free",
+      "function": "l27_always_free",
+      "label": "local:always-free/quota",
+      "provenance": "local:always-free",
+      "capability": "quota gratuit: usage vs limite",
+      "requires": [],
+      "provides": [
+        "quota"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "quota": "object"
+      }
+    },
+    {
+      "id": "l28_argent_reel",
+      "function": "l28_argent_reel",
+      "label": "local:argent-reel/filtre",
+      "provenance": "local:argent-reel",
+      "capability": "filtre encaissé seulement",
+      "requires": [],
+      "provides": [
+        "argent_reel"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "argent_reel": "object"
+      }
+    },
+    {
+      "id": "l29_cinq_projets",
+      "function": "l29_cinq_projets",
+      "label": "local:cinq-projets/poids",
+      "provenance": "local:cinq-projets",
+      "capability": "portefeuille: poids normalisés",
+      "requires": [],
+      "provides": [
+        "portefeuille"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "portefeuille": "array"
+      }
+    },
+    {
+      "id": "l30_ilab",
+      "function": "l30_ilab",
+      "label": "local:i-lab-2027/porte",
+      "provenance": "local:i-lab-2027",
+      "capability": "porte innovation: critères binaires",
+      "requires": [],
+      "provides": [
+        "ilab"
+      ],
+      "reads_required": [],
+      "optional_requires": [],
+      "input_types": {},
+      "output_types": {
+        "ilab": "object"
+      }
+    }
+  ]
+}
