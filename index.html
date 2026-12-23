@@ -2,595 +2,238 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#07070c">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#050308">
 <title>BZAR</title>
 <!--
-  BZAR — page téléphone, un seul fichier, aucun CDN, fonctionne hors-ligne (file://).
-  Honnêteté : cette page est une VISUALISATION. Le moteur autoritatif des 85 pièces
-  est le Python (bzar/pieces.py) ; ici, aucune pièce ne calcule son résultat Python.
-  L’« Empreinte de l’objet » affichée est le SHA-256 (crypto.subtle, UTF-8) de :
-      entrée + saut de ligne + les 85 labels exacts ci-dessous joints par sauts de ligne
-  Ce n’est donc pas l’empreinte chaînée du moteur Python. Même entrée = même
-  empreinte, et la forme dessinée est dérivée de cette empreinte : même entrée,
-  même objet. Labels : ordre et orthographe exacts des traces de bzar/pieces.py
-  (55 pièces dépôts puis 30 pièces projets locaux, voir INVENTAIRE.md).
+  REGLE (correction de Qui, a la lettre) :
+  Ce n'est pas a l'agent de decider a quoi ressemble le site.
+  C'est l'objet BZAR qui decide.
+  Cette page est un simple transducteur : elle demande a l'objet
+  (POST /api/apparence) d'executer ses 85 pieces, et ce sont les
+  contrats, le journal chaine, l'empreinte et la composition qui
+  determinent contours, couleurs, positions, mouvements, sons et
+  ordre affiches ici. Aucune forme imposee : pas de puzzle dessine,
+  pas de spirale, pas de grille, pas de silhouette choisie par
+  l'agent. L'ecran n'a pas de forme propre.
+  Aucune direction artistique n'est imposee par l'agent :
+  chaque valeur visuelle vient de la specification de l'objet.
+  Chaque mot donne un site different ; meme mot = meme site,
+  reproductible par l'empreinte et le spec_hash.
 -->
 <style>
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    min-height: 100vh;
-    min-height: 100dvh;
-    max-width: 560px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    overflow-x: hidden;
-    background:
-      radial-gradient(130% 80% at 50% -10%, #171423 0%, #0a0912 48%, #07070c 100%)
-      #07070c;
-    color: #f3ecdd;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-tap-highlight-color: transparent;
-  }
-  header { padding: 22px 16px 2px; text-align: center; }
-  h1 {
-    margin: 0;
-    padding-left: 0.55em;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 20px;
-    font-weight: 500;
-    letter-spacing: 0.55em;
-    color: #e8c15a;
-  }
-  h1::after {
-    content: "";
-    display: block;
-    width: 44px;
-    height: 1px;
-    margin: 12px auto 0;
-    background: linear-gradient(90deg, transparent, rgba(232,193,90,.65), transparent);
-  }
-  main {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 0 16px;
-  }
-  /* Compteur et nom de la pièce en cours : invisibles au départ, centre vide. */
-  #status {
-    height: 78px;
-    padding-top: 10px;
-    text-align: center;
-    opacity: 0;
-    transition: opacity .45s ease;
-  }
-  #status.on { opacity: 1; }
-  #counter { font-size: 34px; font-weight: 200; line-height: 1.1; letter-spacing: .04em; }
-  #counter .sur { font-size: 18px; color: #8f8772; }
-  #name {
-    min-height: 21px;
-    margin-top: 3px;
-    font-size: 15px;
-    color: #d9cfb2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  #stage { flex: 1; min-height: 0; display: grid; place-items: center; }
-  #scene { display: block; }
-  #result {
-    min-height: 142px;
-    padding: 8px 2px 4px;
-    text-align: center;
-    opacity: 0;
-    transform: translateY(8px);
-    transition: opacity .65s ease, transform .65s ease;
-  }
-  #result.show { opacity: 1; transform: none; }
-  #verdict {
-    margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 21px;
-    font-weight: 500;
-    color: #f6efdb;
-  }
-  #detail, #provenance {
-    margin: 4px 0 0;
-    font-size: 13.5px;
-    color: #a79d84;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  #fpLabel {
-    margin: 13px 0 3px;
-    font-size: 11px;
-    letter-spacing: .3em;
-    text-transform: uppercase;
-    color: rgba(232,193,90,.75);
-  }
-  #fingerprint {
-    margin: 0 auto;
-    max-width: 348px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12.5px;
-    line-height: 1.75;
-    color: #d8d0ba;
-    overflow-wrap: anywhere;
-  }
-  form#bar {
-    display: flex;
-    gap: 10px;
-    padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
-    border-top: 1px solid rgba(232,193,90,.14);
-    background: rgba(9,9,15,.88);
-  }
-  #entry {
-    flex: 1;
-    min-width: 0;
-    min-height: 56px;
-    padding: 0 18px;
-    border: 1px solid rgba(232,193,90,.28);
-    border-radius: 16px;
-    background: #0e0d16;
-    color: #f3ecdd;
-    font-size: 16px;
-    outline: none;
-  }
-  #entry::placeholder { color: #6f6855; }
-  #entry:focus { border-color: rgba(232,193,90,.75); box-shadow: 0 0 0 3px rgba(232,193,90,.15); }
-  #go {
-    min-height: 56px;
-    padding: 0 24px;
-    border: 0;
-    border-radius: 16px;
-    background: linear-gradient(180deg, #f0cd72, #dfae3f);
-    color: #1a1204;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: .02em;
-    cursor: pointer;
-  }
-  #go:active { transform: scale(.98); }
-  #go:disabled { opacity: .6; cursor: default; }
-  #go:focus-visible, #entry:focus-visible { outline: 2px solid #e8c15a; outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
-    #go:active { transform: none; }
-  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#050308}
+  body{position:fixed;inset:0;touch-action:none;overscroll-behavior:none}
+  #scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #bouche{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));
+    transform:translateX(-50%);width:min(80vw,350px);text-align:center;z-index:5}
+  #mot{width:100%;background:transparent;border:0;outline:0;text-align:center;
+    font-size:19px;padding:10px 6px 14px}
+  #mot::placeholder{opacity:.45}
+  #nom,#empreinte{position:absolute;left:50%;transform:translateX(-50%);z-index:5;
+    pointer-events:none;text-align:center;width:94vw;opacity:0;transition:opacity 1s ease}
+  #nom{top:12%;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #empreinte{bottom:max(92px,calc(env(safe-area-inset-bottom) + 80px));
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;
+    letter-spacing:.14em;word-break:break-all;line-height:1.7}
+  #nom.on,#empreinte.on{opacity:.9}
 </style>
 </head>
 <body>
-<header><h1>BZAR</h1></header>
-
-<main>
-  <section id="status" aria-hidden="true">
-    <div id="counter"><span id="count">0</span><span class="sur"> / 85</span></div>
-    <div id="name"></div>
-  </section>
-
-  <div id="stage">
-    <canvas id="scene" role="img" aria-label="Le centre est vide. Écris un mot, puis touche Assembler."></canvas>
-  </div>
-
-  <section id="result" aria-live="polite">
-    <p id="verdict"></p>
-    <p id="detail"></p>
-    <p id="provenance"></p>
-    <p id="fpLabel" hidden>Empreinte de l’objet</p>
-    <p id="fingerprint"></p>
-  </section>
-</main>
-
-<form id="bar">
-  <input id="entry" type="text" maxlength="80" autocomplete="off"
-         autocapitalize="off" spellcheck="false" enterkeyhint="go"
-         placeholder="Un mot, une phrase…" aria-label="Ton mot">
-  <button id="go" type="submit">Assembler</button>
-</form>
-
+<canvas id="scene" aria-label="BZAR. L'objet decide de son apparence. Touche pour lui donner un mot."></canvas>
+<div id="nom"></div>
+<div id="empreinte"></div>
+<div id="bouche"><input id="mot" type="text" maxlength="80" autocomplete="off"
+  autocapitalize="off" placeholder="donne-lui un mot, touche l'objet"
+  aria-label="Un mot pour l'objet"></div>
 <script>
-'use strict';
+"use strict";
+/* Transducteur neutre : toutes les valeurs viennent de /api/apparence,
+   c'est-a-dire de l'execution de l'objet lui-meme. */
+const BASE = location.hostname.endsWith("workers.dev") ? "" : "https://bzar.lasto.workers.dev";
+const cv=document.getElementById("scene"),ctx=cv.getContext("2d");
+const motEl=document.getElementById("mot"),nomEl=document.getElementById("nom"),empEl=document.getElementById("empreinte");
+const REDUIT=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W=0,H=0,CX=0,CY=0;
+function taille(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);CX=W/2;CY=H*0.46;}
+addEventListener("resize",taille);taille();
 
-/* Les 85 labels exacts, dans l’ordre du moteur Python :
-   55 pièces dépôts, puis 30 pièces projets locaux. */
-const LABELS = [
-  "sovereign-bench/epistemique",
-  "paie-juste-v3/argent-exact",
-  "All/protocole-etapes",
-  "Strat-ge-business/preuves",
-  "Alll/atlas",
-  "receipts/recu",
-  "Animot-/scene",
-  "origen/contre-exemple",
-  "Ult/registre",
-  "Anth/crawler",
-  "Mo/jeu",
-  "Cantique/registre-quantique",
-  "Hive/ruche",
-  "ai-crawler-check/robots",
-  "usdc-runway/runway",
-  "Logiciel-/seed-exemples",
-  "NOVARYS/capacites",
-  "Paie-juste/regles-paie",
-  "compta-juste/partie-double",
-  "Lh/histoire",
-  "Ref/reproductible",
-  "MONDO/documentation",
-  "PRISME/projection-4d",
-  "counterlight/hypothese",
-  "velyx-site/statut",
-  "trapdoor-check/trappe",
-  "answerrank/classement",
-  "quitus-sauvegardes/sauvegarde",
-  "L-univers-inexploitable/pipeline",
-  "Comptoir/ticket",
-  "RAIL-/dijkstra",
-  "Purpuissance/SAT-DPLL",
-  "1/pre-enregistrement",
-  "SYNTROP/prediction",
-  "SOVEREIGN/noyau",
-  "Jeun/multivers",
-  "Artiste-/palette",
-  "Bot/temoin",
-  "A/mesure",
-  "fanalqa/QA",
-  "Arg/planificateur",
-  "Tr/gardien",
-  "Aura/manifest-PWA",
-  "quitus/attestation",
-  "oeil/anomalie",
-  "Bzar/puzzle",
-  "Agent-/storyboard",
-  "Toon-o-Matic/animation",
-  "Clip-preuve/merkle",
-  "Solana-bot/calcul-local",
-  "MCP/routeur",
-  ".1/entropie",
-  "Cha/bigrammes",
-  "Rare-/preuve-travail",
-  "velyx-sauvegardes/manifeste",
-  "local:bascule-test-30j/conversion",
-  "local:carte-verdict/statuts",
-  "local:clipclair/segment",
-  "local:courtage-b2b/commission",
-  "local:noeme/gestes",
-  "local:sios/deduplication",
-  "local:superteam-transit/checklist",
-  "local:trace4d/boite",
-  "local:velyx-1000-clients/lots",
-  "local:cifer-video/parrainage",
-  "local:test-ensemble/consensus",
-  "local:money-engine-omega/encaisse",
-  "local:exploration-absolue/payeur-declencheur",
-  "local:outil-prospection-conforme/plafonds",
-  "local:systeme-adresses/normalisation",
-  "local:verite-vivante/fraicheur",
-  "local:videos-ia-buzz/accroche",
-  "local:aides-argent/echeances",
-  "local:c2p-lhassan/facteurs",
-  "local:droits-lhassan/delai",
-  "local:decouverte-aveugle/score",
-  "local:meilleur-agent/routage",
-  "local:objet-100-milliards/echelle",
-  "local:quitus-apprentissage/ablation",
-  "local:la-pur-puissance-contradicteur/mutation",
-  "local:depots-extreme/audit",
-  "local:always-free/quota",
-  "local:argent-reel/filtre",
-  "local:cinq-projets/poids",
-  "local:i-lab-2027/porte"
-];
+let spec=null,pieces=[],etat="repos",masse=0,secousse=0,lettres=[],etincelles=[],audio=null;
 
-const SLOT_MS = 58;              /* une pièce toutes les 58 ms : 85 × 58 ≈ 4,9 s */
-const FINALE_MS = 650;           /* onde finale, total ≈ 5,6 s */
-const GOLDEN_ANGLE = 2.399963229728653;
-
-const form = document.getElementById('bar');
-const entryInput = document.getElementById('entry');
-const goButton = document.getElementById('go');
-const statusBox = document.getElementById('status');
-const countEl = document.getElementById('count');
-const nameEl = document.getElementById('name');
-const stage = document.getElementById('stage');
-const canvas = document.getElementById('scene');
-const ctx = canvas.getContext('2d');
-const resultBox = document.getElementById('result');
-const verdictEl = document.getElementById('verdict');
-const detailEl = document.getElementById('detail');
-const provenanceEl = document.getElementById('provenance');
-const fpLabelEl = document.getElementById('fpLabel');
-const fingerprintEl = document.getElementById('fingerprint');
-
-let viewSize = 0;                /* côté du canvas, en pixels CSS */
-let nodes = [];                  /* positions unitaires dérivées de l’empreinte */
-let assembling = false;
-let lastFrame = null;            /* pour redessiner après un redimensionnement */
-let shownCount = -1;
-let shownName = -1;
-
-/* ---------- empreinte ---------- */
-async function sha256Hex(text) {
-  if (!window.crypto || !crypto.subtle) {
-    throw new Error('crypto.subtle indisponible');
-  }
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
+async function demanderApparence(mot){
+  const r=await fetch(BASE+"/api/apparence",{method:"POST",
+    headers:{"content-type":"application/json"},body:JSON.stringify({input:mot})});
+  if(!r.ok)throw new Error("apparence "+r.status);
+  return r.json();
 }
-
-/* ---------- forme de l’objet, dérivée de l’empreinte ---------- */
-function mulberry32(seed) {
-  let a = seed >>> 0;
-  return function () {
-    a = (a + 0x6D2B79F5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function lerpColor(c1, c2, t) {
-  return [
-    Math.round(c1[0] + (c2[0] - c1[0]) * t),
-    Math.round(c1[1] + (c2[1] - c1[1]) * t),
-    Math.round(c1[2] + (c2[2] - c1[2]) * t)
-  ];
-}
-
-function nodeColor(i) {
-  /* 55 dépôts : or vers pêche. 30 projets locaux : menthe vers violet. */
-  if (i < 55) return lerpColor([232, 193, 90], [232, 150, 96], i / 54);
-  return lerpColor([125, 216, 195], [154, 140, 255], (i - 55) / 29);
-}
-
-function buildNodes(fingerprint) {
-  const rand = mulberry32(parseInt(fingerprint.slice(0, 8), 16));
-  const rotation = rand() * Math.PI * 2;
-  nodes = LABELS.map((label, i) => {
-    const radius = Math.sqrt((i + 0.5) / LABELS.length) * 0.96
-      + (rand() - 0.5) * 0.03;
-    const angle = i * GOLDEN_ANGLE + rotation + (rand() - 0.5) * 0.05;
-    return {
-      x: Math.cos(angle) * radius,
-      y: Math.sin(angle) * radius * 0.94,
-      r: 2.1 + rand() * 1.6,
-      color: nodeColor(i)
-    };
+function appliquer(nouvelle,garderPositions){
+  const anciennes={};pieces.forEach(p=>anciennes[p.id]=p);
+  spec=nouvelle;
+  motEl.style.color=`hsl(${spec.global.accent_teinte},90%,84%)`;
+  motEl.style.caretColor=`hsl(${spec.global.accent_teinte},90%,64%)`;
+  nomEl.style.color=`hsl(${spec.global.accent_teinte},80%,88%)`;
+  empEl.style.color=`hsl(${spec.global.accent_teinte},85%,82%)`;
+  pieces=spec.pieces.map(s=>{
+    const a=anciennes[s.id];
+    return {...s,
+      x:garderPositions&&a?a.x:s.repos_x*W,
+      y:garderPositions&&a?a.y:s.repos_y*H,
+      vx:a?a.vx:0,vy:a?a.vy:0,rot:s.rotation_depart,
+      verrouille:false,eclat:0};
   });
+  const parId={};pieces.forEach(p=>parId[p.id]=p);
+  pieces.forEach(p=>p.voisinsObj=(p.voisins||[]).map(id=>parId[id]).filter(Boolean));
 }
 
-/* ---------- dessin ---------- */
-function resize() {
-  const size = Math.max(0, Math.min(stage.clientWidth, stage.clientHeight));
-  if (!size) return;
-  viewSize = size;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(size * dpr);
-  canvas.height = Math.round(size * dpr);
-  canvas.style.width = size + 'px';
-  canvas.style.height = size + 'px';
-  if (lastFrame) draw(lastFrame.current, lastFrame.frac, lastFrame.finale);
-}
-
-function point(node) {
-  const c = viewSize / 2;
-  const R = viewSize / 2 - 16;
-  return [c + node.x * R, c + node.y * R];
-}
-
-function rgba(color, alpha) {
-  return 'rgba(' + color[0] + ',' + color[1] + ',' + color[2] + ',' + alpha + ')';
-}
-
-function drawEdge(from, to, alpha, width) {
-  ctx.strokeStyle = 'rgba(232,193,90,' + alpha + ')';
-  ctx.lineWidth = width;
+/* contour sans nom : sommets lus dans le delta et la chaine de la piece */
+function peindre(p,temps){
+  const s=p.taille*(1+p.eclat*.5);
+  ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);
   ctx.beginPath();
-  ctx.moveTo(from[0], from[1]);
-  ctx.lineTo(to[0], to[1]);
-  ctx.stroke();
-}
-
-function drawNode(i, scale, glow) {
-  const node = nodes[i];
-  const p = point(node);
-  const unit = Math.max(0.7, viewSize / 360);
-  if (glow > 0) {
-    const halo = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], 26 * unit);
-    halo.addColorStop(0, rgba(node.color, 0.35 * glow));
-    halo.addColorStop(1, rgba(node.color, 0));
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(p[0], p[1], 26 * unit, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  ctx.fillStyle = rgba(node.color, 0.96);
-  ctx.beginPath();
-  ctx.arc(p[0], p[1], Math.max(0.6, node.r * unit * scale), 0, Math.PI * 2);
+  p.sommets.forEach(([ang,rayon],i)=>{
+    const x=Math.cos(ang)*rayon*s,y=Math.sin(ang)*rayon*s;
+    i?ctx.lineTo(x,y):ctx.moveTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle=`hsla(${p.teinte},${p.saturation}%,${p.luminosite}%,${p.alpha})`;
   ctx.fill();
+  if(p.eclat>.02){ctx.beginPath();ctx.arc(0,0,s*(1.4+(1-p.eclat)*1.4),0,Math.PI*2);
+    ctx.strokeStyle=`hsla(${p.teinte},100%,78%,${p.eclat*.6})`;ctx.lineWidth=1.5;ctx.stroke();}
+  ctx.restore();
 }
-
-function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
-function easeOutBack(t) {
-  const c = 1.70158;
-  return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2);
+function fondEcran(temps){
+  if(!spec){ctx.fillStyle="#050308";ctx.fillRect(0,0,W,H);return;}
+  const g=spec.global;
+  const derive=REDUIT?0:Math.sin(temps*.00005*g.vitesse)*g.derive_fond*18;
+  ctx.fillStyle=`hsl(${g.fond_teinte+derive},${g.fond_saturation}%,${g.fond_luminosite+masse*5}%)`;
+  ctx.fillRect(0,0,W,H);
 }
-
-/* current = pièce en train de se connecter, frac = avancement de son arrivée.
-   finale = null pendant l’assemblage, sinon avancement de l’onde finale (0 à 1,
-   1 = objet au repos). */
-function draw(current, frac, finale) {
-  lastFrame = { current: current, frac: frac, finale: finale };
-  if (!viewSize || !nodes.length) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.clearRect(0, 0, viewSize, viewSize);
-  const unit = Math.max(0.7, viewSize / 360);
-  const landed = finale === null ? current : LABELS.length;
-
-  /* Arêtes des pièces déjà connectées : chaîne vers la précédente,
-     plus une corde vers la pièce d’il y a huit pas. */
-  for (let k = 1; k < landed; k++) {
-    drawEdge(point(nodes[k - 1]), point(nodes[k]), 0.20, 1 * unit);
-    if (k >= 8) drawEdge(point(nodes[k - 8]), point(nodes[k]), 0.09, 1 * unit);
-  }
-
-  if (finale === null && current >= 1 && current < LABELS.length) {
-    /* L’arête en train de naître, tête lumineuse en avance. */
-    const head = easeOutCubic(frac);
-    const from = point(nodes[current - 1]);
-    const to = point(nodes[current]);
-    const tip = [from[0] + (to[0] - from[0]) * head,
-                 from[1] + (to[1] - from[1]) * head];
-    drawEdge(from, tip, 0.85, 1.6 * unit);
-    if (current >= 8) {
-      const chordFrom = point(nodes[current - 8]);
-      drawEdge(chordFrom,
-               [chordFrom[0] + (to[0] - chordFrom[0]) * head,
-                chordFrom[1] + (to[1] - chordFrom[1]) * head],
-               0.35, 1 * unit);
+function physique(temps,dt){
+  if(!spec)return;
+  const g=spec.global;
+  for(const p of pieces){
+    if(p.verrouille){
+      p.x+=(p.cible_x*W-p.x)*Math.min(1,dt*.006*g.vitesse);
+      p.y+=(p.cible_y*H-p.y)*Math.min(1,dt*.006*g.vitesse);
+      p.rot+=p.rotation_vitesse*dt*.3;
+    }else if(!REDUIT){
+      const dx=p.x-CX,dy=p.y-CY,d=Math.hypot(dx,dy)||1;
+      p.vx+=Math.sin(temps*.00031*g.vitesse+p.seq)*.00035*dt*p.derive_x;
+      p.vy+=Math.cos(temps*.00027*g.vitesse+p.seq*1.7)*.00035*dt*p.derive_y;
+      /* retour vers la position de repos decidee par l'objet */
+      p.vx+=(p.repos_x*W-p.x)*.0000018*dt*g.gravite;
+      p.vy+=(p.repos_y*H-p.y)*.0000018*dt*g.gravite;
+      /* tourbillon de l'objet */
+      p.vx+=-dy/d*.00022*dt*g.tourbillon;p.vy+=dx/d*.00022*dt*g.tourbillon;
+      for(const v of (p.voisinsObj||[])){
+        const vx2=v.x-p.x,vy2=v.y-p.y,vd=Math.hypot(vx2,vy2)||1;
+        if(vd>70){p.vx+=vx2/vd*.00016*dt;p.vy+=vy2/vd*.00016*dt;}
+      }
+      p.vx*=.985;p.vy*=.985;
+      p.x+=p.vx*dt*.06;p.y+=p.vy*dt*.06;p.rot+=p.rotation_vitesse*dt*.06;
+      if(p.x<14){p.x=14;p.vx=Math.abs(p.vx)}if(p.x>W-14){p.x=W-14;p.vx=-Math.abs(p.vx)}
+      if(p.y<14){p.y=14;p.vy=Math.abs(p.vy)}if(p.y>H-90){p.y=H-90;p.vy=-Math.abs(p.vy)}
     }
-    ctx.fillStyle = 'rgba(255,236,190,.95)';
-    ctx.beginPath();
-    ctx.arc(tip[0], tip[1], 2.4 * unit, 0, Math.PI * 2);
-    ctx.fill();
+    p.eclat*=Math.pow(.94,dt/16.7);
   }
-
-  for (let k = 0; k < landed; k++) {
-    let glow = 0;
-    if (finale !== null && finale < 1) {
-      const p = point(nodes[k]);
-      const dist = Math.hypot(p[0] - viewSize / 2, p[1] - viewSize / 2);
-      const wave = finale * (viewSize / 2);
-      glow = Math.max(0, 1 - Math.abs(dist - wave) / (30 * unit));
-    }
-    drawNode(k, 1, glow);
+  lettres=lettres.filter(l=>l.vie>0);
+  for(const l of lettres){
+    l.vie-=dt*.0011;
+    const dx=CX-l.x,dy=CY-l.y,d=Math.hypot(dx,dy)||1;
+    l.vx+=dx/d*dt*.012;l.vy+=dy/d*dt*.012;
+    l.vx+=-dy/d*dt*.006*spec.global.tourbillon;l.vy+=dx/d*dt*.006*spec.global.tourbillon;
+    l.x+=l.vx*dt*.06;l.y+=l.vy*dt*.06;l.rot+=dt*.01;
+    ctx.save();ctx.translate(l.x,l.y);ctx.rotate(l.rot);
+    ctx.font="italic 20px sans-serif";ctx.textAlign="center";
+    ctx.fillStyle=`hsla(${spec.global.accent_teinte},95%,84%,${Math.max(0,Math.min(1,l.vie))})`;
+    ctx.shadowColor=`hsla(${spec.global.accent_teinte},95%,64%,.8)`;ctx.shadowBlur=12;
+    ctx.fillText(l.ch,0,0);ctx.restore();
   }
-
-  if (finale === null && current < LABELS.length) {
-    /* La pièce qui arrive : elle grandit, un anneau s’ouvre autour d’elle. */
-    const p = point(nodes[current]);
-    ctx.strokeStyle = rgba(nodes[current].color, 0.55 * (1 - frac));
-    ctx.lineWidth = 1.2 * unit;
-    ctx.beginPath();
-    ctx.arc(p[0], p[1], (4 + frac * 17) * unit, 0, Math.PI * 2);
-    ctx.stroke();
-    drawNode(current, Math.max(0.15, easeOutBack(Math.min(1, frac * 1.4))), 1 - frac * 0.5);
-  }
-
-  if (finale !== null) {
-    /* Cercle fin autour de l’objet terminé. */
-    ctx.strokeStyle = 'rgba(232,193,90,' + (0.16 * Math.min(1, finale * 1.6)) + ')';
-    ctx.lineWidth = 1 * unit;
-    ctx.beginPath();
-    ctx.arc(viewSize / 2, viewSize / 2, viewSize / 2 - 7, 0, Math.PI * 2);
-    ctx.stroke();
+  etincelles=etincelles.filter(e=>e.vie>0);
+  for(const e of etincelles){
+    e.vie-=dt*.0016;e.x+=e.vx*dt*.06;e.y+=e.vy*dt*.06;e.vy+=dt*.0006*spec.global.gravite;
+    ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,Math.PI*2);
+    ctx.fillStyle=`hsla(${e.h},100%,76%,${Math.max(0,e.vie)})`;ctx.fill();
   }
 }
-
-/* ---------- assemblage ---------- */
-function setCount(n) {
-  if (n !== shownCount) { shownCount = n; countEl.textContent = String(n); }
+let dernier=performance.now();
+function boucle(temps){
+  const dt=Math.min(50,temps-dernier);dernier=temps;
+  ctx.save();
+  if(secousse>0&&!REDUIT){ctx.translate((Math.random()-.5)*secousse,(Math.random()-.5)*secousse);
+    secousse*=.86;if(secousse<.2)secousse=0;}
+  fondEcran(temps);physique(temps,REDUIT?0:dt);
+  [...pieces].sort((a,b)=>a.taille-b.taille).forEach(p=>peindre(p,temps));
+  ctx.restore();
+  if(!document.hidden)requestAnimationFrame(boucle);
+  else setTimeout(()=>{dernier=performance.now();requestAnimationFrame(boucle)},400);
 }
-function setName(i) {
-  if (i !== shownName) { shownName = i; nameEl.textContent = i >= 0 ? LABELS[i] : ''; }
+function sonPiece(p){
+  if(REDUIT||!spec)return;
+  try{
+    if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();
+    if(audio.state==="suspended")audio.resume();
+    const o=audio.createOscillator(),gn=audio.createGain();
+    o.type=p.seq%3?"sine":"triangle";o.frequency.value=p.son_hz;
+    gn.gain.setValueAtTime(.0001,audio.currentTime);
+    gn.gain.exponentialRampToValueAtTime(.07,audio.currentTime+.018);
+    gn.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+p.son_duree);
+    o.connect(gn).connect(audio.destination);o.start();o.stop(audio.currentTime+p.son_duree+.05);
+  }catch(e){}
 }
+function vibrer(v){try{if(navigator.vibrate&&!REDUIT)navigator.vibrate(v)}catch(e){}}
 
-function finish(entry, fingerprint) {
-  setCount(LABELS.length);
-  setName(-1);
-  verdictEl.textContent = 'Objet assemblé';
-  detailEl.textContent = '« ' + entry + ' » — 85 pièces connectées';
-  provenanceEl.textContent = '55 dépôts · 30 projets locaux';
-  fpLabelEl.hidden = false;
-  fingerprintEl.textContent = fingerprint.match(/.{1,8}/g).join(' ');
-  canvas.setAttribute('aria-label',
-    'Objet assemblé : 85 pièces connectées pour « ' + entry + ' ».');
-  resultBox.classList.add('show');
-  goButton.disabled = false;
-  entryInput.disabled = false;
-  goButton.textContent = 'Assembler';
-  assembling = false;
-}
-
-async function assemble() {
-  if (assembling) return;
-  const entry = entryInput.value.trim() || 'bzar';
-  assembling = true;
-  entryInput.blur();               /* le clavier se replie, la scène respire */
-  entryInput.disabled = true;
-  goButton.disabled = true;
-  goButton.textContent = 'Assemblage…';
-  resultBox.classList.remove('show');
-  statusBox.classList.add('on');
-  setCount(0);
-  setName(-1);
-  shownName = -1;
-
-  let fingerprint;
-  try {
-    fingerprint = await sha256Hex(entry + '\n' + LABELS.join('\n'));
-  } catch (err) {
-    verdictEl.textContent = 'Empreinte indisponible sur ce navigateur';
-    detailEl.textContent = 'Essaie un navigateur récent, puis touche Assembler.';
-    provenanceEl.textContent = '';
-    fpLabelEl.hidden = true;
-    fingerprintEl.textContent = '';
-    resultBox.classList.add('show');
-    goButton.disabled = false;
-    entryInput.disabled = false;
-    goButton.textContent = 'Assembler';
-    assembling = false;
-    return;
+async function assembler(){
+  if(etat==="assemblage")return;
+  const mot=(motEl.value||"").trim()||"bzar";
+  etat="assemblage";masse=0;empEl.classList.remove("on");
+  const boite=motEl.getBoundingClientRect();
+  [...mot].slice(0,24).forEach((ch,i)=>{
+    lettres.push({ch,x:boite.left+boite.width/2+(i-mot.length/2)*13,y:boite.top+16,
+      vx:(Math.random()-.5)*2,vy:-2-Math.random()*2,rot:0,vie:1.6});
+  });
+  motEl.value="";motEl.blur();vibrer(24);secousse=REDUIT?0:5;
+  let nouvelle;
+  try{nouvelle=await demanderApparence(mot);}
+  catch(e){etat="repos";nomEl.textContent="l'objet ne repond pas";nomEl.classList.add("on");
+    setTimeout(()=>nomEl.classList.remove("on"),2600);return;}
+  /* l'objet a decide d'une nouvelle apparence : les pieces mutent */
+  appliquer(nouvelle,true);
+  const total=pieces.length;
+  const pas=REDUIT?0:spec.global.duree_assemblage_ms/total;
+  const ordre=[...pieces].sort((a,b)=>a.seq-b.seq); /* ordre du journal reel */
+  for(let i=0;i<ordre.length;i++){
+    const p=ordre[i];masse=(i+1)/total;
+    p.verrouille=true;p.eclat=p.eclat||1;
+    nomEl.textContent=p.label+" — "+(p.detail||"");nomEl.classList.add("on");
+    sonPiece(p);
+    for(let k=0;k<5;k++){const a=Math.random()*Math.PI*2,v=.6+Math.random()*1.8;
+      etincelles.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,
+        r:1+Math.random()*2.2,h:p.teinte,vie:1});}
+    if(i%10===9)vibrer(10);
+    if(pas)await new Promise(r=>setTimeout(r,pas));
   }
-
-  buildNodes(fingerprint);
-  resize();
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    draw(LABELS.length, 1, 1);     /* assemblage instantané, objet au repos */
-    finish(entry, fingerprint);
-    return;
-  }
-
-  const total = SLOT_MS * LABELS.length;
-  const start = performance.now();
-  function frame(now) {
-    const elapsed = now - start;
-    if (elapsed < total) {
-      const i = Math.floor(elapsed / SLOT_MS);
-      setCount(i);
-      setName(i);
-      draw(i, (elapsed - i * SLOT_MS) / SLOT_MS, null);
-      requestAnimationFrame(frame);
-    } else if (elapsed < total + FINALE_MS) {
-      setCount(LABELS.length);
-      setName(LABELS.length - 1);
-      draw(LABELS.length, 1, (elapsed - total) / FINALE_MS);
-      requestAnimationFrame(frame);
-    } else {
-      draw(LABELS.length, 1, 1);
-      finish(entry, fingerprint);
-    }
-  }
-  requestAnimationFrame(frame);
+  vibrer(spec.global.vibration);secousse=REDUIT?0:7;
+  nomEl.textContent="« "+mot+" »"+(spec.verdict?" — "+spec.verdict:"");
+  empEl.textContent=spec.empreinte.replace(/(.{8})/g,"$1 ").trim();
+  empEl.classList.add("on");
+  etat="assemble";
+  setTimeout(()=>{
+    if(etat!=="assemble")return;
+    pieces.forEach(p=>{p.verrouille=false;
+      const a=Math.random()*Math.PI*2;p.vx=Math.cos(a)*1.4;p.vy=Math.sin(a)*1.4;});
+    masse=0;etat="repos";nomEl.classList.remove("on");
+  },9000);
 }
-
-form.addEventListener('submit', event => {
-  event.preventDefault();
-  assemble();
+document.body.addEventListener("pointerdown",e=>{if(e.target!==motEl)assembler();});
+motEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();assembler();}});
+/* Au repos deja, c'est l'objet qui decide : premiere execution. */
+demanderApparence("bzar").then(s=>appliquer(s,false)).catch(()=>{
+  nomEl.textContent="l'objet dort — reseau absent";nomEl.classList.add("on");
 });
-
-if ('ResizeObserver' in window) {
-  new ResizeObserver(resize).observe(stage);
-} else {
-  window.addEventListener('resize', resize);
-}
-resize();
+requestAnimationFrame(boucle);
 </script>
 </body>
 </html>

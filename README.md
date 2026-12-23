@@ -5,6 +5,25 @@ dépôt (55 dépôts examinés, `INVENTAIRE.md`) + 30 projets locaux, les
 connecter comme un puzzle, **sans logique métier**. Seule exigence :
 ça fonctionne, prouvé par tests et mesures.
 
+## Le site : l'objet décide de son apparence
+
+Correction de Qui, à la lettre : ce n'est pas à l'agent de décider à
+quoi ressemble le site, c'est l'objet BZAR qui décide. L'agent écrit
+uniquement le mécanisme (transducteurs neutres : octet -> teinte,
+octet -> forme, octet -> position, octet -> son). L'apparence est
+générée par l'objet lui-même (`POST /api/apparence`,
+`worker/modules/apparence.py`) : exécution des 85 pièces, contrats,
+journal chaîné, empreinte et composition (graine tirée de
+l'empreinte) déterminent contours, couleurs, positions, mouvements,
+sons et ordre. Aucune forme imposée : pas de puzzle dessiné, pas de
+spirale, pas de grille, pas de silhouette choisie par l'agent.
+L'écran n'a pas de forme propre ; seule l'exécution de l'objet
+produit ce qui apparaît, et ça peut ne ressembler à rien de connu.
+Chaque mot
+donne un site différent ; même mot = même site, reproductible par
+l'empreinte et le `spec_hash`. Site vivant, pas statique :
+https://bzar.lasto.workers.dev/
+
 ## L'objet (85 pièces, 3 niveaux)
 
 ```
